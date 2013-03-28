@@ -1,4 +1,4 @@
-Joomla Bible Study is now using [Phing](http://www.phing.info/)for most operations involving building, testing, and packaging the extension. As a prerequisite for setting up a development environment as described below, Phing must be installed. See the Phing [installation instructions](http://www.phing.info/trac/wiki/Users/Installation) to set it up.
+Joomla Bible Study is now using [Phing](http://www.phing.info/) for most operations involving building, testing, and packaging the extension. As a prerequisite for setting up a development environment as described below, Phing must be installed. See the Phing [installation instructions](http://www.phing.info/trac/wiki/Users/Installation) to set it up.
 
 ## Getting the latest version
 --in the works
