@@ -16,4 +16,4 @@ Each 6 month cycle will be considered a minor release. So 9.0.1 becomes 9.1.0. B
 * July 15 Deadline for code enhancement proposals
 * November 15 Deadline for coding - code freeze
 * December 15 - January 15 Testing
-* January 15, 2017 Release of 9.x
+* January 15, 2017 Release of 9.1
