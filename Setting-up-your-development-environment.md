@@ -19,6 +19,11 @@ You will be prompted to set some configuration variables:
 **Note:** The version cloned is specified in the `build.xml` file.
 
 Depending on whether Joomla needs to be staged, it may take a few minutes to set up the environment.
+For your system to work without installing the component you may need to edit the autoload_psr4.php file and add the following two lines
+	'CWM\\Component\\Proclaim\\Administrator\\' => [JPATH_ADMINISTRATOR . '/components/com_proclaim/src'],
+	'CWM\\Component\\Proclaim\\Site\\' => [JPATH_SITE . '/components/com_proclaim/src'],
+
+-- More to come --
 
 ## Submitting pull requests
 -- in the works
