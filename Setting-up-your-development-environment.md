@@ -28,7 +28,7 @@ For your system to work without installing the component you may need to edit th
 ## Submitting pull requests
 -- in the works
 ## Packaging components
-The Joomla Bible Study extension is composed of components, modules, plugins, and third-party add-ons. Each of these parts can be packaged to be installed in Joomla individually or as a whole using the specific phing targets outlined below.
+The Proclaim extension is composed of components, modules, plugins, and third-party add-ons. Each of these parts can be packaged to be installed in Joomla! individually or as a whole using the specific phing targets outlined below.
 
 `phing package`
 + creates **/build/packages/pkg_biblestudy.zip** consisting of component, modules, and plugins
