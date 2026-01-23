@@ -16,6 +16,36 @@
 - **Customizable Templates** - Flexible template system for custom displays
 - **Custom HTML Pages** - Create your own display pages
 
+### Quick Start
+
+```bash
+# Clone and install
+git clone https://github.com/YOUR-USERNAME/Proclaim.git
+cd Proclaim
+composer install --dev
+
+# Run interactive setup (configures paths, optionally installs Joomla)
+composer setup
+
+# Or manually set up symlinks
+composer symlink
+```
+
+### Common Commands
+
+| Command | Description |
+|---------|-------------|
+| `composer setup` | Interactive setup wizard |
+| `composer joomla-install` | Download and install Joomla (choose version) |
+| `composer joomla-latest` | Show latest available Joomla version |
+| `composer symlink` | Create symbolic links to Joomla |
+| `composer test` | Run PHPUnit tests |
+| `composer lint` | Check code style (dry-run) |
+| `composer lint:fix` | Fix code style issues |
+| `composer check` | Run lint + tests together |
+
+See [Development Setup](Setting-up-your-development-environment) for full details.
+
 ### Documentation
 
 | Document | Description |
@@ -37,7 +67,8 @@
 Want to help develop Proclaim?
 
 1. [Fork the repository](https://github.com/Joomla-Bible-Study/Proclaim/fork)
-2. See [Development Setup](Setting-up-your-development-environment) to configure your environment
-3. Submit a [pull request](https://github.com/Joomla-Bible-Study/Proclaim/pulls)
+2. Run `composer install --dev` then `composer setup`
+3. See [Development Setup](Setting-up-your-development-environment) for full details
+4. Submit a [pull request](https://github.com/Joomla-Bible-Study/Proclaim/pulls)
 
 Questions? [Email us your GitHub ID](mailto:info@christianwebministries.org) to join the project.
