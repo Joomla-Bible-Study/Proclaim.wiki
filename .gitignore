@@ -3,6 +3,7 @@
 
 # IntelliJ project files
 .idea
+.claude
 *.iml
 out
 gen
