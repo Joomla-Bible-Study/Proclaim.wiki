@@ -1,34 +1,134 @@
-Proclaim is now using [Phing](http://www.phing.info/) for most operations involving building, testing, and packaging the extension. As a prerequisite for setting up a development environment as described below, Phing must be installed. See the Phing [installation instructions](http://www.phing.info/trac/wiki/Users/Installation) to set it up.
-The first thing is to do is to [fork](https://help.github.com/articles/fork-a-repo) this repository, and then clone your own fork somewhere on your computer. It is not necessary to clone into your development web server's root directory, as phing will be used to create symbolic links to your web server.
+# Setting Up Your Development Environment
 
-### Configuring your environment
-1. Open your *terminal* or windows *command prompt*.
-2. Navigate to the directory where the repository was cloned.
-3. Run `phing dev.setup`
-You will be prompted to set some configuration variables:
+This guide covers how to set up a development environment for contributing to Proclaim.
 
-`Enter the path to your Joomla! root directory [/Applications/MAMP/htdocs/] ?`
-+ This is the path to your webserver's public root directory.
+## Prerequisites
 
-`Set Joomla folder name [joomla-dev] ?`
-+ Enter the name of the folder where Joomla is installed, **OR** where you would like Joomla to be setup.
+- PHP 8.3.0 or higher
+- [Composer](https://getcomposer.org/download/)
+- A local Joomla 4+ installation
+- Git
 
-`Stage Joomla? [n] ?`
-+ When staging, Joomla will be cloned from GitHub into the folder name specified in the previous prompt.
+## Quick Start
 
-**Note:** The version cloned is specified in the `build.xml` file.
+### 1. Fork and Clone
 
-Depending on whether Joomla needs to be staged, it may take a few minutes to set up the environment.
-For your system to work without installing the component you may need to edit the autoload_psr4.php file and add the following two lines
-	'CWM\\Component\\Proclaim\\Administrator\\' => [JPATH_ADMINISTRATOR . '/components/com_proclaim/src'],
-	'CWM\\Component\\Proclaim\\Site\\' => [JPATH_SITE . '/components/com_proclaim/src'],
+[Fork the repository](https://github.com/Joomla-Bible-Study/Proclaim/fork), then clone your fork:
 
--- More to come --
+```bash
+git clone https://github.com/YOUR-USERNAME/Proclaim.git
+cd Proclaim
+```
 
-## Submitting pull requests
--- in the works
-## Packaging components
-The Proclaim extension is composed of components, modules, plugins, and third-party add-ons. Each of these parts can be packaged to be installed in Joomla! individually or as a whole using the specific phing targets outlined below.
+### 2. Install Dependencies
 
-`phing package`
-+ creates **/build/packages/pkg_biblestudy.zip** consisting of component, modules, and plugins
+Composer dependencies are installed to `libraries/vendor/` (non-standard location):
+
+```bash
+composer install --dev
+```
+
+### 3. Configure Local Joomla Path
+
+Create or edit `build.properties` with your local Joomla path:
+
+```properties
+builder.joomla_path=/path/to/your/joomla
+```
+
+### 4. Set Up Symbolic Links
+
+Link the component to your Joomla installation:
+
+```bash
+./libraries/vendor/bin/phing dev.Setup_Symbolic_Links
+```
+
+## Build Commands
+
+```bash
+# Run tests
+./libraries/vendor/bin/phpunit
+
+# Run a single test file
+./libraries/vendor/bin/phpunit tests/unit/Admin/Helper/CwmparamsTest.php
+
+# PHP CS Fixer - check for issues
+./libraries/vendor/bin/php-cs-fixer fix --dry-run
+
+# PHP CS Fixer - apply fixes
+./libraries/vendor/bin/php-cs-fixer fix
+
+# PHP CodeSniffer
+./libraries/vendor/bin/phpcs --standard=./build/psr12/ruleset.xml .
+
+# Phing build (lint + creates component zip)
+./libraries/vendor/bin/phing build
+
+# Phing lint only
+./libraries/vendor/bin/phing lint
+```
+
+## Project Structure
+
+| Directory | Description | Namespace |
+|-----------|-------------|-----------|
+| `admin/src/` | Administrator component code | `CWM\Component\Proclaim\Administrator` |
+| `site/src/` | Frontend component code | `CWM\Component\Proclaim\Site` |
+| `libraries/vendor/` | Composer dependencies | - |
+| `modules/` | Joomla modules (site and admin) | - |
+| `plugins/` | Joomla plugins (finder, task) | - |
+| `media/` | CSS, JS, and assets | - |
+
+### MVC Pattern
+
+Each section (admin/site) follows Joomla 4's MVC structure:
+
+- `Controller/` - Request handlers
+- `Model/` - Business logic and data access
+- `View/` - View classes (HtmlView.php)
+- `Helper/` - Utility classes
+- `Table/` - Database table classes (admin only)
+- `Field/` - Custom form fields (admin only)
+- `tmpl/` - PHP template files
+
+## Testing
+
+Tests are located in `tests/unit/` with a structure mirroring the source:
+
+- `tests/unit/Admin/Helper/` - Admin helper tests
+- `tests/unit/Site/Helper/` - Site helper tests
+- `tests/unit/Admin/Table/` - Table tests
+- `tests/unit/Site/Model/` - Site model tests
+
+Base test class: `CWM\Component\Proclaim\Tests\ProclaimTestCase`
+
+## Code Style
+
+- PSR-12 with Joomla conventions
+- PHP CS Fixer config: `.php-cs-fixer.dist.php`
+- PHPCS ruleset: `build/psr12/ruleset.xml`
+- Class naming: `Cwm` prefix (e.g., `CwmparamsModel`, `CwmteacherTable`)
+- Template files in `tmpl/` and `layouts/` are excluded from linting
+
+## Submitting Pull Requests
+
+1. Create a topic branch for your feature or fix
+2. Implement your changes
+3. Add/update unit tests for new functionality
+4. Run `./libraries/vendor/bin/phing build` to verify
+5. Commit your changes with a descriptive message
+6. Push to your fork and submit a pull request
+
+**Important:** Make specific contributions. If fixing multiple bugs, create separate branches and pull requests for each fix.
+
+## Packaging
+
+The Proclaim extension includes components, modules, and plugins. Package them using:
+
+```bash
+# Full package (component, modules, plugins)
+./libraries/vendor/bin/phing package
+```
+
+This creates `/build/packages/com.proclaim.zip`.

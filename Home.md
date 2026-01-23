@@ -1,7 +1,43 @@
-## Welcome to the Proclaim wiki!
+## Welcome to the Proclaim Wiki!
 
-Proclaim is a Joomla!® component written by a team of web servants to further the teaching of God's Word. The component displays information about your church's Bible Studies or sermons in a wide variety of ways. Proclaim is flexible, customizable, and powerful. Easy to configure templates give you the maximum amount of choices. Show only what you want in whatever way you want.
+**CWM Proclaim** is a Joomla 4+ component for managing and displaying Bible studies and sermons. Built by a team of web servants to further the teaching of God's Word.
 
-Embed YouTube videos, play audio, show study notes - even create your own HTML display pages. You can have multiple locations, series, podcasting, and sharing with social media sites. Please see the example pages for just some of what Proclaim can do for your church or ministry. The best part is the component is completely free. Support is top-notch, and also free. Bottom line: we want to help you spread the gospel.
+| Branch | Version | Release Date | Joomla | PHP |
+|--------|---------|--------------|--------|-----|
+| Main | 10.0.1 | Sep 10, 2025 | 4+ | 8.3.0+ |
+| Development | 10.1.x | - | 4+ | 8.3.0+ |
 
-Want to help out developing Proclaim? [Just request to join the project. By emailing us your Github ID](mailto::info@christianwebministries.org).
+### Features
+
+- **Content Management** - Organize studies by series, teachers, locations, and topics
+- **Media Support** - Audio playback, YouTube embedding, video integration
+- **Podcasting** - Built-in podcast feed generation
+- **Social Sharing** - Share studies on social media platforms
+- **Customizable Templates** - Flexible template system for custom displays
+- **Custom HTML Pages** - Create your own display pages
+
+### Documentation
+
+| Document | Description |
+|----------|-------------|
+| [Requirements](Requirements) | Project requirements, goals, and success metrics |
+| [Plan](Plan) | Implementation strategy and improvement roadmap |
+| [Tasks](Tasks) | Actionable improvement tasks with progress tracking |
+| [Development Setup](Setting-up-your-development-environment) | How to set up your development environment |
+| [Standards and Conventions](Standards-and-Conventions) | Coding standards and conventions |
+| [Roadmap](Proclaim-Code-Road-map) | Release schedule and versioning |
+
+### Quick Links
+
+- **GitHub Repository**: [Joomla-Bible-Study/Proclaim](https://github.com/Joomla-Bible-Study/Proclaim)
+- **Issues**: [Report bugs or request features](https://github.com/Joomla-Bible-Study/Proclaim/issues)
+
+### Contributing
+
+Want to help develop Proclaim?
+
+1. [Fork the repository](https://github.com/Joomla-Bible-Study/Proclaim/fork)
+2. See [Development Setup](Setting-up-your-development-environment) to configure your environment
+3. Submit a [pull request](https://github.com/Joomla-Bible-Study/Proclaim/pulls)
+
+Questions? [Email us your GitHub ID](mailto:info@christianwebministries.org) to join the project.
