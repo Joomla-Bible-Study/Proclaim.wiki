@@ -71,6 +71,8 @@ composer symlink
 | `composer lint:fix` | Fix code style issues |
 | `composer cs` | Run PHPCS |
 | `composer check` | Run lint + tests together |
+| `composer sync-languages` | Sync and translate language files |
+| `composer sync-languages-setup` | Store Google Translate API key in 1Password |
 
 ## Phing Commands
 
@@ -83,6 +85,8 @@ composer symlink
 | `./libraries/vendor/bin/phing joomla.install` | Install Joomla |
 | `./libraries/vendor/bin/phing dev.full-setup` | Full setup in one command |
 | `./libraries/vendor/bin/phing dev.Setup_Symbolic_Links` | Create symlinks to Joomla |
+| `./libraries/vendor/bin/phing sync-languages` | Sync and translate language files |
+| `./libraries/vendor/bin/phing sync-languages-setup` | Setup Google Translate API key |
 
 ## Project Structure
 
@@ -106,6 +110,63 @@ Each section (admin/site) follows Joomla 4's MVC structure:
 - `Table/` - Database table classes (admin only)
 - `Field/` - Custom form fields (admin only)
 - `tmpl/` - PHP template files
+
+## Language Synchronization & Translation
+
+Proclaim includes a language synchronization tool that can automatically translate missing strings using Google Translate.
+
+### Setup (One-time)
+
+The easiest way to set up translation is to store your Google Translate API key in 1Password:
+
+```bash
+composer sync-languages-setup
+```
+
+This will:
+1. Prompt for your Google Translate API key
+2. Test the key is valid
+3. Store it securely in 1Password as "Google Translate API - Proclaim"
+
+**Requirements:**
+- [1Password CLI](https://1password.com/downloads/command-line/) installed and authenticated (`op signin`)
+- [Google Cloud Translation API](https://console.cloud.google.com/apis/library/translate.googleapis.com) enabled with an API key
+
+### Running Translation Sync
+
+Once configured, sync languages with:
+
+```bash
+composer sync-languages
+```
+
+This will:
+- Add missing keys from `en-GB` to all other language files
+- Automatically translate new strings using Google Translate
+- Remove obsolete keys no longer in the source
+- Cache translations to avoid re-translating (stored in `build/.translation_cache.json`)
+
+### Alternative: Environment Variable
+
+If you don't use 1Password, set the API key directly:
+
+```bash
+GOOGLE_TRANSLATE_API_KEY="your-key" composer sync-languages
+```
+
+### Supported Languages
+
+The tool supports these Joomla language codes:
+- `de-DE` (German)
+- `es-ES` (Spanish)
+- `nl-NL` (Dutch)
+- `hu-HU` (Hungarian)
+- `no-NO` (Norwegian)
+- `cs-CZ` (Czech)
+- `fr-FR` (French)
+- `it-IT` (Italian)
+- `pt-BR` (Portuguese)
+- And more...
 
 ## Testing
 
