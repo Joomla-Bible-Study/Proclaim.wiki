@@ -11,6 +11,14 @@ Proclaim now supports displaying archived messages on the frontend. This allows 
 - **Display Options**: Choose to show Published Only, Archived Only, or Both
 - **Archive Badge**: Optional badge indicator for archived messages
 
+### Visual Layout Editor
+A new drag-and-drop Layout Editor for templates makes it easy to arrange display elements:
+
+- **Drag-and-Drop Interface**: Visually arrange elements across 6 rows
+- **Element Settings**: Click the gear icon to configure colspan, element type, link type, and custom CSS
+- **Context Tabs**: Separate layouts for Messages, Details, Teachers, and Series views
+- **Classic Compatibility**: Changes sync with the traditional dropdown configuration
+
 ### Improved Control Panel
 The administrative Control Panel has been redesigned with improved interactions:
 

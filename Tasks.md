@@ -38,7 +38,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [ ] Create wizard-style interfaces for complex setup processes
 - [ ] Improve media management interface
 - [ ] Enhance form validation with clear error messages
-- [ ] Implement drag-and-drop functionality for media uploads
+- [x] Implement drag-and-drop functionality for template layout *(10.1 - Layout Editor)*
 - [ ] Add keyboard shortcuts for common actions
 
 ### 2.2 Frontend Experience
