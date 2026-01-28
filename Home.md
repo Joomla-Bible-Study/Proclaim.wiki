@@ -50,6 +50,7 @@ See [Development Setup](Setting-up-your-development-environment) for full detail
 
 | Document | Description |
 |----------|-------------|
+| [What's New in 10.1](Whats-New-10.1) | New features and improvements in version 10.1 |
 | [Requirements](Requirements) | Project requirements, goals, and success metrics |
 | [Plan](Plan) | Implementation strategy and improvement roadmap |
 | [Tasks](Tasks) | Actionable improvement tasks with progress tracking |

@@ -11,13 +11,14 @@ For implementation strategy and phasing, see [Plan](Plan).
 
 ### 1.1 Codebase Restructuring
 - [ ] Audit and refactor code to fully utilize PHP 8.3+ features (typed properties, union types, match expressions)
-- [ ] Implement consistent PSR-12 coding standards throughout the codebase
+- [x] Implement consistent PSR-12 coding standards throughout the codebase *(10.1)*
 - [ ] Complete migration to Joomla 4's MVC pattern for any remaining legacy code
 - [ ] Implement proper namespacing for all classes following Joomla 4 conventions
 - [x] Remove deprecated Joomla API calls and replace with current equivalents
-- [ ] Refactor JavaScript code to use ES6+ features and best practices
+- [x] Refactor JavaScript code to use ES6+ features and best practices *(10.1 - jQuery to vanilla JS)*
 - [ ] Implement dependency injection where appropriate to improve testability
 - [ ] Reduce technical debt by eliminating redundant or duplicate code
+- [x] Joomla 6 compatibility updates *(10.1)*
 
 ### 1.2 Database Optimization
 - [ ] Review and optimize database schema for performance
@@ -31,9 +32,9 @@ For implementation strategy and phasing, see [Plan](Plan).
 ## 2. User Experience Enhancements
 
 ### 2.1 Admin Interface Improvements
-- [ ] Redesign admin dashboard with key metrics and shortcuts
-- [ ] Implement batch processing for common tasks
-- [ ] Add inline help and tooltips for complex features
+- [x] Redesign admin dashboard with key metrics and shortcuts *(10.1 - CPanel hover effects, dark mode)*
+- [x] Implement batch processing for common tasks *(10.1 - Servers, Podcasts, Templates)*
+- [x] Add inline help and tooltips for complex features *(10.1 - Local help files for all admin views)*
 - [ ] Create wizard-style interfaces for complex setup processes
 - [ ] Improve media management interface
 - [ ] Enhance form validation with clear error messages
@@ -45,10 +46,11 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [ ] Add AJAX-powered filtering and searching
 - [ ] Improve playback experience for audio and video
 - [x] Enhance social sharing capabilities
-- [ ] Implement accessibility improvements (WCAG compliance)
+- [x] Implement accessibility improvements (WCAG compliance) *(10.1 - WCAG 2.1 Level A)*
 - [ ] Optimize page load times for study listings
 - [ ] Implement lazy loading for media content
 - [ ] Add print-friendly versions of study content
+- [x] Archived messages display on frontend *(10.1)*
 
 ## 3. Media Handling Enhancements
 

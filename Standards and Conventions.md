@@ -7,7 +7,7 @@ This document outlines the coding standards and conventions used in the Proclaim
 ### PHP Standards
 
 - **PSR-12** coding standard with Joomla conventions
-- **PHP 8.1+** features encouraged (typed properties, union types, match expressions)
+- **PHP 8.3+** features encouraged (typed properties, union types, match expressions)
 - Configuration files:
   - PHP CS Fixer: `.php-cs-fixer.dist.php`
   - PHPCS ruleset: `build/psr12/ruleset.xml`
@@ -79,3 +79,29 @@ Run these before submitting code:
 - Validate and sanitize all user input
 - Use Joomla's built-in security features (CSRF tokens, input filtering)
 - Never trust client-side validation alone
+
+## Documentation
+
+### Where to Put Documentation
+
+All project documentation should be maintained in the **Proclaim.wiki** repository, not in the main Proclaim repository.
+
+| Location | Content |
+|----------|---------|
+| **Proclaim.wiki** | All detailed documentation, guides, release notes, tasks, plans |
+| **Main repo README.md** | Brief overview and quick-start only, link to wiki for details |
+| **Main repo CLAUDE.md** | AI assistant guidance for development |
+
+### Documentation Guidelines
+
+- **Release Notes**: Create a new `Whats-New-X.X.md` file for each minor version
+- **Tasks**: Update [Tasks](Tasks) when features are completed
+- **Keep README minimal**: The main repository README should contain only essential quick-start information
+- **Link don't duplicate**: Reference wiki pages rather than duplicating content
+
+### Wiki Repository
+
+The wiki is a separate Git repository:
+- Location: `Proclaim.wiki/` (sibling to main Proclaim repo)
+- GitHub: https://github.com/Joomla-Bible-Study/Proclaim/wiki
+- Clone: `git clone https://github.com/Joomla-Bible-Study/Proclaim.wiki.git`
