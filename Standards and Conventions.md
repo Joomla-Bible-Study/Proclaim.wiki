@@ -55,17 +55,26 @@ Follow Joomla 4's MVC structure:
 Run these before submitting code:
 
 ```bash
-# PHP CS Fixer - check
-./libraries/vendor/bin/php-cs-fixer fix --dry-run
+# PHP syntax check
+composer lint:syntax
 
-# PHP CS Fixer - auto-fix
-./libraries/vendor/bin/php-cs-fixer fix
+# PHP CS Fixer - check style
+composer lint
+
+# PHP CS Fixer - auto-fix style
+composer lint:fix
 
 # PHP CodeSniffer
-./libraries/vendor/bin/phpcs --standard=./build/psr12/ruleset.xml .
+composer cs
 
-# Full build validation
-./libraries/vendor/bin/phing build
+# Run syntax + lint + PHP tests
+composer check
+
+# Run all checks + all tests (PHP + JS)
+composer check:all
+
+# Full build with all validations
+composer build:full
 ```
 
 ## Database Queries

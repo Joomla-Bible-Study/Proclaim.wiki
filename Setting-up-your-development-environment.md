@@ -6,6 +6,7 @@ This guide covers how to set up a development environment for contributing to Pr
 
 - PHP 8.3.0 or higher
 - [Composer](https://getcomposer.org/download/)
+- [Node.js](https://nodejs.org/) 20.0.0+ and npm 10.1.0+
 - Git
 - A local Joomla 4+ installation (or use the installer below)
 
@@ -26,6 +27,7 @@ Composer dependencies are installed to `libraries/vendor/` (non-standard locatio
 
 ```bash
 composer install --dev
+npm install
 ```
 
 This will automatically create `build.properties` from the template if it doesn't exist.
@@ -66,27 +68,34 @@ composer symlink
 | `composer joomla-install` | Download and install Joomla (choose version) |
 | `composer joomla-latest` | Show latest available Joomla version |
 | `composer symlink` | Create symbolic links to Joomla |
+| `composer clean` | Remove symbolic links (clean dev state) |
 | `composer test` | Run PHPUnit tests |
+| `composer test:js` | Run JavaScript tests (Jest) |
+| `composer test:all` | Run all tests (PHP + JS) |
+| `composer lint:syntax` | Check PHP syntax errors |
 | `composer lint` | Check code style (dry-run) |
 | `composer lint:fix` | Fix code style issues |
 | `composer cs` | Run PHPCS |
-| `composer check` | Run lint + tests together |
+| `composer check` | Run syntax + lint + PHP tests |
+| `composer check:all` | Run all checks + all tests |
+| `composer build` | Build component package (zip) |
+| `composer build:assets` | Build frontend assets (JS/CSS) |
+| `composer build:full` | Run all checks then build |
 | `composer sync-languages` | Sync and translate language files |
 | `composer sync-languages-setup` | Store Google Translate API key in 1Password |
+| `composer version -- -v X.Y.Z` | Bump version for release |
 
-## Phing Commands
+## npm Commands
 
 | Command | Description |
 |---------|-------------|
-| `./libraries/vendor/bin/phing build` | Full build (lint, phpcs, tests, package) |
-| `./libraries/vendor/bin/phing lint` | PHP syntax check only |
-| `./libraries/vendor/bin/phing phpunit` | Run PHPUnit tests |
-| `./libraries/vendor/bin/phing dev.setup` | Interactive setup wizard |
-| `./libraries/vendor/bin/phing joomla.install` | Install Joomla |
-| `./libraries/vendor/bin/phing dev.full-setup` | Full setup in one command |
-| `./libraries/vendor/bin/phing dev.Setup_Symbolic_Links` | Create symlinks to Joomla |
-| `./libraries/vendor/bin/phing sync-languages` | Sync and translate language files |
-| `./libraries/vendor/bin/phing sync-languages-setup` | Setup Google Translate API key |
+| `npm test` | Run JavaScript tests (Jest) |
+| `npm run test:watch` | Run JS tests in watch mode |
+| `npm run test:coverage` | Run JS tests with coverage report |
+| `npm run build` | Build JS and CSS assets |
+| `npm run build:js` | Build JavaScript only |
+| `npm run build:css` | Build CSS only |
+| `npm run watch` | Watch and rebuild JS on changes |
 
 ## Project Structure
 
@@ -98,6 +107,7 @@ composer symlink
 | `modules/` | Joomla modules (site and admin) | - |
 | `plugins/` | Joomla plugins (finder, task) | - |
 | `media/` | CSS, JS, and assets | - |
+| `build/` | Build scripts and configuration | - |
 
 ### MVC Pattern
 
@@ -170,6 +180,8 @@ The tool supports these Joomla language codes:
 
 ## Testing
 
+### PHP Tests
+
 Tests are located in `tests/unit/` with a structure mirroring the source:
 
 - `tests/unit/Admin/Helper/` - Admin helper tests
@@ -179,6 +191,22 @@ Tests are located in `tests/unit/` with a structure mirroring the source:
 
 Base test class: `CWM\Component\Proclaim\Tests\ProclaimTestCase`
 
+Run tests with:
+```bash
+composer test
+```
+
+### JavaScript Tests
+
+JS tests are in `tests/js/` using Jest with jsdom for DOM testing.
+
+Run tests with:
+```bash
+npm test
+```
+
+**PhpStorm Integration**: Jest is auto-detected. Use gutter icons next to tests, or right-click test files to run.
+
 ## Code Style
 
 - PSR-12 with Joomla conventions
@@ -186,6 +214,36 @@ Base test class: `CWM\Component\Proclaim\Tests\ProclaimTestCase`
 - PHPCS ruleset: `build/psr12/ruleset.xml`
 - Class naming: `Cwm` prefix (e.g., `CwmparamsModel`, `CwmteacherTable`)
 - Template files in `tmpl/` and `layouts/` are excluded from linting
+
+## Version Bumping (Releases)
+
+When preparing a release, use the version command to update all version numbers, creation dates, and copyright years across the codebase.
+
+```bash
+# Stable release
+composer version -- -v 10.2.0
+
+# Beta release
+composer version -- -v 10.2.0-beta1
+
+# Release candidate
+composer version -- -v 10.2.0-rc1
+
+# Development version
+composer version -- -v 10.2.0-dev
+
+# With custom codename
+composer version -- -v 10.2.0 -c "New Feature Name"
+
+# With custom release date
+composer version -- -v 10.2.0 -d "2026-03-15 12:00"
+```
+
+This updates:
+- `libraries/src/Version.php` - All version constants
+- All XML manifest files - version and creationDate
+- `package.json` - version field
+- Copyright years in all PHP, JS, SQL, and XML files
 
 ## Submitting Pull Requests
 

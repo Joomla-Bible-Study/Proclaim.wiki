@@ -23,6 +23,7 @@
 git clone https://github.com/YOUR-USERNAME/Proclaim.git
 cd Proclaim
 composer install --dev
+npm install
 
 # Run interactive setup (configures paths, optionally installs Joomla)
 composer setup
@@ -36,13 +37,14 @@ composer symlink
 | Command | Description |
 |---------|-------------|
 | `composer setup` | Interactive setup wizard |
-| `composer joomla-install` | Download and install Joomla (choose version) |
-| `composer joomla-latest` | Show latest available Joomla version |
+| `composer joomla-install` | Download and install Joomla |
 | `composer symlink` | Create symbolic links to Joomla |
 | `composer test` | Run PHPUnit tests |
-| `composer lint` | Check code style (dry-run) |
+| `composer check` | Run syntax + lint + tests |
+| `composer check:all` | Run all checks + all tests (PHP + JS) |
 | `composer lint:fix` | Fix code style issues |
-| `composer check` | Run lint + tests together |
+| `composer build` | Build component package (zip) |
+| `composer build:full` | Run all checks then build |
 
 See [Development Setup](Setting-up-your-development-environment) for full details.
 
@@ -68,7 +70,7 @@ See [Development Setup](Setting-up-your-development-environment) for full detail
 Want to help develop Proclaim?
 
 1. [Fork the repository](https://github.com/Joomla-Bible-Study/Proclaim/fork)
-2. Run `composer install --dev` then `composer setup`
+2. Run `composer install --dev && npm install` then `composer setup`
 3. See [Development Setup](Setting-up-your-development-environment) for full details
 4. Submit a [pull request](https://github.com/Joomla-Bible-Study/Proclaim/pulls)
 
