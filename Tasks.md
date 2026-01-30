@@ -12,7 +12,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 ### 1.1 Codebase Restructuring
 - [x] Audit and refactor code to fully utilize PHP 8.3+ features (typed properties, union types, match expressions) *(10.1)*
 - [x] Implement consistent PSR-12 coding standards throughout the codebase *(10.1)*
-- [ ] Complete migration to Joomla 4's MVC pattern for any remaining legacy code
+- [x] Complete migration to Joomla 4's MVC pattern for any remaining legacy code *(10.1 - Removed Factory::getUser(), Factory::getDate(), CMSObject)*
 - [ ] Implement proper namespacing for all classes following Joomla 4 conventions
 - [x] Remove deprecated Joomla API calls and replace with current equivalents
 - [x] Refactor JavaScript code to use ES6+ features and best practices *(10.1 - jQuery to vanilla JS)*
