@@ -82,6 +82,7 @@ composer symlink
 | `composer build:assets` | Build frontend assets (JS/CSS) |
 | `composer build:full` | Run all checks then build |
 | `composer sync-languages` | Sync and translate language files |
+| `composer sync-languages-force` | Force re-translate ALL language keys |
 | `composer sync-languages-setup` | Store Google Translate API key in 1Password |
 | `composer version -- -v X.Y.Z` | Bump version for release |
 
@@ -153,8 +154,23 @@ composer sync-languages
 This will:
 - Add missing keys from `en-GB` to all other language files
 - Automatically translate new strings using Google Translate
+- Detect when English source values have changed and re-translate affected keys
 - Remove obsolete keys no longer in the source
 - Cache translations to avoid re-translating (stored in `build/.translation_cache.json`)
+- Track source values to detect changes (stored in `build/.source_cache.json`)
+
+### Force Re-Translation
+
+If you need to refresh all translations (e.g., after major English content changes), use the force flag:
+
+```bash
+composer sync-languages-force
+```
+
+This re-translates ALL keys in all target languages, overwriting existing translations. Use this when:
+- English source values have changed significantly
+- You want to refresh machine translations with improved quality
+- The source cache was not previously tracking changes
 
 ### Alternative: Environment Variable
 
