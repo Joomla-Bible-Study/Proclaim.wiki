@@ -62,10 +62,20 @@ Codebase updates for forward compatibility with Joomla 6:
 - Updated cache management
 - Dependency injection improvements
 
+### PHP 8.3 Modernization
+Complete codebase modernization for PHP 8.3:
+
+- **Return Type Declarations**: All methods now have explicit return types
+- **Typed Properties**: Class properties use PHP 8.3 typed declarations
+- **Typed Constants**: Class constants with type declarations
+- **#[\Override] Attributes**: Methods overriding parent classes use the `#[\Override]` attribute
+- **Modern Syntax**: Uses match expressions and other PHP 8.3+ features
+
 ### Code Quality
 - Full PSR-12 coding standards compliance
 - Expanded unit test coverage (335 tests, 1118 assertions)
 - PHP CS Fixer integration
+- JavaScript testing with Jest
 
 ## Guided Tour
 A new guided tour is available after updating to help you discover the new features. Access it from the Joomla Guided Tours menu or it will appear automatically after installation.

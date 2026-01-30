@@ -10,7 +10,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 ## 1. Technical Foundation Modernization
 
 ### 1.1 Codebase Restructuring
-- [ ] Audit and refactor code to fully utilize PHP 8.3+ features (typed properties, union types, match expressions)
+- [x] Audit and refactor code to fully utilize PHP 8.3+ features (typed properties, union types, match expressions) *(10.1)*
 - [x] Implement consistent PSR-12 coding standards throughout the codebase *(10.1)*
 - [ ] Complete migration to Joomla 4's MVC pattern for any remaining legacy code
 - [ ] Implement proper namespacing for all classes following Joomla 4 conventions
@@ -137,12 +137,12 @@ For implementation strategy and phasing, see [Plan](Plan).
 ## 7. Testing and Quality Assurance
 
 ### 7.1 Automated Testing
-- [ ] Implement unit testing for core functionality
+- [x] Implement unit testing for core functionality *(10.1 - PHPUnit + Jest)*
 - [ ] Add integration tests for key workflows
 - [ ] Implement end-to-end testing for critical user journeys
 - [ ] Set up continuous integration pipeline
-- [ ] Add code coverage reporting
-- [ ] Implement static code analysis
+- [x] Add code coverage reporting *(10.1 - Jest coverage)*
+- [x] Implement static code analysis *(10.1 - PHP CS Fixer, JSHint)*
 - [ ] Create performance benchmarking tests
 
 ### 7.2 Manual Testing Procedures
