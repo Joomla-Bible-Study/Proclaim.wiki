@@ -15,8 +15,11 @@ Proclaim now supports displaying archived messages on the frontend. This allows 
 A new drag-and-drop Layout Editor for templates makes it easy to arrange display elements:
 
 - **Drag-and-Drop Interface**: Visually arrange elements across 6 rows
-- **Element Settings**: Click the gear icon to configure colspan, element type, link type, and custom CSS
+- **Element Settings**: Click the gear icon to configure element type, link type, and custom CSS
+- **Per-Element Options**: Configure show_verses and date_format per element
 - **Context Tabs**: Separate layouts for Messages, Details, Teachers, and Series views
+- **AJAX Loading**: Layout Editor loads asynchronously for faster page rendering
+- **Module Support**: The Layout Editor now works inside the Proclaim module (`mod_proclaim`) configuration via a reusable `LayoutEditorField` form field
 - **Classic Compatibility**: Changes sync with the traditional dropdown configuration
 
 ### Improved Control Panel
@@ -32,6 +35,33 @@ New batch processing capabilities for bulk operations:
 - Servers batch processing
 - Podcasts batch processing
 - Templates batch processing
+
+### Color Picker Field
+A new color picker replaces the old hex input for all color settings:
+
+- **Named Colors Tab**: Choose from 140+ CSS named colors with search filter
+- **Custom Color Tab**: Native browser color picker for any custom color
+- **Automatic Migration**: Legacy `0x` hex values are automatically converted to modern CSS format on upgrade
+
+### Simple Mode
+A new Simple Mode streamlines the admin interface for users who don't need advanced options:
+
+- **Enabled by default** on fresh installs
+- **Post-install message** guides users on how it works and how to disable it
+- **Preserved on upgrade** - respects existing settings
+
+### Integration Toggle
+Auto-detection fields for third-party integrations:
+
+- **VirtueMart Integration**: Automatically detects if VirtueMart is installed
+- **DOCman Integration**: Automatically detects if DOCman is installed
+
+### System Plugin
+A new system plugin (`plg_system_proclaim`) provides global admin functionality:
+
+- **PHP Version Check**: Displays a warning on all admin pages when PHP < 8.3 is detected
+- **Graceful Degradation**: On PHP < 8.3, the component returns a safe stub instead of crashing with parse errors
+- **Extensible**: Framework for future automation features
 
 ### Local Help Files
 Added comprehensive help documentation directly within the admin interface for all views.
@@ -80,7 +110,15 @@ Complete codebase modernization for PHP 8.3:
 ## Guided Tour
 A new guided tour is available after updating to help you discover the new features. Access it from the Joomla Guided Tours menu or it will appear automatically after installation.
 
+### Post-Install Messages
+Improved post-install message handling:
+
+- Messages preserve their read/hidden state across reinstalls and upgrades
+- Legacy messages are cleaned up automatically during migration
+
 ## Upgrade Notes
-- Minimum PHP version: 8.3.0
+- **Minimum PHP version: 8.3.0** - Sites running PHP 8.2 or lower will see a warning in the admin panel; the frontend will gracefully skip Proclaim output
 - Minimum Joomla version: 4.0
+- Color fields (template and admin settings) are automatically migrated from legacy `0x` hex to CSS named colors
+- A new system plugin is installed automatically - do not disable it while Proclaim is installed
 - Recommended: Clear cache after updating

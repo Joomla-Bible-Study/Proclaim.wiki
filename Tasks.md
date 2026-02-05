@@ -13,10 +13,10 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [x] Audit and refactor code to fully utilize PHP 8.3+ features (typed properties, union types, match expressions) *(10.1)*
 - [x] Implement consistent PSR-12 coding standards throughout the codebase *(10.1)*
 - [x] Complete migration to Joomla 4's MVC pattern for any remaining legacy code *(10.1 - Removed Factory::getUser(), Factory::getDate(), CMSObject)*
-- [ ] Implement proper namespacing for all classes following Joomla 4 conventions
+- [x] Implement proper namespacing for all classes following Joomla 4 conventions *(10.1)*
 - [x] Remove deprecated Joomla API calls and replace with current equivalents
 - [x] Refactor JavaScript code to use ES6+ features and best practices *(10.1 - jQuery to vanilla JS)*
-- [ ] Implement dependency injection where appropriate to improve testability
+- [x] Implement dependency injection where appropriate to improve testability *(10.1 - Service providers, DI container)*
 - [ ] Reduce technical debt by eliminating redundant or duplicate code
 - [x] Joomla 6 compatibility updates *(10.1)*
 
@@ -25,7 +25,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [ ] Implement indexing strategy for frequently queried fields
 - [ ] Refactor complex queries for better performance
 - [ ] Implement query caching where appropriate
-- [ ] Add database update scripts for smooth version transitions
+- [x] Add database update scripts for smooth version transitions *(10.1 - Color field migration, template migrations)*
 - [ ] Normalize database tables where needed to reduce redundancy
 - [ ] Implement prepared statements for all database queries
 
@@ -37,7 +37,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [x] Add inline help and tooltips for complex features *(10.1 - Local help files for all admin views)*
 - [ ] Create wizard-style interfaces for complex setup processes
 - [ ] Improve media management interface
-- [ ] Enhance form validation with clear error messages
+- [x] Enhance form validation with clear error messages *(10.1 - ColorPicker, IntegrationToggle, LayoutEditor fields)*
 - [x] Implement drag-and-drop functionality for template layout *(10.1 - Layout Editor)*
 - [ ] Add keyboard shortcuts for common actions
 
