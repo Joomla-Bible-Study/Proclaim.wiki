@@ -194,9 +194,38 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [ ] Optimize media processing operations
 - [ ] Implement database query logging and optimization
 
-## 10. Community and Ecosystem
+## 10. Migration and Legacy Support
 
-### 10.1 Community Building
+### 10.1 Database Migration
+- [ ] Support importing 9.x backup files and migrating to 10.x schema
+  - Would require porting migration SQL files from 9.x branch (39 files: 6.1.1 through 9.2.8)
+  - Need to handle INI→JSON params conversion
+  - Need to handle `#__bsms_version` and `#__bsms_schemaversion` table detection
+  - Consider creating a "Migration Import" wizard separate from regular restore
+- [ ] Add migration status/progress UI for long-running migrations
+- [ ] Create documentation for manual migration path (9.x → 10.x)
+
+### 10.2 Legacy Format Support (NOT PLANNED)
+The following legacy database formats are **unsupported** and cannot be directly imported:
+
+| Version | Era | Reason |
+|---------|-----|--------|
+| 6.0.x and earlier | 2011 | Schema too different, embedded media in studies table |
+| 6.1.x - 6.2.x | 2011 | Uses `#__bsms_schemaversion` table, INI params format |
+| 7.0.x - 7.1.x | 2011-2012 | Major schema differences, removed tables |
+
+**Recommended migration path for legacy databases:**
+1. Install Proclaim 9.2.8 on Joomla 3.x
+2. Import/restore the old database backup
+3. Run the 9.x migration (handles 6.0.8+ automatically)
+4. Export using 9.x backup function
+5. Import into Proclaim 10.x on Joomla 5/6
+
+---
+
+## 11. Community and Ecosystem
+
+### 11.1 Community Building
 - [ ] Create developer community forum
 - [ ] Implement contribution recognition system
 - [ ] Develop plugin marketplace
@@ -205,7 +234,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [ ] Organize virtual meetups or conferences
 - [ ] Develop mentorship program for new contributors
 
-### 10.2 Ecosystem Expansion
+### 11.2 Ecosystem Expansion
 - [ ] Create template marketplace
 - [ ] Develop plugin extension framework
 - [ ] Implement theme customization system
