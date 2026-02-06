@@ -14,10 +14,10 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [x] Implement consistent PSR-12 coding standards throughout the codebase *(10.1)*
 - [x] Complete migration to Joomla 4's MVC pattern for any remaining legacy code *(10.1 - Removed Factory::getUser(), Factory::getDate(), CMSObject)*
 - [x] Implement proper namespacing for all classes following Joomla 4 conventions *(10.1)*
-- [x] Remove deprecated Joomla API calls and replace with current equivalents
+- [ ] Remove deprecated Joomla API calls and replace with current equivalents *(Partial - remaining: `jimport()` calls, `getErrorMsg()` usage)*
 - [x] Refactor JavaScript code to use ES6+ features and best practices *(10.1 - jQuery to vanilla JS)*
 - [x] Implement dependency injection where appropriate to improve testability *(10.1 - Service providers, DI container)*
-- [ ] Reduce technical debt by eliminating redundant or duplicate code
+- [ ] Reduce technical debt by eliminating redundant or duplicate code *(In progress - Model and Table direct instantiation replaced with MVCFactory, Cwmassets::build() made static)*
 - [x] Joomla 6 compatibility updates *(10.1)*
 
 ### 1.2 Database Optimization
@@ -79,7 +79,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [ ] Implement consistent input validation across all forms
 - [ ] Add server-side validation to complement client-side checks
 - [ ] Sanitize all output to prevent XSS attacks
-- [ ] Implement CSRF protection on all forms
+- [x] Implement CSRF protection on all forms *(10.1 - Session token checks and timeout handling added to controllers)*
 - [ ] Review and enhance SQL query security
 - [ ] Implement content security policy (CSP)
 - [ ] Add rate limiting for form submissions

@@ -103,9 +103,11 @@ Complete codebase modernization for PHP 8.3:
 
 ### Code Quality
 - Full PSR-12 coding standards compliance
-- Expanded unit test coverage (335 tests, 1118 assertions)
+- Expanded unit test coverage (358 PHPUnit tests, 1162 assertions; 120 Jest tests)
 - PHP CS Fixer integration
 - JavaScript testing with Jest
+- Replaced direct Model and Table instantiation with Joomla 4 MVCFactory patterns
+- CSRF token checks and session timeout handling added to all controllers
 
 ## Guided Tour
 A new guided tour is available after updating to help you discover the new features. Access it from the Joomla Guided Tours menu or it will appear automatically after installation.
