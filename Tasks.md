@@ -42,14 +42,14 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [x] Add keyboard shortcuts for common actions *(10.1 - Ctrl+S save, Ctrl+Shift+S save & close, Ctrl+Shift+N save & new, Escape cancel)*
 
 ### 2.2 Frontend Experience
-- [ ] Implement responsive design for all templates *(Discussion #928 - mobile-first responsive templates)*
+- [x] Implement responsive design for all templates *(10.1 - Flexbox podcast layout, mobile breakpoints in cwmcore/general/podcast CSS, col-lg→col-12 col-md-6 col-lg responsive grid across 10+ templates — PR #1041)*
 - [ ] Add AJAX-powered filtering and searching
 - [x] Improve playback experience for audio and video *(10.1 - Fancybox lightbox player with error handling and dynamic player wrapper)*
 - [x] Enhance social sharing capabilities
 - [x] Implement accessibility improvements (WCAG compliance) *(10.1 - WCAG 2.1 Level A)*
 - [ ] Optimize page load times for study listings *(Partial - pagination implemented, no infinite scroll)*
 - [x] Implement lazy loading for media content *(10.1 - template-lazyload.js with IntersectionObserver patterns)*
-- [ ] Add print-friendly versions of study content *(Partial - print stylesheet exists, no dedicated print view/button)*
+- [x] Add print-friendly versions of study content *(10.1 - tmpl=component popup window, proclaim-print.css, text-based scripture passage for print, template-agnostic design — PR #1040)*
 - [x] Archived messages display on frontend *(10.1)*
 
 ## 3. Media Handling Enhancements
@@ -109,7 +109,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [ ] Add support for popular calendar systems
 - [ ] Implement integration with email marketing platforms
 - [ ] Add support for social media auto-posting
-- [ ] Create integration with Bible reference APIs
+- [ ] Create integration with Bible reference APIs *(Researched: API.Bible recommended as primary — 2500+ translations, free for churches, server-side PHP with caching; replaces BibleGateway iframe approach)*
 - [ ] Implement integration with streaming platforms
 - [ ] Add support for payment gateways for donations
 
@@ -157,7 +157,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 ## 8. Documentation and Support
 
 ### 8.1 User Documentation
-- [ ] Create step-by-step getting started guide *(Discussion #846 - first-time setup wizard/guide)*
+- [x] Create step-by-step getting started guide *(10.1 - 12-step Joomla Guided Tour: CPanel→Teachers→Series→Messages→Templates→Menu Item, post-install message trigger — PR #1042)*
 - [x] Develop comprehensive admin manual *(10.1 - 31 help files covering all admin views)*
 - [x] Add context-sensitive help throughout the interface *(10.1 - Local help files with ToolbarHelper::help() on every view)*
 - [ ] Create video tutorials for common tasks
