@@ -42,7 +42,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [x] Add keyboard shortcuts for common actions *(10.1 - Ctrl+S save, Ctrl+Shift+S save & close, Ctrl+Shift+N save & new, Escape cancel)*
 
 ### 2.2 Frontend Experience
-- [ ] Implement responsive design for all templates
+- [ ] Implement responsive design for all templates *(Discussion #928 - mobile-first responsive templates)*
 - [ ] Add AJAX-powered filtering and searching
 - [x] Improve playback experience for audio and video *(10.1 - Fancybox lightbox player with error handling and dynamic player wrapper)*
 - [x] Enhance social sharing capabilities
@@ -56,7 +56,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 
 ### 3.1 Media Processing
 - [ ] Implement automatic transcoding for different devices/bandwidths
-- [ ] Add support for additional video platforms beyond YouTube
+- [ ] Add support for additional video platforms beyond YouTube *(Discussion #845 - Vimeo, Wistia, etc.)*
 - [ ] Implement progressive loading for large media files
 - [ ] Add automatic thumbnail generation
 - [x] Improve media metadata extraction and display *(10.1 - Metadata and duration fix JS helpers)*
@@ -121,8 +121,8 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [ ] Add annotation capabilities for study notes
 - [ ] Develop presentation mode for live settings
 - [x] Add support for multilingual content *(10.1 - Joomla language system integrated, 7+ translations via sync-languages)*
-- [ ] Implement related studies suggestions
-- [ ] Add Bible verse popup/tooltip functionality
+- [ ] Implement related studies suggestions *(Discussion #968 - suggest related messages by topic/teacher/series)*
+- [ ] Add Bible verse popup/tooltip functionality *(Discussion #973 - inline Bible reference tooltips with verse text)*
 - [ ] Implement print-to-PDF functionality
 
 ### 6.2 Analytics and Insights
@@ -138,7 +138,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 
 ### 7.1 Automated Testing
 - [x] Implement unit testing for core functionality *(10.1 - PHPUnit + Jest)*
-- [ ] Add integration tests for key workflows
+- [x] Add integration tests for key workflows *(10.1 - 76 integration tests: Table check() validation, Cwmthumbnail helper logic, Cwmstats caching — PR #1039)*
 - [ ] Implement end-to-end testing for critical user journeys
 - [x] Set up continuous integration pipeline *(10.1 - GitHub Actions CI workflow: PHP 8.3 lint+PHPUnit, Node 20 Jest, runs on push/PR to development and 10.x)*
 - [x] Add code coverage reporting *(10.1 - Jest coverage)*
@@ -157,7 +157,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 ## 8. Documentation and Support
 
 ### 8.1 User Documentation
-- [ ] Create step-by-step getting started guide
+- [ ] Create step-by-step getting started guide *(Discussion #846 - first-time setup wizard/guide)*
 - [x] Develop comprehensive admin manual *(10.1 - 31 help files covering all admin views)*
 - [x] Add context-sensitive help throughout the interface *(10.1 - Local help files with ToolbarHelper::help() on every view)*
 - [ ] Create video tutorials for common tasks
@@ -195,6 +195,11 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [ ] Implement database query logging and optimization
 
 ## 10. Migration and Legacy Support
+
+### 9.3 Content Workflow
+- [ ] Implement bulk import for messages from CSV/spreadsheet *(Discussion #936 - mass import existing sermon archives)*
+- [ ] Add scheduled publishing / auto-publish for messages *(Discussion #935 - queue sermons for future publication)*
+- [ ] Implement multi-site content synchronization *(Discussion #927 - share sermon libraries across Joomla installations)*
 
 ### 10.1 Database Migration
 - [ ] Support importing 9.x backup files and migrating to 10.x schema
