@@ -140,7 +140,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [x] Implement unit testing for core functionality *(10.1 - PHPUnit + Jest)*
 - [ ] Add integration tests for key workflows
 - [ ] Implement end-to-end testing for critical user journeys
-- [ ] Set up continuous integration pipeline *(Partial - CodeQL workflow exists, no build/test runner)*
+- [x] Set up continuous integration pipeline *(10.1 - GitHub Actions CI workflow: PHP 8.3 lint+PHPUnit, Node 20 Jest, runs on push/PR to development and 10.x)*
 - [x] Add code coverage reporting *(10.1 - Jest coverage)*
 - [x] Implement static code analysis *(10.1 - PHP CS Fixer, JSHint)*
 - [ ] Create performance benchmarking tests
