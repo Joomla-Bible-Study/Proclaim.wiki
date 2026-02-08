@@ -24,7 +24,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [x] Review and optimize database schema for performance *(10.1 - Comprehensive query pattern audit, 17 new composite indexes)*
 - [x] Implement indexing strategy for frequently queried fields *(10.1 - Composite indexes on published+access+series/teacher/location/messagetype/book/language/dates)*
 - [x] Refactor complex queries for better performance *(10.1 - quoteName() refactoring, query builder cleanup)*
-- [ ] Implement query caching where appropriate *(Partial - Joomla system cache only, no application-level query caching)*
+- [x] Implement query caching where appropriate *(10.1 - Static request-scope caching in CwmcountHelper, Cwmstats (8 methods), instance filterCache in CwmsermonsModel and CwmseriesdisplaysModel)*
 - [x] Add database update scripts for smooth version transitions *(10.1 - Color field migration, template migrations)*
 - [x] Normalize database tables where needed to reduce redundancy *(10.1 - Schema follows 3NF with proper entity separation)*
 - [x] Implement prepared statements for all database queries *(10.1 - Joomla query builder with parameterized queries throughout)*
