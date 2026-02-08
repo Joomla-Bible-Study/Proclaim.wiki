@@ -81,7 +81,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [x] Sanitize all output to prevent XSS attacks *(10.1 - `$this->escape()`, `Text::_()`, `htmlspecialchars()` used consistently across templates)*
 - [x] Implement CSRF protection on all forms *(10.1 - Session token checks and timeout handling added to controllers)*
 - [x] Review and enhance SQL query security *(10.1 - All SQL identifiers wrapped with `quoteName()`, prepared statement patterns)*
-- [ ] Implement content security policy (CSP)
+- [x] Implement content security policy (CSP) *(10.1 - CSP headers via system plugin onAfterRender, configurable enable toggle and extra trusted domains in admin settings, defaults allow self/inline/YouTube/Vimeo)*
 - [x] Add rate limiting for form submissions *(10.1 - Session-based POST throttling with configurable max/window in admin settings)*
 
 ### 4.2 Access Control
