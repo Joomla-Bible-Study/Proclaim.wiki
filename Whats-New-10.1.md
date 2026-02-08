@@ -74,6 +74,16 @@ The Template Code editor now includes a smart snippet insertion panel:
 - **Cursor Insertion**: Click any snippet to insert code at the current cursor position in the CodeMirror editor
 - **Visual Feedback**: Clicked buttons briefly flash green to confirm insertion
 
+### Print-Friendly Sermon View
+A new print feature for the sermon detail page creates clean, paper-optimized output:
+
+- **Print Button**: Appears in the top-right of the sermon detail view
+- **Smart Hiding**: Automatically hides media players, social sharing, comments, podcast subscribe, and navigation in print
+- **Paper-Optimized**: 12pt typography, proper page breaks, black-on-white output
+- **Link URLs**: External links show their full URL in parentheses for paper reference
+- **Custom Templates**: Add `proclaim-no-print` CSS class to any element to hide it in print
+- See [Print-Friendly View](Print-Friendly-View) for full documentation
+
 ## Improvements
 
 ### Deprecated API Removal
