@@ -21,8 +21,8 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [x] Joomla 6 compatibility updates *(10.1)*
 
 ### 1.2 Database Optimization
-- [ ] Review and optimize database schema for performance *(Partial - 53 indexes defined, but no comprehensive audit)*
-- [ ] Implement indexing strategy for frequently queried fields *(Partial - basic indexes exist on state, access, relationships)*
+- [x] Review and optimize database schema for performance *(10.1 - Comprehensive query pattern audit, 17 new composite indexes)*
+- [x] Implement indexing strategy for frequently queried fields *(10.1 - Composite indexes on published+access+series/teacher/location/messagetype/book/language/dates)*
 - [x] Refactor complex queries for better performance *(10.1 - quoteName() refactoring, query builder cleanup)*
 - [ ] Implement query caching where appropriate *(Partial - Joomla system cache only, no application-level query caching)*
 - [x] Add database update scripts for smooth version transitions *(10.1 - Color field migration, template migrations)*
