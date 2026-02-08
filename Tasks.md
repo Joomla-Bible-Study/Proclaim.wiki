@@ -171,7 +171,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [ ] Add inline code documentation *(Partial - PHPDoc blocks on main classes, some gaps)*
 - [ ] Develop contribution guidelines
 - [ ] Create example extensions
-- [ ] Document database schema
+- [x] Document database schema *(10.1 - Comprehensive Database-Schema.md wiki page: 15 tables, ER diagram, all columns/indexes/relationships/Table class mappings)*
 - [ ] Provide API reference documentation
 
 ## 9. Performance Optimization
