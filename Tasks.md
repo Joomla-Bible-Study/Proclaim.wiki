@@ -39,7 +39,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [ ] Improve media management interface
 - [x] Enhance form validation with clear error messages *(10.1 - ColorPicker, IntegrationToggle, LayoutEditor fields)*
 - [x] Implement drag-and-drop functionality for template layout *(10.1 - Layout Editor)*
-- [ ] Add keyboard shortcuts for common actions
+- [x] Add keyboard shortcuts for common actions *(10.1 - Ctrl+S save, Ctrl+Shift+S save & close, Ctrl+Shift+N save & new, Escape cancel)*
 
 ### 2.2 Frontend Experience
 - [ ] Implement responsive design for all templates
@@ -82,13 +82,13 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [x] Implement CSRF protection on all forms *(10.1 - Session token checks and timeout handling added to controllers)*
 - [x] Review and enhance SQL query security *(10.1 - All SQL identifiers wrapped with `quoteName()`, prepared statement patterns)*
 - [ ] Implement content security policy (CSP)
-- [ ] Add rate limiting for form submissions
+- [x] Add rate limiting for form submissions *(10.1 - Session-based POST throttling with configurable max/window in admin settings)*
 
 ### 4.2 Access Control
 - [x] Implement role-based access control for admin functions *(10.1 - `access.xml` defines 11 sections with granular permissions, `authorise()` checks in controllers)*
 - [x] Add granular permissions for content management *(10.1 - Per-section permissions for messages, teachers, templates, etc. with asset tracking)*
 - [x] Enhance frontend access controls for restricted content *(10.1 - `getAuthorisedViewLevels()` filtering, publish state checks, date-based filtering in site models)*
-- [ ] Implement audit logging for sensitive operations *(Partial - error logging present, but no CRUD audit trail)*
+- [x] Implement audit logging for sensitive operations *(10.1 - Joomla com_actionlogs integration for messages, teachers, servers, podcasts, templates)*
 - ~~Add two-factor authentication for admin access~~ *(Joomla core, not component-level)*
 - ~~Review and enhance password policies~~ *(Joomla core, not component-level)*
 - [x] Implement secure session management *(10.1 - 63 `Session::checkToken()` calls across controllers, `getIdentity()` used everywhere)*
