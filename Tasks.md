@@ -76,8 +76,8 @@ For implementation strategy and phasing, see [Plan](Plan).
 ## 4. Security Enhancements
 
 ### 4.1 Input Validation and Sanitization
-- [ ] Implement consistent input validation across all forms *(Partial - `filter` attributes on most fields, some text/URL fields missing `validate`)*
-- [ ] Add server-side validation to complement client-side checks *(Minimal - only 2 models have custom `validate()`, 1 table has `check()`)*
+- [x] Implement consistent input validation across all forms *(10.1 - URL `type="url"` + `validate="url"`, email `validate="email"`, `filter="int"` on numeric, `filter="trim"` on required text, `filter="string"` on free-text fields)*
+- [x] Add server-side validation to complement client-side checks *(10.1 - `check()` overrides on all 9 entity Table classes with `\UnexpectedValueException` for required fields)*
 - [x] Sanitize all output to prevent XSS attacks *(10.1 - `$this->escape()`, `Text::_()`, `htmlspecialchars()` used consistently across templates)*
 - [x] Implement CSRF protection on all forms *(10.1 - Session token checks and timeout handling added to controllers)*
 - [x] Review and enhance SQL query security *(10.1 - All SQL identifiers wrapped with `quoteName()`, prepared statement patterns)*
