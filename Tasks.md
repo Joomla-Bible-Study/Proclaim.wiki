@@ -76,22 +76,22 @@ For implementation strategy and phasing, see [Plan](Plan).
 ## 4. Security Enhancements
 
 ### 4.1 Input Validation and Sanitization
-- [ ] Implement consistent input validation across all forms
-- [ ] Add server-side validation to complement client-side checks
-- [ ] Sanitize all output to prevent XSS attacks
+- [ ] Implement consistent input validation across all forms *(Partial - `filter` attributes on most fields, some text/URL fields missing `validate`)*
+- [ ] Add server-side validation to complement client-side checks *(Minimal - only 2 models have custom `validate()`, 1 table has `check()`)*
+- [x] Sanitize all output to prevent XSS attacks *(10.1 - `$this->escape()`, `Text::_()`, `htmlspecialchars()` used consistently across templates)*
 - [x] Implement CSRF protection on all forms *(10.1 - Session token checks and timeout handling added to controllers)*
 - [x] Review and enhance SQL query security *(10.1 - All SQL identifiers wrapped with `quoteName()`, prepared statement patterns)*
 - [ ] Implement content security policy (CSP)
 - [ ] Add rate limiting for form submissions
 
 ### 4.2 Access Control
-- [ ] Implement role-based access control for admin functions
-- [ ] Add granular permissions for content management
-- [ ] Enhance frontend access controls for restricted content
-- [ ] Implement audit logging for sensitive operations
-- [ ] Add two-factor authentication for admin access
-- [ ] Review and enhance password policies
-- [ ] Implement secure session management
+- [x] Implement role-based access control for admin functions *(10.1 - `access.xml` defines 11 sections with granular permissions, `authorise()` checks in controllers)*
+- [x] Add granular permissions for content management *(10.1 - Per-section permissions for messages, teachers, templates, etc. with asset tracking)*
+- [x] Enhance frontend access controls for restricted content *(10.1 - `getAuthorisedViewLevels()` filtering, publish state checks, date-based filtering in site models)*
+- [ ] Implement audit logging for sensitive operations *(Partial - error logging present, but no CRUD audit trail)*
+- ~~Add two-factor authentication for admin access~~ *(Joomla core, not component-level)*
+- ~~Review and enhance password policies~~ *(Joomla core, not component-level)*
+- [x] Implement secure session management *(10.1 - 63 `Session::checkToken()` calls across controllers, `getIdentity()` used everywhere)*
 
 ## 5. Integration and Extensibility
 
