@@ -14,10 +14,10 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [x] Implement consistent PSR-12 coding standards throughout the codebase *(10.1)*
 - [x] Complete migration to Joomla 4's MVC pattern for any remaining legacy code *(10.1 - Removed Factory::getUser(), Factory::getDate(), CMSObject)*
 - [x] Implement proper namespacing for all classes following Joomla 4 conventions *(10.1)*
-- [ ] Remove deprecated Joomla API calls and replace with current equivalents *(Partial - `jimport()`, `getErrorMsg()`, `new Input()`, `getSession()->get('user')` done; remaining: ~52 `getError()`/`setError()`)*
+- [x] Remove deprecated Joomla API calls and replace with current equivalents *(10.1 - `jimport()`, `getErrorMsg()`, `new Input()`, `getSession()->get('user')`, `getError()`/`setError()` → exceptions)*
 - [x] Refactor JavaScript code to use ES6+ features and best practices *(10.1 - jQuery to vanilla JS)*
 - [x] Implement dependency injection where appropriate to improve testability *(10.1 - Service providers, DI container)*
-- [ ] Reduce technical debt by eliminating redundant or duplicate code *(In progress - MVCFactory for Models/Tables, Cwmassets static, Input/Session cleanups; remaining: ~84 `$this->_db`, ~11 raw SQL field concat)*
+- [x] Reduce technical debt by eliminating redundant or duplicate code *(10.1 - MVCFactory for Models/Tables, Cwmassets static, Input/Session cleanups, `$this->_db`/`getDbo()` → `getDatabase()`, raw SQL identifiers → `quoteName()`)*
 - [x] Joomla 6 compatibility updates *(10.1)*
 
 ### 1.2 Database Optimization
@@ -80,7 +80,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [ ] Add server-side validation to complement client-side checks
 - [ ] Sanitize all output to prevent XSS attacks
 - [x] Implement CSRF protection on all forms *(10.1 - Session token checks and timeout handling added to controllers)*
-- [ ] Review and enhance SQL query security
+- [x] Review and enhance SQL query security *(10.1 - All SQL identifiers wrapped with `quoteName()`, prepared statement patterns)*
 - [ ] Implement content security policy (CSP)
 - [ ] Add rate limiting for form submissions
 

@@ -66,7 +66,25 @@ A new system plugin (`plg_system_proclaim`) provides global admin functionality:
 ### Local Help Files
 Added comprehensive help documentation directly within the admin interface for all views.
 
+### Template Code Snippet Panel
+The Template Code editor now includes a smart snippet insertion panel:
+
+- **Sidebar Panel**: Scrollable panel with organized PHP code snippet buttons
+- **Type Filtering**: Automatically shows only relevant snippets for the selected template type (7 types supported)
+- **Cursor Insertion**: Click any snippet to insert code at the current cursor position in the CodeMirror editor
+- **Visual Feedback**: Clicked buttons briefly flash green to confirm insertion
+
 ## Improvements
+
+### Deprecated API Removal
+Complete removal of all deprecated Joomla API patterns:
+
+- Replaced `getError()`/`setError()` with proper exception handling
+- Replaced `$this->_db` and `getDbo()` with `getDatabase()`
+- Replaced `jimport()`, `getErrorMsg()`, `new Input()`, `getSession()->get('user')` with modern equivalents
+- Wrapped all raw SQL identifiers with `quoteName()` for cross-database safety
+- Removed Joomla 3 legacy markup (Bootstrap 2/3 classes, `row-fluid`, `getLabel`/`getInput`)
+- Replaced `getLabel()`/`getInput()` with `renderField()` across all admin edit templates
 
 ### Accessibility Enhancements
 Significant improvements to meet WCAG 2.1 Level A standards:
@@ -108,6 +126,8 @@ Complete codebase modernization for PHP 8.3:
 - JavaScript testing with Jest
 - Replaced direct Model and Table instantiation with Joomla 4 MVCFactory patterns
 - CSRF token checks and session timeout handling added to all controllers
+- Zero deprecated Joomla API calls remaining in own code
+- All SQL identifiers properly quoted with `quoteName()` for injection safety
 
 ## Guided Tour
 A new guided tour is available after updating to help you discover the new features. Access it from the Joomla Guided Tours menu or it will appear automatically after installation.
