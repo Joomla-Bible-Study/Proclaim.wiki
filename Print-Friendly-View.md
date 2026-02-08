@@ -4,7 +4,9 @@ Proclaim includes a built-in print feature that creates clean, paper-optimized o
 
 ## How It Works
 
-When viewing any sermon detail page, a **Print** button appears in the top-right corner of the content area.
+When viewing any sermon detail page, a **Print** button appears in the top-right corner of the content area. Clicking it opens a **popup window** with a clean, template-free view of the sermon content (using Joomla's `tmpl=component` mode). The popup includes a second Print button that triggers the browser's print dialog.
+
+This popup approach is **template-agnostic** — it works identically regardless of which Joomla template (Cassiopeia, JA, YOOtheme, etc.) your site uses, because `tmpl=component` strips all template chrome automatically.
 
 ### Screen View (Normal)
 
@@ -32,7 +34,7 @@ When viewing any sermon detail page, a **Print** button appears in the top-right
 | |       Download MP3 (24.5 MB)                              |  |
 | +----------------------------------------------------------+  |
 |                                                                |
-| "Now faith is the substance of things hoped for..."            |
+| [Show/Hide Scripture]                                          |
 | ______________________________________________________________ |
 |                                                                |
 | In this passage, the author of Hebrews provides us with one   |
@@ -45,26 +47,19 @@ When viewing any sermon detail page, a **Print** button appears in the top-right
 | 3. Faith is rewarded...                                        |
 |                                                                |
 | Comments (2)                                                   |
-| +----------------------------------------------------------+  |
-| | Sarah Johnson - Feb 3, 2026                               |  |
-| | What a wonderful message!                                  |  |
-| +----------------------------------------------------------+  |
-| | David Park - Feb 4, 2026                                   |  |
-| | Thank you Pastor James.                                    |  |
-| +----------------------------------------------------------+  |
-|                                                                |
 | <- Return to Sermon List                                       |
 +---------------------------------------------------------------+
 | [Site Footer]                                                  |
 +---------------------------------------------------------------+
 ```
 
-### Print View (What Prints)
+### Print Popup Window
 
-When the user clicks **Print** (or presses Ctrl+P / Cmd+P), the browser print dialog opens. The following elements are **automatically hidden** in print:
+When the Print button is clicked, a popup window opens showing only the sermon content:
 
 ```
 +---------------------------------------------------------------+
+|                                         [ Print this page ]    |
 |                                                                |
 | Walking in Faith: Trusting God Through Uncertainty  [Archived] |
 | ______________________________________________________________ |
@@ -73,7 +68,9 @@ When the user clicks **Print** (or presses Ctrl+P / Cmd+P), the browser print di
 | Scripture: Hebrews 11:1-6                                      |
 | Published: February 2, 2026                                    |
 |                                                                |
-| "Now faith is the substance of things hoped for..."            |
+| ______________________________________________________________ |
+| Bible Passage                                                  |
+| Hebrews 11:1-6                                                 |
 | ______________________________________________________________ |
 |                                                                |
 | In this passage, the author of Hebrews provides us with one   |
@@ -90,17 +87,18 @@ When the user clicks **Print** (or presses Ctrl+P / Cmd+P), the browser print di
 
 ## What Gets Hidden in Print
 
-| Element | Reason |
-|---------|--------|
-| Site header and navigation | Not relevant on paper |
-| Print button | Circular - no need to print the print button |
-| Podcast subscribe links | Not clickable on paper |
-| Social sharing buttons | Not functional on paper |
-| Audio/video media players | Cannot play on paper |
-| Download buttons | Not clickable on paper |
-| Comments section | Keeps printout focused on sermon content |
-| Footer navigation links | Not needed on paper |
-| Breadcrumbs | Navigation aid, not content |
+| Element | How Hidden | Reason |
+|---------|-----------|--------|
+| Site header and navigation | `tmpl=component` | Not relevant on paper |
+| Sidebar and modules | `tmpl=component` | Not relevant on paper |
+| Site footer | `tmpl=component` | Not relevant on paper |
+| Print button | CSS `.proclaim-no-print` | No need to print the print button |
+| Podcast subscribe links | PHP `$isPrint` check | Not clickable on paper |
+| Social sharing buttons | PHP `$isPrint` check | Not functional on paper |
+| Audio/video media players | CSS `iframe, video, audio` | Cannot play on paper |
+| Download buttons | CSS `.media-download-btn` | Not clickable on paper |
+| Comments section | PHP `$isPrint` check | Keeps printout focused on content |
+| Footer navigation links | PHP `$isPrint` check | Not needed on paper |
 
 ## What Stays Visible in Print
 
@@ -110,7 +108,7 @@ When the user clicks **Print** (or presses Ctrl+P / Cmd+P), the browser print di
 | Teacher name | Who delivered the message |
 | Scripture reference | Book, chapter, and verse |
 | Publication date | When the sermon was published |
-| Scripture passage text | Full passage quotation |
+| Scripture passage | Shown as a text reference (the BibleGateway iframe is replaced with a plain text citation) |
 | Sermon study text | Complete sermon notes and content |
 | Section headings | Properly formatted for paper |
 | Images | Scaled to fit page width |
@@ -126,19 +124,20 @@ The print stylesheet (`proclaim-print.css`) applies these paper-optimized styles
 - **Link URLs**: External links show their full URL in parentheses (e.g., "Visit our site (https://example.com)")
 - **Images**: Scaled to fit within page margins, won't break across pages
 - **Archive badge**: Shown as a simple bordered label instead of colored background
+- **Scripture passage**: Rendered as text reference with borders, instead of the interactive toggle/iframe
 
 ## Template Compatibility
 
-The print feature works with all sermon detail templates:
+Because the print view uses `tmpl=component`, the print output is **completely independent of the site template**. It works identically with:
 
-| Template | Print Support |
-|----------|---------------|
-| Default (main) | Full - social sharing, podcast, media players hidden |
-| Simple | Full - media players hidden via CSS |
-| Fluid Detail | Full - social sharing hidden, legacy echo bug fixed |
-| Custom templates | Partial - CSS hides standard elements; custom elements may need `proclaim-no-print` class |
+- Cassiopeia (default Joomla 5 template)
+- JA templates
+- YOOtheme Pro
+- Any other Joomla template
 
-### Adding Print-Hide to Custom Templates
+The print CSS only targets Proclaim's own CSS classes and HTML elements.
+
+### Custom Template Code
 
 If you have custom template code with elements that should not print, add the `proclaim-no-print` CSS class:
 
