@@ -161,15 +161,15 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [x] Develop comprehensive admin manual *(10.1 - 31 help files covering all admin views)*
 - [x] Add context-sensitive help throughout the interface *(10.1 - Local help files with ToolbarHelper::help() on every view)*
 - [ ] Create video tutorials for common tasks
-- [ ] Develop template customization guide
-- [ ] Create troubleshooting and FAQ documentation
+- [x] Develop template customization guide *(10.1 - Template-Customization-Guide.md wiki page: Layout Editor, template code files, variables, settings, best practices)*
+- [x] Create troubleshooting and FAQ documentation *(10.1 - Troubleshooting-FAQ.md wiki page: Installation, templates, media, backup, performance, common errors)*
 - [ ] Implement searchable knowledge base
 
 ### 8.2 Developer Resources
 - [x] Document code architecture and patterns *(10.1 - CLAUDE.md with directory structure, MVC patterns, custom fields, layout editor architecture)*
 - [ ] Create plugin development guide
 - [ ] Add inline code documentation *(Partial - PHPDoc blocks on main classes, some gaps)*
-- [ ] Develop contribution guidelines
+- [x] Develop contribution guidelines *(10.1 - CONTRIBUTING.md: PSR-12, Joomla 4+ APIs, branch strategy, PR process, testing — PR #1043)*
 - [ ] Create example extensions
 - [x] Document database schema *(10.1 - Comprehensive Database-Schema.md wiki page: 15 tables, ER diagram, all columns/indexes/relationships/Table class mappings)*
 - [ ] Provide API reference documentation
@@ -177,7 +177,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 ## 9. Performance Optimization
 
 ### 9.1 Frontend Performance
-- [ ] Optimize CSS and JavaScript loading
+- [x] Optimize CSS and JavaScript loading *(10.1 - Fixed missing WebAssetManager registrations, removed jQuery dependency from cwmcorejs, removed unused assets, audit completed — PR #1043)*
 - [x] Implement asset bundling and minification *(10.1 - Rollup + Terser build pipeline, 26 minified JS/CSS files)*
 - [x] Add lazy loading for images and media *(10.1 - template-lazyload.js with IntersectionObserver, LayoutEditorField lazy="true")*
 - [x] Optimize database queries for frontend pages *(10.1 - quoteName() refactoring, proper query builder usage)*
