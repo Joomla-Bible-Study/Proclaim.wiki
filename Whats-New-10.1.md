@@ -28,6 +28,7 @@ The administrative Control Panel has been redesigned with improved interactions:
 - **Hover Effects**: Visual feedback when hovering over CPanel buttons
 - **Dark Mode Support**: Full compatibility with Joomla's dark mode theme
 - **Improved Layout**: Better organization of navigation elements
+- **Podcast Task Warning**: Dashboard shows a warning alert when the Podcast scheduled task is not enabled, with a direct link to the Scheduler
 
 ### Batch Processing
 New batch processing capabilities for bulk operations:
