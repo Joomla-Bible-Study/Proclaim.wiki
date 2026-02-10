@@ -84,6 +84,24 @@ A new print feature for the sermon detail page creates clean, paper-optimized ou
 - **Custom Templates**: Add `proclaim-no-print` CSS class to any element to hide it in print
 - See [Print-Friendly View](Print-Friendly-View) for full documentation
 
+### Bible API Provider Architecture
+A new multi-provider Bible scripture system with GDPR-compliant translation management:
+
+- **Three Providers**: GetBible (free, no key required), API.Bible (2500+ translations, free API key), and Local (offline, always available)
+- **Two-Level Config**: Provider settings in admin center, per-message bible_version selection
+- **Local Translation Management**: Download, cache, and manage Bible translations locally with estimated size display before download
+- **Frontend Version Switcher**: AJAX-powered scripture version switching on the sermon detail page
+- **BibleImporter**: GetBible v2 API book-by-book download with progress tracking
+- **GDPR Annotations**: All external API fields document privacy implications; Local provider always available as offline default
+- **Layout Editor Integration**: Centralized script options into reusable layout, dynamic dropdown extraction from form fields
+
+### Auto-Archive Scheduled Task
+A new Joomla scheduled task for automatically archiving old messages:
+
+- **Configurable Age Threshold**: Set how many days before messages are automatically archived
+- **Task Plugin Integration**: Runs via Joomla's built-in Task Scheduler (System > Scheduled Tasks)
+- **Safe Operation**: Only archives published messages past the threshold; does not affect already archived or trashed items
+
 ## Improvements
 
 ### Deprecated API Removal

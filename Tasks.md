@@ -109,7 +109,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [ ] Add support for popular calendar systems
 - [ ] Implement integration with email marketing platforms
 - [ ] Add support for social media auto-posting
-- [ ] Create integration with Bible reference APIs *(Researched: API.Bible recommended as primary — 2500+ translations, free for churches, server-side PHP with caching; replaces BibleGateway iframe approach)*
+- [x] Create integration with Bible reference APIs *(10.1 - Multi-provider architecture: GetBible, API.Bible, Local providers; two-level config; per-message bible_version; local translation management with download/cache; AJAX frontend version switcher; GDPR annotations — PR #1044)*
 - [ ] Implement integration with streaming platforms
 - [ ] Add support for payment gateways for donations
 
@@ -198,6 +198,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 
 ### 9.3 Content Workflow
 - [ ] Implement bulk import for messages from CSV/spreadsheet *(Discussion #936 - mass import existing sermon archives)*
+- [x] Add scheduled auto-archive for messages *(10.1 - Joomla Task Scheduler plugin with configurable age threshold, archives published messages past cutoff — PR #1045)*
 - [ ] Add scheduled publishing / auto-publish for messages *(Discussion #935 - queue sermons for future publication)*
 - [ ] Implement multi-site content synchronization *(Discussion #927 - share sermon libraries across Joomla installations)*
 
