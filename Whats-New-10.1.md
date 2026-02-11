@@ -77,6 +77,21 @@ The Template Code editor now includes a smart snippet insertion panel:
 - **Cursor Insertion**: Click any snippet to insert code at the current cursor position in the CodeMirror editor
 - **Visual Feedback**: Clicked buttons briefly flash green to confirm insertion
 
+### Link to Series from Detail Page
+A new "Link to Series" option (link type 10) enables series elements on the sermon detail page to link back to the series listing:
+
+- **New Link Type**: Select "Link to Series" from any element's link type dropdown in the Layout Editor
+- **Works on Detail Page**: Links are now functional on the sermon detail view (previously only worked on the list view)
+- **Series Navigation**: Visitors can easily navigate from a sermon back to its parent series
+
+### Fancybox Media Player Fix
+The Fancybox video/audio player has been fixed and updated for Fancybox v6:
+
+- **Video Player**: YouTube and local video embeds open correctly in a lightbox overlay
+- **Audio Player**: Custom audio overlay with playback controls (Fancybox v6 has no native audio support)
+- **CSS Loading**: Fixed core Fancybox CSS not loading due to Joomla WebAssetManager path resolution
+- **Error Handling**: Graceful error messages when media files cannot be loaded
+
 ### Print-Friendly Sermon View
 A new print feature for the sermon detail page creates clean, paper-optimized output:
 

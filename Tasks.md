@@ -45,7 +45,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 ### 2.2 Frontend Experience
 - [x] Implement responsive design for all templates *(10.1 - Flexbox podcast layout, mobile breakpoints in cwmcore/general/podcast CSS, col-lg→col-12 col-md-6 col-lg responsive grid across 10+ templates — PR #1041)*
 - [ ] Add AJAX-powered filtering and searching
-- [x] Improve playback experience for audio and video *(10.1 - Fancybox lightbox player with error handling and dynamic player wrapper)*
+- [x] Improve playback experience for audio and video *(10.1 - Fancybox v6 lightbox player with `Fancybox.bind()` for proper slide creation, custom audio overlay handler, error handling — PR #1048)*
 - [x] Enhance social sharing capabilities
 - [x] Implement accessibility improvements (WCAG compliance) *(10.1 - WCAG 2.1 Level A)*
 - [ ] Optimize page load times for study listings *(Partial - pagination implemented, no infinite scroll)*
