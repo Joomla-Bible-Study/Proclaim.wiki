@@ -206,7 +206,15 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [ ] Add scheduled publishing / auto-publish for messages *(Discussion #935 - queue sermons for future publication)*
 - [ ] Implement multi-site content synchronization *(Discussion #927 - share sermon libraries across Joomla installations)*
 
-### 10.1 Database Migration
+### 10.1 Migration Bridge Package
+- [ ] Create a lightweight install package that unpublishes all Proclaim 9.x plugins/modules
+  - Allows Joomla 3 sites to disable incompatible 9.x extensions before migrating to Joomla 4→5
+  - Without this, old plugins/modules cause fatal errors on Joomla 4+ boot, blocking the migration
+  - Package should: discover all `plg_*_proclaim`/`plg_*_biblestudy` and `mod_proclaim`/`mod_biblestudy` extensions, set `enabled=0` in `#__extensions`
+  - User then migrates Joomla (3→4→5), installs Proclaim 10.x which registers its own new plugins/modules
+  - Common pattern used by other Joomla extensions for major version migrations
+
+### 10.2 Database Migration
 - [ ] Support importing 9.x backup files and migrating to 10.x schema
   - Would require porting migration SQL files from 9.x branch (39 files: 6.1.1 through 9.2.8)
   - Need to handle INI→JSON params conversion
@@ -215,7 +223,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [ ] Add migration status/progress UI for long-running migrations
 - [ ] Create documentation for manual migration path (9.x → 10.x)
 
-### 10.2 Legacy Format Support (NOT PLANNED)
+### 10.3 Legacy Format Support (NOT PLANNED)
 The following legacy database formats are **unsupported** and cannot be directly imported:
 
 | Version | Era | Reason |
