@@ -93,6 +93,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 - ~~Add two-factor authentication for admin access~~ *(Joomla core, not component-level)*
 - ~~Review and enhance password policies~~ *(Joomla core, not component-level)*
 - [x] Implement secure session management *(10.1 - 63 `Session::checkToken()` calls across controllers, `getIdentity()` used everywhere)*
+- [x] Implement check-in/checkout record locking *(10.1 - Native Joomla record locking across all 12 entity types with DB columns, toolbar buttons, lock indicators, and `com_checkin` integration — PR #1049)*
 
 ## 5. Integration and Extensibility
 

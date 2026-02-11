@@ -84,6 +84,15 @@ A new "Link to Series" option (link type 10) enables series elements on the serm
 - **Works on Detail Page**: Links are now functional on the sermon detail view (previously only worked on the list view)
 - **Series Navigation**: Visitors can easily navigate from a sermon back to its parent series
 
+### Check-In/Checkout Record Locking
+Joomla's native record locking is now enabled across all 12 admin entity types, preventing concurrent editing conflicts:
+
+- **Lock Indicators**: A padlock icon appears next to records being edited by another user
+- **Toolbar Check-In**: Each list view has a "Check In" button to release locked records
+- **Global Check-In**: Locked Proclaim records now appear in Joomla's `com_checkin` global check-in
+- **All Entities Covered**: Messages, teachers, series, topics, locations, media files, message types, servers, podcasts, templates, template codes, and comments
+- **Database Migration**: Adds `checked_out` and `checked_out_time` columns to 9 tables that were missing them
+
 ### Fancybox Media Player Fix
 The Fancybox video/audio player has been fixed and updated for Fancybox v6:
 
@@ -168,7 +177,7 @@ Complete codebase modernization for PHP 8.3:
 
 ### Code Quality
 - Full PSR-12 coding standards compliance
-- Expanded unit test coverage (358 PHPUnit tests, 1162 assertions; 120 Jest tests)
+- Expanded unit test coverage (1051 PHPUnit tests, 4191 assertions; 120 Jest tests)
 - PHP CS Fixer integration
 - JavaScript testing with Jest
 - Replaced direct Model and Table instantiation with Joomla 4 MVCFactory patterns
