@@ -12,13 +12,13 @@ For implementation strategy and phasing, see [Plan](Plan).
 ### 1.1 Codebase Restructuring
 - [x] Audit and refactor code to fully utilize PHP 8.3+ features (typed properties, union types, match expressions) *(10.1)*
 - [x] Implement consistent PSR-12 coding standards throughout the codebase *(10.1)*
-- [x] Complete migration to Joomla 4's MVC pattern for any remaining legacy code *(10.1 - Removed Factory::getUser(), Factory::getDate(), CMSObject)*
+- [ ] Complete migration to Joomla 5/6 MVC pattern for remaining legacy code *(Partial - See [Joomla 4 MVC Cleanup](Joomla-4-MVC-Cleanup) for 80+ remaining instances: static getInstance(), behavior.framework, formbehavior.chosen, triggerEvent arrays, addScript/addStyleSheet, Toolbar::getInstance, modal fields, loadHelper)*
 - [x] Implement proper namespacing for all classes following Joomla 4 conventions *(10.1)*
 - [x] Remove deprecated Joomla API calls and replace with current equivalents *(10.1 - `jimport()`, `getErrorMsg()`, `new Input()`, `getSession()->get('user')`, `getError()`/`setError()` → exceptions)*
 - [x] Refactor JavaScript code to use ES6+ features and best practices *(10.1 - jQuery to vanilla JS)*
 - [x] Implement dependency injection where appropriate to improve testability *(10.1 - Service providers, DI container)*
 - [x] Reduce technical debt by eliminating redundant or duplicate code *(10.1 - MVCFactory for Models/Tables, Cwmassets static, Input/Session cleanups, `$this->_db`/`getDbo()` → `getDatabase()`, raw SQL identifiers → `quoteName()`)*
-- [x] Joomla 6 compatibility updates *(10.1)*
+- [ ] Joomla 6 compatibility updates *(Partial - See [Joomla 4 MVC Cleanup](Joomla-4-MVC-Cleanup) for remaining J4-era patterns that will break on J6 without B/C plugin)*
 
 ### 1.2 Database Optimization
 - [x] Review and optimize database schema for performance *(10.1 - Comprehensive query pattern audit, 17 new composite indexes)*
@@ -181,7 +181,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 ## 9. Performance Optimization
 
 ### 9.1 Frontend Performance
-- [x] Optimize CSS and JavaScript loading *(10.1 - Fixed missing WebAssetManager registrations, removed jQuery dependency from cwmcorejs, removed unused assets, audit completed — PR #1043)*
+- [ ] Optimize CSS and JavaScript loading *(Partial — PR #1043 fixed WAM registrations; still ~25 legacy `addScript()`/`addStyleSheet()`/`addScriptDeclaration()` calls bypassing WAM — see [Joomla 4 MVC Cleanup](Joomla-4-MVC-Cleanup) §5)*
 - [x] Implement asset bundling and minification *(10.1 - Rollup + Terser build pipeline, 26 minified JS/CSS files)*
 - [x] Add lazy loading for images and media *(10.1 - template-lazyload.js with IntersectionObserver, LayoutEditorField lazy="true")*
 - [x] Optimize database queries for frontend pages *(10.1 - quoteName() refactoring, proper query builder usage)*
