@@ -37,7 +37,8 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [x] Add inline help and tooltips for complex features *(10.1 - Local help files for all admin views)*
 - [x] Organize admin settings into logical grouped panels *(10.1 - cwmadmin-panel cards with section headings across Admin Parameters, System Defaults, Image Tools, Scripture tabs)*
 - [ ] Create wizard-style interfaces for complex setup processes
-- [ ] Improve media management interface
+- [x] Improve media management interface *(10.1 - Enhanced message edit media section: server type badges, duration display, card layout with count, better empty states, server JOIN query — PR #1050)*
+- [ ] Improve media file creation UX *(server/media type selection: current flow requires full page reload via `setServer()` to render addon fields; admin default server from `admin.xml` field `server` not pre-applied on new files; consider AJAX addon field loading or "quick add" from message edit — see Discussion #934)*
 - [x] Enhance form validation with clear error messages *(10.1 - ColorPicker, IntegrationToggle, LayoutEditor fields)*
 - [x] Implement drag-and-drop functionality for template layout *(10.1 - Layout Editor)*
 - [x] Add keyboard shortcuts for common actions *(10.1 - Ctrl+S save, Ctrl+Shift+S save & close, Ctrl+Shift+N save & new, Escape cancel)*
