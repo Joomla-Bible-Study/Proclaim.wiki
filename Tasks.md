@@ -35,6 +35,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [x] Redesign admin dashboard with key metrics and shortcuts *(10.1 - CPanel hover effects, dark mode)*
 - [x] Implement batch processing for common tasks *(10.1 - Servers, Podcasts, Templates)*
 - [x] Add inline help and tooltips for complex features *(10.1 - Local help files for all admin views)*
+- [x] Organize admin settings into logical grouped panels *(10.1 - cwmadmin-panel cards with section headings across Admin Parameters, System Defaults, Image Tools, Scripture tabs)*
 - [ ] Create wizard-style interfaces for complex setup processes
 - [ ] Improve media management interface
 - [x] Enhance form validation with clear error messages *(10.1 - ColorPicker, IntegrationToggle, LayoutEditor fields)*

@@ -29,6 +29,7 @@ The administrative Control Panel has been redesigned with improved interactions:
 - **Dark Mode Support**: Full compatibility with Joomla's dark mode theme
 - **Improved Layout**: Better organization of navigation elements
 - **Podcast Task Warning**: Dashboard shows a warning alert when the Podcast scheduled task is not enabled, with a direct link to the Scheduler
+- **Organized Settings Panels**: Administrative Parameters, System Defaults, Image Tools, and Scripture tabs now use consistent card-style panels with clear section headings and spacing
 
 ### Batch Processing
 New batch processing capabilities for bulk operations:
@@ -95,6 +96,7 @@ A new multi-provider Bible scripture system with GDPR-compliant translation mana
 - **BibleImporter**: GetBible v2 API book-by-book download with progress tracking
 - **GDPR Annotations**: All external API fields document privacy implications; Local provider always available as offline default
 - **Layout Editor Integration**: Centralized script options into reusable layout, dynamic dropdown extraction from form fields
+- **Smooth Refresh**: Local Translations list maintains page position during refresh (no layout bounce)
 
 ### Auto-Archive Scheduled Task
 A new Joomla scheduled task for automatically archiving old messages:
