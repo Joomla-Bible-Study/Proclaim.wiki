@@ -40,7 +40,7 @@ Proclaim is a Joomla component designed to display information about church Bibl
 ## Technical Requirements
 
 ### Compatibility
-1. Joomla 4+ compatibility for current development
+1. Joomla 5.1+ compatibility for current development
 2. PHP 8.3+ support
 3. Backward compatibility considerations for existing users
 

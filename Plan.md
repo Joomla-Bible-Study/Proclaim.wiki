@@ -17,7 +17,7 @@ For specific actionable tasks, see [Tasks](Tasks).
 - Podcasting functionality
 
 ### Areas for Improvement
-- Modernization for full Joomla 4+ compatibility
+- Modernization for full Joomla 5.1+ compatibility
 - User interface enhancements for improved usability
 - Performance optimization for media handling
 - Security hardening

@@ -8,7 +8,7 @@ This guide covers how to set up a development environment for contributing to Pr
 - [Composer](https://getcomposer.org/download/)
 - [Node.js](https://nodejs.org/) 20.0.0+ and npm 10.1.0+
 - Git
-- A local Joomla 4+ installation (or use the installer below)
+- A local Joomla 5.1+ installation (or use the installer below)
 
 ## Quick Start
 

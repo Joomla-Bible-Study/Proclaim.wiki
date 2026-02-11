@@ -429,12 +429,12 @@ After installing Proclaim for the first time:
 
 ### Migrating from an Older Version
 
-**Problem:** Want to migrate from Joomla 3 Bible Study to Joomla 4+ Proclaim.
+**Problem:** Want to migrate from Joomla 3 Bible Study to Joomla 5.1+ Proclaim.
 
 **Solution:**
 1. **Backup your Joomla 3 site** completely (database + files)
 2. **Create a backup** using the old component's backup feature
-3. **Set up Joomla 4+** on your new server/environment
+3. **Set up Joomla 5.1+** on your new server/environment
 4. **Install Proclaim** (latest version)
 5. **Import your backup**:
    - Go to **Components → Proclaim → Administration → Backup**

@@ -212,7 +212,7 @@ Improved post-install message handling:
 
 ## Upgrade Notes
 - **Minimum PHP version: 8.3.0** - Sites running PHP 8.2 or lower will see a warning in the admin panel; the frontend will gracefully skip Proclaim output
-- Minimum Joomla version: 4.0
+- **Minimum Joomla version: 5.1.0** - Joomla 4.x is no longer supported
 - Color fields (template and admin settings) are automatically migrated from legacy `0x` hex to CSS named colors
 - A new system plugin is installed automatically - do not disable it while Proclaim is installed
 - Recommended: Clear cache after updating
