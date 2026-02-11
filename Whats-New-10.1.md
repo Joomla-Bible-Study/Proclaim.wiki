@@ -30,6 +30,7 @@ The administrative Control Panel has been redesigned with improved interactions:
 - **Improved Layout**: Better organization of navigation elements
 - **Podcast Task Warning**: Dashboard shows a warning alert when the Podcast scheduled task is not enabled, with a direct link to the Scheduler
 - **Organized Settings Panels**: Administrative Parameters, System Defaults, Image Tools, and Scripture tabs now use consistent card-style panels with clear section headings and spacing
+- **Text Filters Tab**: Fixed truncated Filter Type dropdowns and replaced internal jargon description with user-friendly wording
 
 ### Batch Processing
 New batch processing capabilities for bulk operations:
