@@ -84,6 +84,14 @@ A new "Link to Series" option (link type 10) enables series elements on the serm
 - **Works on Detail Page**: Links are now functional on the sermon detail view (previously only worked on the list view)
 - **Series Navigation**: Visitors can easily navigate from a sermon back to its parent series
 
+### Media File Server Selection
+The media file edit view now uses a streamlined dropdown for server selection instead of the previous modal picker:
+
+- **Dropdown Selector**: Standard `<select>` dropdown replaces the modal popup for faster server switching
+- **Type-Change Warning**: A confirmation dialog appears when switching between different server types (e.g., Local → YouTube), since addon-specific settings are reset on save
+- **Same-Type Silent Switch**: Switching between servers of the same type (e.g., Local A → Local B) proceeds without a warning
+- **Server Type Badges**: Media file listings now show the server type alongside the server name
+
 ### Check-In/Checkout Record Locking
 Joomla's native record locking is now enabled across all 12 admin entity types, preventing concurrent editing conflicts:
 
