@@ -130,7 +130,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [ ] Implement print-to-PDF functionality
 
 ### 6.2 Analytics and Insights
-- [x] Implement view and engagement tracking *(10.1 - hits, plays, downloads fields tracked per media file)*
+- [x] Implement view and engagement tracking *(10.1 - hits, plays, downloads fields tracked per media file; AJAX play counting across all player types with per-page deduplication — PR #1052)*
 - [ ] Add download and sharing analytics
 - [ ] Create a reporting dashboard for content performance
 - [ ] Add heat mapping for video engagement

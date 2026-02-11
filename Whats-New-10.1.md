@@ -109,6 +109,14 @@ The Fancybox video/audio player has been fixed and updated for Fancybox v6:
 - **CSS Loading**: Fixed core Fancybox CSS not loading due to Joomla WebAssetManager path resolution
 - **Error Handling**: Graceful error messages when media files cannot be loaded
 
+### Play Count Tracking Fix
+Play counts are now tracked across all player types, not just direct link redirects:
+
+- **AJAX Tracking**: New `playHitAjax()` endpoint records plays without page redirects
+- **All Player Types**: Fancybox lightbox, inline HTML5 audio/video, popup windows, and embedded iframes all track plays
+- **Deduplication**: Per-page-load deduplication prevents the same media from being counted twice on a single visit
+- **Event-Based**: Inline audio/video tracks on the `play` event (not click), so browsing past a player doesn't count as a play
+
 ### Print-Friendly Sermon View
 A new print feature for the sermon detail page creates clean, paper-optimized output:
 
