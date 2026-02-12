@@ -174,13 +174,17 @@ Complete migration from jQuery to vanilla JavaScript:
 - Better compatibility with modern browsers
 - Native DOM manipulation
 
-### Joomla 6 Compatibility
-Codebase updates for forward compatibility with Joomla 6:
+### Joomla 5/6 Compatibility
+Codebase updates for forward compatibility:
 
-- Updated deprecated API calls
-- Modern session handling
-- Updated cache management
-- Dependency injection improvements
+- Migrated `$app->input` to `$app->getInput()` across all models, views, helpers, and templates
+- Replaced `$user->get('id')`/`$user->get('guest')` with direct property access (`$user->id`, `$user->guest`)
+- Replaced `$this->_rules` with `$this->getRules()` in all Table classes
+- Replaced `Table::getInstance('Extension')` with direct `ExtensionTable` instantiation
+- Replaced `BaseDatabaseModel::getInstance()` with MVCFactory `createModel()`
+- Removed direct `$_POST` superglobal access in favor of Input class
+- Modern session handling via `getIdentity()`
+- Dependency injection improvements via MVCFactory and DI container
 
 ### PHP 8.3 Modernization
 Complete codebase modernization for PHP 8.3:

@@ -12,13 +12,13 @@ For implementation strategy and phasing, see [Plan](Plan).
 ### 1.1 Codebase Restructuring
 - [x] Audit and refactor code to fully utilize PHP 8.3+ features (typed properties, union types, match expressions) *(10.1)*
 - [x] Implement consistent PSR-12 coding standards throughout the codebase *(10.1)*
-- [ ] Complete migration to Joomla 5/6 MVC pattern for remaining legacy code *(Partial - See [Joomla 4 MVC Cleanup](Joomla-4-MVC-Cleanup) for 80+ remaining instances: static getInstance(), behavior.framework, formbehavior.chosen, triggerEvent arrays, addScript/addStyleSheet, Toolbar::getInstance, modal fields, loadHelper)*
+- [ ] Complete migration to Joomla 5/6 MVC pattern for remaining legacy code *(Partial - See [Joomla 4 MVC Cleanup](Joomla-4-MVC-Cleanup) for remaining instances: static getInstance(), behavior.framework, formbehavior.chosen, addScript/addStyleSheet, Toolbar::getInstance, modal fields, loadHelper. Note: `$app->getInput()` done, `$this->input`/`$this->app` must stay on controllers (no getInput()/getApplication() on BaseController in J5), `$app->triggerEvent()` must stay (typed event classes not in J5))*
 - [x] Implement proper namespacing for all classes following Joomla 4 conventions *(10.1)*
 - [x] Remove deprecated Joomla API calls and replace with current equivalents *(10.1 - `jimport()`, `getErrorMsg()`, `new Input()`, `getSession()->get('user')`, `getError()`/`setError()` → exceptions)*
 - [x] Refactor JavaScript code to use ES6+ features and best practices *(10.1 - jQuery to vanilla JS)*
 - [x] Implement dependency injection where appropriate to improve testability *(10.1 - Service providers, DI container)*
 - [x] Reduce technical debt by eliminating redundant or duplicate code *(10.1 - MVCFactory for Models/Tables, Cwmassets static, Input/Session cleanups, `$this->_db`/`getDbo()` → `getDatabase()`, raw SQL identifiers → `quoteName()`)*
-- [ ] Joomla 6 compatibility updates *(Partial - See [Joomla 4 MVC Cleanup](Joomla-4-MVC-Cleanup) for remaining J4-era patterns that will break on J6 without B/C plugin)*
+- [ ] Joomla 6 compatibility updates *(Partial - `$app->getInput()` migrated, `$user->id`/`$user->guest` direct access, `$this->getRules()` in Tables, `Table::getInstance('Extension')` → `new ExtensionTable()`, `BaseDatabaseModel::getInstance()` → MVCFactory, `$_POST` → Input class. Remaining: typed event dispatcher, BaseController getter methods — blocked until J6 is stable. See [Joomla 4 MVC Cleanup](Joomla-4-MVC-Cleanup) for other J4-era patterns)*
 
 ### 1.2 Database Optimization
 - [x] Review and optimize database schema for performance *(10.1 - Comprehensive query pattern audit, 17 new composite indexes)*
