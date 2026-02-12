@@ -189,6 +189,22 @@ A new Joomla scheduled task for automatically archiving old messages:
 - **Task Plugin Integration**: Runs via Joomla's built-in Task Scheduler (System > Scheduled Tasks)
 - **Safe Operation**: Only archives published messages past the threshold; does not affect already archived or trashed items
 
+### Frontend HTML Rendering Fixes
+Comprehensive cleanup of the frontend message listing HTML output, fixing 11 issues that produced invalid or broken markup:
+
+- **Malformed Table Rows**: Fixed corrupted separator `<tr>` tags that produced `<tr style="..."</tr>` — replaced with clean `.proclaim-row-separator` CSS class
+- **Missing `<tbody>`**: Added proper `<thead>`/`<tbody>` structure to all listing table output
+- **Invalid Scope Attributes**: Removed `scope="col"` from `<td>` and `scope="row"` from `<tr>` elements
+- **Bootstrap Grid Fix**: Fixed `col1-12` typo to `col-12` in sermons and series templates
+- **Teacher Title Deduplication**: Fixed "Dr. Dr. Name" when the teacher name already includes the title prefix
+- **Empty Link Tags**: Removed orphaned empty `<a></a>` tags and element wrappers on null data
+- **Teacher Name Trimming**: Removed leading/trailing whitespace from teacher names in listing output
+- **Media Container Styles**: Replaced inline `style="float:left;position:relative;..."` with CSS class, removed `clear:both` divs
+- **CSS Class Typo**: Fixed `bsms_media_contaner` → `bsms_media_container` across all stylesheets
+- **Smart Element Wrapper**: Auto-upgrades `<p>` to `<div>` when content contains block-level elements (media buttons, editor HTML), preventing invalid `<p><div>...</div></p>` nesting
+- **Layout Editor Block Content**: Media, study intro, study text, and description elements now default to DIV wrapper and exclude Paragraph from the wrapper dropdown (since their content is block-level HTML)
+- **YouTobe Typo**: Fixed "YouTobe" → "YouTube" in media file button text across all database records
+
 ## Improvements
 
 ### Deprecated API Removal

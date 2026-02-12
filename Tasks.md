@@ -56,6 +56,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [x] Implement lazy loading for media content *(10.1 - template-lazyload.js with IntersectionObserver patterns)*
 - [x] Add print-friendly versions of study content *(10.1 - tmpl=component popup window, proclaim-print.css, text-based scripture passage for print, template-agnostic design — PR #1040)*
 - [x] Archived messages display on frontend *(10.1)*
+- [x] Fix frontend HTML rendering issues *(10.1 - 11 fixes: malformed `<tr>` separators, missing `<tbody>`, invalid scope attributes, col1-12 typo, teacher title dedup, empty link/wrapper tags, teacher name trimming, inline media styles→CSS, CSS class typo, smart `<p>`→`<div>` auto-upgrade for block content, YouTobe→YouTube DB fix)*
 
 ## 3. Media Handling Enhancements
 
