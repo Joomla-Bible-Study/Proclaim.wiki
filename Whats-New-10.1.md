@@ -153,6 +153,14 @@ A completely redesigned scripture entry system replacing the legacy 10-field inp
 - **Smart Search**: Finder plugin indexes all junction table scriptures
 - **Module Support**: mod_proclaim batch-loads junction table scriptures for identical rendering
 
+### Message Body in Layout Editor
+The full sermon body (`studytext`) is now available as a Layout Editor element on the sermon detail page:
+
+- **Details Context Element**: New `dstudytext` element appears in the Layout Editor for the details context
+- **Drag-and-Drop Placement**: Position the message body anywhere in your detail page layout
+- **Consistent with Other Elements**: Same element settings UI (element type, link type, custom CSS) as other Layout Editor elements
+- **Module Query Support**: `mod_proclaim` now loads `studytext` in its query when the module's Layout Editor includes the element
+
 ### Auto-Archive Scheduled Task
 A new Joomla scheduled task for automatically archiving old messages:
 
