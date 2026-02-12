@@ -231,6 +231,15 @@ Improved post-install message handling:
 - Messages preserve their read/hidden state across reinstalls and upgrades
 - Legacy messages are cleaned up automatically during migration
 
+### Migration Bridge Package
+A lightweight installer package for safely migrating from Joomla 3 to Joomla 4/5:
+
+- **Pre-Migration Safety**: Install on Joomla 3 before migrating to disable all Proclaim/BibleStudy 9.x extensions that would cause fatal errors on Joomla 4+
+- **12 Extensions Covered**: Disables all legacy BibleStudy plugins (finder, search, system) and modules, plus Proclaim 9.x plugins and modules
+- **Status Report**: After install, shows a summary of which extensions were disabled, already disabled, or not found
+- **PHP 5.6–8.2+ Compatible**: Works on any Joomla 3.x PHP version
+- **Build Command**: `composer build:bridge` generates the installable ZIP
+
 ## Upgrade Notes
 - **Minimum PHP version: 8.3.0** - Sites running PHP 8.2 or lower will see a warning in the admin panel; the frontend will gracefully skip Proclaim output
 - **Minimum Joomla version: 5.1.0** - Joomla 4.x is no longer supported

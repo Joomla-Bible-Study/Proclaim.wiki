@@ -208,12 +208,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [ ] Implement multi-site content synchronization *(Discussion #927 - share sermon libraries across Joomla installations)*
 
 ### 10.1 Migration Bridge Package
-- [ ] Create a lightweight install package that unpublishes all Proclaim 9.x plugins/modules
-  - Allows Joomla 3 sites to disable incompatible 9.x extensions before migrating to Joomla 4→5
-  - Without this, old plugins/modules cause fatal errors on Joomla 4+ boot, blocking the migration
-  - Package should: discover all `plg_*_proclaim`/`plg_*_biblestudy` and `mod_proclaim`/`mod_biblestudy` extensions, set `enabled=0` in `#__extensions`
-  - User then migrates Joomla (3→4→5), installs Proclaim 10.x which registers its own new plugins/modules
-  - Common pattern used by other Joomla extensions for major version migrations
+- [x] Create a lightweight install package that unpublishes all Proclaim 9.x plugins/modules *(10.1 - `file` type extension in `build/migration-bridge/`, disables 12 legacy BibleStudy/Proclaim 9.x plugins and modules via `#__extensions` `enabled=0`, PHP 5.6–8.2+ compatible for Joomla 3 sites, build with `composer build:bridge`)*
 
 ### 10.2 Database Migration
 - [ ] Support importing 9.x backup files and migrating to 10.x schema
