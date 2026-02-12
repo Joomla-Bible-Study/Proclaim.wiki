@@ -259,7 +259,7 @@ Complete codebase modernization for PHP 8.3:
 
 ### Code Quality
 - Full PSR-12 coding standards compliance
-- Expanded unit test coverage (1132 PHPUnit tests, 4325 assertions; 120 Jest tests)
+- Focused unit test suite (211 PHPUnit behavior tests, 476 assertions; 120 Jest tests)
 - PHP CS Fixer integration
 - JavaScript testing with Jest
 - Replaced direct Model and Table instantiation with Joomla 4 MVCFactory patterns
