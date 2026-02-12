@@ -139,6 +139,20 @@ A new multi-provider Bible scripture system with GDPR-compliant translation mana
 - **Layout Editor Integration**: Centralized script options into reusable layout, dynamic dropdown extraction from form fields
 - **Smooth Refresh**: Local Translations list maintains page position during refresh (no layout bounce)
 
+### Scripture Entry Redesign
+A completely redesigned scripture entry system replacing the legacy 10-field input with a modern autocomplete interface:
+
+- **Natural Text Entry**: Type references like "Luke 7:36-38" with autocomplete book name suggestions and progressive hints
+- **Unlimited References**: New `#__bsms_study_scriptures` junction table supports any number of scripture references per message (replaces the old 2-slot limit)
+- **Per-Reference Bible Version**: Each scripture reference can specify its own Bible version via a searchable dropdown
+- **Drag-to-Reorder**: Rearrange scripture references with drag handles
+- **Dark Theme Support**: Full compatibility with Joomla's dark mode
+- **Layout Editor Integration**: New "All Scriptures" rendering replaces deprecated scripture1/scripture2 elements
+- **Configurable Display**: Scripture separator (default " | "), optional passage headings, and Display Defaults tab on template editor
+- **Backward Compatible**: First 2 junction refs sync back to legacy columns; existing messages render unchanged
+- **Smart Search**: Finder plugin indexes all junction table scriptures
+- **Module Support**: mod_proclaim batch-loads junction table scriptures for identical rendering
+
 ### Auto-Archive Scheduled Task
 A new Joomla scheduled task for automatically archiving old messages:
 
