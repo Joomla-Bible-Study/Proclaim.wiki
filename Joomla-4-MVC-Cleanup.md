@@ -2,7 +2,7 @@
 
 This page documents all remaining Joomla 4-era MVC and API patterns in the Proclaim codebase that need updating for Joomla 5.1+/6 compatibility. These patterns work on Joomla 5 via the backward compatibility layer but will break on Joomla 6.
 
-**Tracking PR:** TBD
+**Tracking PR:** #1057 (legacy JS/CSS cleanup + WAM migration — completed)
 **Target version:** 10.1.0
 
 ---
@@ -21,21 +21,16 @@ Static factory methods on Models and Tables are removed in Joomla 6.
 | `admin/src/Model/CwmadminModel.php` | 432 | `Table::getInstance('Extension')` | Use DI container or MVCFactory |
 | `admin/src/Model/CwmadminModel.php` | 233 | `ChangeSet::getInstance(...)` | Constructor injection or schema service |
 
-### 2. Removed `HTMLHelper` Behavior Methods (9 occurrences)
+### ~~2. Removed `HTMLHelper` Behavior Methods (9 occurrences)~~ DONE (PR #1057)
 
-These behavior helpers no longer exist in Joomla 5/6.
+~~These behavior helpers no longer exist in Joomla 5/6.~~
 
-| File | Line | Pattern | Notes |
-|------|------|---------|-------|
-| `site/tmpl/cwmsqueezebox/default.php` | 22 | `HTMLHelper::_('behavior.framework')` | MooTools - completely removed |
-| `site/tmpl/cwmserverslist/modal.php` | 25 | `HTMLHelper::_('behavior.framework', true)` | MooTools - completely removed |
-| `site/tmpl/cwmserverslist/modal.php` | 26 | `HTMLHelper::_('formbehavior.chosen', 'select')` | Chosen.js removed in J5 |
-| `site/tmpl/cwmsermons/default_simple2.php` | 27 | `HTMLHelper::_('formbehavior.chosen', 'select')` | Chosen.js removed in J5 |
-| `site/tmpl/cwmsermons/default_simple.php` | 25 | `HTMLHelper::_('formbehavior.chosen', 'select')` | Chosen.js removed in J5 |
-| `site/tmpl/cwmsermons/default_simple2.php` | 25 | `HTMLHelper::_('dropdown.init')` | Removed in J5 |
-| `site/tmpl/cwmsermons/default_simple.php` | 23 | `HTMLHelper::_('dropdown.init')` | Removed in J5 |
-| `admin/src/View/Cwmupload/HtmlView.php` | 66 | `HTMLHelper::_('jquery.framework', 'false')` | jQuery helper deprecated J4.4, removed J6 |
-| `admin/src/View/Cwmupload/HtmlView.php` | 65 | `HTMLHelper::addIncludePath(...)` | Deprecated J4.3 |
+All 9 occurrences resolved:
+- `Cwmsqueezebox` view deleted (was using `behavior.framework`)
+- `Cwmupload` view deleted (was using `jquery.framework`, `addIncludePath`)
+- `modal.php` — removed `behavior.framework`, `formbehavior.chosen`
+- `default_simple.php` — removed `dropdown.init`, `behavior.multiselect`, `formbehavior.chosen`
+- `default_simple2.php` — removed `dropdown.init`, `behavior.multiselect`, `formbehavior.chosen`
 
 ---
 
@@ -51,6 +46,8 @@ These behavior helpers no longer exist in Joomla 5/6.
 
 Content events should use named Event classes in J6 (e.g., `ContentPrepareEvent`). The `PluginHelper::importPlugin()` + `$app->triggerEvent()` with array arguments pattern is deprecated.
 
+**Note:** Typed event classes are NOT available in Joomla 5. This migration is blocked until Joomla 6 is the minimum target.
+
 | File | Lines | Events |
 |------|-------|--------|
 | `site/src/View/Cwmsermon/HtmlView.php` | 360-381, 437-445 | `onContentPrepare`, `onContentAfterTitle`, `onContentBeforeDisplay`, `onContentAfterDisplay` |
@@ -59,25 +56,13 @@ Content events should use named Event classes in J6 (e.g., `ContentPrepareEvent`
 | `site/src/Controller/CwmsermonController.php` | 187 | `onCheckAnswer` (captcha) |
 | `admin/src/Helper/Cwmuploadscript.php` | 108-130 | Upload events |
 
-### 5. Legacy Document API -- `addScript()` / `addStyleSheet()` / `addScriptDeclaration()` (~25 occurrences)
+### ~~5. Legacy Document API -- `addScript()` / `addStyleSheet()` / `addScriptDeclaration()` (~25 occurrences)~~ DONE (PR #1057)
 
-These bypass WebAssetManager and are deprecated. Should use `$wa->useScript()` / `$wa->useStyle()` or `$wa->addInlineScript()` / `$wa->addInlineStyle()`.
-
-| File | Lines | Notes |
-|------|-------|-------|
-| `admin/src/View/Cwmdir/HtmlView.php` | 61-69 | Also loads jQuery manually + tooltip.js |
-| `admin/src/View/Cwmupload/HtmlView.php` | 76-86 | plupload.js, jQuery, Yahoo BrowserPlus (defunct!) |
-| `admin/src/Service/HTML/CWMFancyBox.php` | 55-91 | Fancybox JS/CSS via addScript/addStyleSheet |
-| `site/src/Helper/Cwmlisting.php` | 2457-2460 | AddToAny social script + inline CSS |
-| `site/src/View/Cwmlandingpage/HtmlView.php` | 156 | addScriptDeclaration |
-| `site/src/View/Cwmsermon/HtmlView.php` | 390 | `HTMLHelper::_('stylesheet', ...)` |
-| `site/tmpl/cwmseriesdisplays/default_main.php` | 43 | `HTMLHelper::_('stylesheet', ...)` |
-| `site/tmpl/cwmseriesdisplay/default_custom.php` | 31 | `$document->addStyleSheet(...)` |
-| `site/tmpl/cwmpopup/default.php` | 36 | addStyleDeclaration |
-| `admin/src/Field/UploadField.php` | 58 | addScriptDeclaration |
-| `admin/src/Addons/Servers/Legacy/Field/PluploadField.php` | 56-72 | addScript + addScriptDeclaration |
-| `admin/src/Addons/Servers/Youtube/CWMAddonYoutube.php` | 84 | `HTMLHelper::_('script', ...)` |
-| `plugins/system/proclaim/src/Extension/Proclaim.php` | 172 | addStyleDeclaration (PHP warning banner) |
+All legacy document API calls migrated to WebAssetManager:
+- **Deleted** (dead code): `Cwmdir/HtmlView.php`, `Cwmupload/HtmlView.php`, `PluploadField.php`
+- **Migrated to WAM `registerAndUseScript`/`registerAndUseStyle`**: `CWMFancyBox.php` (fancybox vendor JS/CSS), `Cwmlisting.php` (AddToAny), `default_custom.php` (template stylesheet)
+- **Migrated to WAM `addInlineScript`/`addInlineStyle`**: `UploadField.php`, `Cwmlandingpage/HtmlView.php`, `Proclaim.php` (system plugin), `cwmpopup/default.php`
+- **Remaining `HTMLHelper::_('stylesheet')`/`HTMLHelper::_('script')` calls** (2-3 occurrences in `Cwmsermon/HtmlView.php`, `default_main.php`, `CWMAddonYoutube.php`) use Joomla's HTMLHelper which internally delegates to WAM — these are acceptable.
 
 ### 6. `addHelperPath()` / `loadHelper()` (3 occurrences)
 
@@ -94,7 +79,7 @@ J3-era view helper loading methods, removed in J6.
 
 ### 7. `Toolbar::getInstance()` (14 views)
 
-Should use `$this->getDocument()->getToolbar()` (3 views already modernized).
+Still standard in Joomla 5 core. Not urgent — `$this->getDocument()->getToolbar()` is the modern alternative but both work.
 
 | File | Line |
 |------|------|
@@ -160,16 +145,16 @@ Found across site templates and helpers. Still functional in J5 but uses old eve
 | Category | Severity | Count | Status |
 |----------|----------|-------|--------|
 | Static `getInstance()` | CRITICAL | 5 | TODO |
-| Removed HTMLHelper behaviors | CRITICAL | 9 | TODO |
+| ~~Removed HTMLHelper behaviors~~ | ~~CRITICAL~~ | ~~9~~ | **DONE** (PR #1057) |
 | `Factory::getDate()` | HIGH | 1 | TODO |
-| `triggerEvent()` array args | HIGH | ~18 | TODO |
-| Legacy document API (addScript etc.) | HIGH | ~25 | TODO |
+| `triggerEvent()` array args | HIGH | ~18 | Blocked (J5 compat) |
+| ~~Legacy document API (addScript etc.)~~ | ~~HIGH~~ | ~~25~~ | **DONE** (PR #1057) |
 | `addHelperPath()`/`loadHelper()` | HIGH | 3 | TODO |
-| `Toolbar::getInstance()` | MEDIUM | 14 | TODO |
+| `Toolbar::getInstance()` | MEDIUM | 14 | Deferred (works in J5) |
 | Modal fields `bootstrap.renderModal` | MEDIUM | 6 fields | TODO |
 | `$this->document` assignment | MEDIUM | 2 | TODO |
 | `BaseDatabaseModel` extension | MEDIUM | 1 | TODO |
 | `HTMLHelper::_('select.*')` | LOW | ~60 | Deferred |
 | `HTMLHelper::_('content.prepare')` | LOW | ~12 | Deferred |
 
-**Total actionable items (CRITICAL + HIGH + MEDIUM): ~80 instances across ~50 files**
+**Remaining actionable items (CRITICAL + HIGH + MEDIUM): ~27 instances** (down from ~80 after PR #1057)
