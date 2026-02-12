@@ -187,6 +187,9 @@ Complete migration from jQuery to vanilla JavaScript:
 - Improved performance
 - Better compatibility with modern browsers
 - Native DOM manipulation
+- Removed dead jQuery/MooTools/plupload views (Cwmdir, Cwmupload, Cwmsqueezebox, PluploadField)
+- All `addScript`/`addStyleSheet`/`addScriptDeclaration`/`addStyleDeclaration` calls migrated to WebAssetManager
+- Removed deprecated HTMLHelper calls (`dropdown.init`, `behavior.multiselect`, `formbehavior.chosen`, `behavior.framework`)
 
 ### Joomla 5/6 Compatibility
 Codebase updates for forward compatibility:
@@ -211,7 +214,7 @@ Complete codebase modernization for PHP 8.3:
 
 ### Code Quality
 - Full PSR-12 coding standards compliance
-- Expanded unit test coverage (1051 PHPUnit tests, 4191 assertions; 120 Jest tests)
+- Expanded unit test coverage (1133 PHPUnit tests, 4328 assertions; 120 Jest tests)
 - PHP CS Fixer integration
 - JavaScript testing with Jest
 - Replaced direct Model and Table instantiation with Joomla 4 MVCFactory patterns

@@ -12,7 +12,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 ### 1.1 Codebase Restructuring
 - [x] Audit and refactor code to fully utilize PHP 8.3+ features (typed properties, union types, match expressions) *(10.1)*
 - [x] Implement consistent PSR-12 coding standards throughout the codebase *(10.1)*
-- [ ] Complete migration to Joomla 5/6 MVC pattern for remaining legacy code *(Partial - See [Joomla 4 MVC Cleanup](Joomla-4-MVC-Cleanup) for remaining instances: static getInstance(), behavior.framework, formbehavior.chosen, addScript/addStyleSheet, Toolbar::getInstance, modal fields, loadHelper. Note: `$app->getInput()` done, `$this->input`/`$this->app` must stay on controllers (no getInput()/getApplication() on BaseController in J5), `$app->triggerEvent()` must stay (typed event classes not in J5))*
+- [x] Complete migration to Joomla 5/6 MVC pattern for remaining legacy code *(10.1 - Removed dead jQuery/MooTools/plupload views (Cwmdir, Cwmupload, Cwmsqueezebox, PluploadField), migrated all addScript/addStyleSheet/addScriptDeclaration/addStyleDeclaration to WAM, removed deprecated behavior.framework/formbehavior.chosen/dropdown.init/behavior.multiselect, replaced SqueezeBox.close() with Joomla.Modal — PR #1057. Remaining: Toolbar::getInstance stays (standard in J5 core), `$this->input`/`$this->app` stays on controllers (no getInput()/getApplication() on BaseController in J5), `$app->triggerEvent()` stays (typed event classes not in J5))*
 - [x] Implement proper namespacing for all classes following Joomla 4 conventions *(10.1)*
 - [x] Remove deprecated Joomla API calls and replace with current equivalents *(10.1 - `jimport()`, `getErrorMsg()`, `new Input()`, `getSession()->get('user')`, `getError()`/`setError()` → exceptions)*
 - [x] Refactor JavaScript code to use ES6+ features and best practices *(10.1 - jQuery to vanilla JS)*
@@ -182,7 +182,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 ## 9. Performance Optimization
 
 ### 9.1 Frontend Performance
-- [ ] Optimize CSS and JavaScript loading *(Partial — PR #1043 fixed WAM registrations; still ~25 legacy `addScript()`/`addStyleSheet()`/`addScriptDeclaration()` calls bypassing WAM — see [Joomla 4 MVC Cleanup](Joomla-4-MVC-Cleanup) §5)*
+- [x] Optimize CSS and JavaScript loading *(10.1 - All legacy addScript/addStyleSheet/addScriptDeclaration/addStyleDeclaration calls migrated to WAM; dead jQuery/MooTools/plupload views removed — PR #1043, PR #1057)*
 - [x] Implement asset bundling and minification *(10.1 - Rollup + Terser build pipeline, 26 minified JS/CSS files)*
 - [x] Add lazy loading for images and media *(10.1 - template-lazyload.js with IntersectionObserver, LayoutEditorField lazy="true")*
 - [x] Optimize database queries for frontend pages *(10.1 - quoteName() refactoring, proper query builder usage)*
