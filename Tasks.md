@@ -63,7 +63,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [ ] Implement automatic transcoding for different devices/bandwidths
 - [ ] Add support for additional video platforms beyond YouTube *(Discussion #845 - Vimeo, Wistia, etc.)*
 - [ ] Implement progressive loading for large media files
-- [ ] Add automatic thumbnail generation
+- [x] Add automatic thumbnail generation *(10.1 - WebP + JPEG dual thumbnail generation, batch WebP conversion for existing images, `<picture>` elements with lazy loading — PR #1060)*
 - [x] Improve media metadata extraction and display *(10.1 - Metadata and duration fix JS helpers)*
 - [ ] Implement video/audio chaptering functionality
 - [ ] Add support for subtitles and closed captions
@@ -185,7 +185,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 ### 9.1 Frontend Performance
 - [x] Optimize CSS and JavaScript loading *(10.1 - All legacy addScript/addStyleSheet/addScriptDeclaration/addStyleDeclaration calls migrated to WAM; dead jQuery/MooTools/plupload views removed — PR #1043, PR #1057)*
 - [x] Implement asset bundling and minification *(10.1 - Rollup + Terser build pipeline, 26 minified JS/CSS files)*
-- [x] Add lazy loading for images and media *(10.1 - template-lazyload.js with IntersectionObserver, LayoutEditorField lazy="true")*
+- [x] Add lazy loading for images and media *(10.1 - template-lazyload.js with IntersectionObserver, LayoutEditorField lazy="true", `<picture>` elements with `loading="lazy"` and width/height on all frontend images — PR #1060)*
 - [x] Optimize database queries for frontend pages *(10.1 - quoteName() refactoring, proper query builder usage)*
 - [ ] Implement caching for frequently accessed content
 - [ ] Reduce server response time

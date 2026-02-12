@@ -168,6 +168,20 @@ The `mod_proclaim` module now shares a single query code path with the component
 - **Scripture Cache**: Static cache in `CwmscriptureHelper` prevents duplicate DB queries when both the component view and a module render on the same page
 - **Consistent Results**: Module and component always produce identical query results, eliminating divergence bugs
 
+### Image Optimization
+Comprehensive image handling overhaul with WebP generation, modern `<picture>` elements, and admin migration tools:
+
+- **WebP Thumbnails**: New images automatically generate both JPEG and WebP variants; existing images can be batch-converted via the Image Tools tab
+- **`<picture>` Elements**: Frontend images use `<picture>` with `<source type="image/webp">` and JPEG `<img>` fallback for ~30% smaller images on modern browsers
+- **Lazy Loading**: All frontend images use `loading="lazy"` with explicit `width`/`height` attributes to prevent layout shift
+- **Image Migration Tool**: Admin Image Tools tab with batch migration from old folder structure (ID-only) to new alias-ID format, progress bar, error categorization (missing files vs processing errors), relocated file detection
+- **WebP Batch Conversion**: Converts all existing JPEG/PNG thumbnails to WebP with output verification and timeout protection
+- **Clear Unresolvable Images**: Preview and bulk-clear DB references to missing source files, with CSV recovery log download
+- **Legacy Files Cleanup**: Scan and selectively delete old image files from pre-migration folder structures with checkbox selection
+- **Orphan Folder Cleanup**: Find and remove image folders not linked to any database record
+- **Dead Field Removal**: Removed unused `studyimage` param field, `StudyImageField.php`, rotating images fallback, and empty `stockimages`/`rotating` directories
+- **HTML Fix**: Fixed a long-standing malformed closing tag in `Cwmlisting::getFluidData()` that produced `<!--</p-->` comment artifacts in frontend output
+
 ### Auto-Archive Scheduled Task
 A new Joomla scheduled task for automatically archiving old messages:
 
@@ -229,7 +243,7 @@ Complete codebase modernization for PHP 8.3:
 
 ### Code Quality
 - Full PSR-12 coding standards compliance
-- Expanded unit test coverage (1133 PHPUnit tests, 4328 assertions; 120 Jest tests)
+- Expanded unit test coverage (1132 PHPUnit tests, 4325 assertions; 120 Jest tests)
 - PHP CS Fixer integration
 - JavaScript testing with Jest
 - Replaced direct Model and Table instantiation with Joomla 4 MVCFactory patterns
