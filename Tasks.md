@@ -17,14 +17,14 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [x] Remove deprecated Joomla API calls and replace with current equivalents *(10.1 - `jimport()`, `getErrorMsg()`, `new Input()`, `getSession()->get('user')`, `getError()`/`setError()` → exceptions)*
 - [x] Refactor JavaScript code to use ES6+ features and best practices *(10.1 - jQuery to vanilla JS)*
 - [x] Implement dependency injection where appropriate to improve testability *(10.1 - Service providers, DI container)*
-- [x] Reduce technical debt by eliminating redundant or duplicate code *(10.1 - MVCFactory for Models/Tables, Cwmassets static, Input/Session cleanups, `$this->_db`/`getDbo()` → `getDatabase()`, raw SQL identifiers → `quoteName()`)*
+- [x] Reduce technical debt by eliminating redundant or duplicate code *(10.1 - MVCFactory for Models/Tables, Cwmassets static, Input/Session cleanups, `$this->_db`/`getDbo()` → `getDatabase()`, raw SQL identifiers → `quoteName()`, mod_proclaim query consolidated with CwmsermonsModel via `setModuleState()` — PR #1059)*
 - [ ] Joomla 6 compatibility updates *(Partial - `$app->getInput()` migrated, `$user->id`/`$user->guest` direct access, `$this->getRules()` in Tables, `Table::getInstance('Extension')` → `new ExtensionTable()`, `BaseDatabaseModel::getInstance()` → MVCFactory, `$_POST` → Input class. Remaining: typed event dispatcher, BaseController getter methods — blocked until J6 is stable. See [Joomla 4 MVC Cleanup](Joomla-4-MVC-Cleanup) for other J4-era patterns)*
 
 ### 1.2 Database Optimization
 - [x] Review and optimize database schema for performance *(10.1 - Comprehensive query pattern audit, 17 new composite indexes)*
 - [x] Implement indexing strategy for frequently queried fields *(10.1 - Composite indexes on published+access+series/teacher/location/messagetype/book/language/dates)*
 - [x] Refactor complex queries for better performance *(10.1 - quoteName() refactoring, query builder cleanup)*
-- [x] Implement query caching where appropriate *(10.1 - Static request-scope caching in CwmcountHelper, Cwmstats (8 methods), instance filterCache in CwmsermonsModel and CwmseriesdisplaysModel)*
+- [x] Implement query caching where appropriate *(10.1 - Static request-scope caching in CwmcountHelper, Cwmstats (8 methods), instance filterCache in CwmsermonsModel and CwmseriesdisplaysModel, CwmscriptureHelper scripture batch cache — PR #1059)*
 - [x] Add database update scripts for smooth version transitions *(10.1 - Color field migration, template migrations)*
 - [x] Normalize database tables where needed to reduce redundancy *(10.1 - Schema follows 3NF with proper entity separation)*
 - [x] Implement prepared statements for all database queries *(10.1 - Joomla query builder with parameterized queries throughout)*

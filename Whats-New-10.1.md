@@ -28,7 +28,7 @@ The administrative Control Panel has been redesigned with improved interactions:
 - **Hover Effects**: Visual feedback when hovering over CPanel buttons
 - **Dark Mode Support**: Full compatibility with Joomla's dark mode theme
 - **Improved Layout**: Better organization of navigation elements
-- **Podcast Task Warning**: Dashboard shows a warning alert when the Podcast scheduled task is not enabled, with a direct link to the Scheduler
+- **Podcast Task Warning**: Dashboard shows a warning alert when the Podcast scheduled task is not enabled (only when published podcasts exist), with a direct link to the Scheduler
 - **Organized Settings Panels**: Administrative Parameters, System Defaults, Image Tools, and Scripture tabs now use consistent card-style panels with clear section headings and spacing
 - **Text Filters Tab**: Fixed truncated Filter Type dropdowns and replaced internal jargon description with user-friendly wording
 
@@ -106,7 +106,7 @@ The Fancybox video/audio player has been fixed and updated for Fancybox v6:
 
 - **Video Player**: YouTube and local video embeds open correctly in a lightbox overlay
 - **Audio Player**: Custom audio overlay with playback controls (Fancybox v6 has no native audio support)
-- **CSS Loading**: Fixed core Fancybox CSS not loading due to Joomla WebAssetManager path resolution
+- **WAM Dependency Chain**: Vendor UMD bundle and custom handler loaded via declarative dependency chain in `joomla.asset.json` with correct path resolution
 - **Error Handling**: Graceful error messages when media files cannot be loaded
 
 ### Play Count Tracking Fix
@@ -160,6 +160,13 @@ The full sermon body (`studytext`) is now available as a Layout Editor element o
 - **Drag-and-Drop Placement**: Position the message body anywhere in your detail page layout
 - **Consistent with Other Elements**: Same element settings UI (element type, link type, custom CSS) as other Layout Editor elements
 - **Module Query Support**: `mod_proclaim` now loads `studytext` in its query when the module's Layout Editor includes the element
+
+### Module Query Consolidation
+The `mod_proclaim` module now shares a single query code path with the component:
+
+- **Shared Model**: Module delegates to `CwmsermonsModel` via `setModuleState()` instead of duplicating ~150 lines of query logic
+- **Scripture Cache**: Static cache in `CwmscriptureHelper` prevents duplicate DB queries when both the component view and a module render on the same page
+- **Consistent Results**: Module and component always produce identical query results, eliminating divergence bugs
 
 ### Auto-Archive Scheduled Task
 A new Joomla scheduled task for automatically archiving old messages:
