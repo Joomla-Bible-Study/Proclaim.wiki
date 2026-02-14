@@ -207,6 +207,12 @@ Comprehensive cleanup of the frontend message listing HTML output, fixing 11 iss
 
 ## Improvements
 
+### Admin Panel Fixes
+- **List Page Header Image**: Fixed broken `show_page_image` condition (comparison was inside the param name string), removed dead `openbible.png` fallback, added 80px max-height constraint, `showon` conditional display, and Bootstrap utility classes
+- **Default Images Panel**: Reorganized fields — header display toggle and header image grouped together, consistent naming ("List page header display", "List page header image", "Default message thumbnail")
+- **Image Resize Fix**: Fixed PHP 8.1+ implicit float-to-int deprecation in `Cwmimagelib::resizeImage()`
+- **Legacy Link Types Removed**: Removed obsolete "Link to Details with ToolTip" link types 4 and 5 with DB migration converting existing uses to standard links
+
 ### Deprecated API Removal
 Complete removal of all deprecated Joomla API patterns:
 
@@ -259,7 +265,7 @@ Complete codebase modernization for PHP 8.3:
 
 ### Code Quality
 - Full PSR-12 coding standards compliance
-- Focused unit test suite (211 PHPUnit behavior tests, 476 assertions; 120 Jest tests)
+- Focused unit test suite (233 PHPUnit behavior tests, 514 assertions; 136 Jest tests)
 - PHP CS Fixer integration
 - JavaScript testing with Jest
 - Replaced direct Model and Table instantiation with Joomla 4 MVCFactory patterns
@@ -302,6 +308,33 @@ The frontend sermon listing now updates dynamically without full page reloads:
 - **Loading Indicator**: Semi-transparent overlay with Bootstrap spinner during AJAX requests
 - **Abort Controller**: In-flight requests are cancelled when a new filter change occurs, preventing stale results
 - **Joomla Searchtools Compatible**: Works with Joomla's searchtools `form.submit()` override and session state management
+
+### Enhanced Related Studies
+The sermon detail page now displays related messages using a weighted scoring algorithm and a modern card layout:
+
+- **Multi-Dimension Scoring**: Matches by series (3pts), teacher (2pts), shared topics (2pts each), scripture book (1pt each), and metakey overlap (1pt each)
+- **Card Grid Layout**: Responsive Bootstrap 5 cards (1 col mobile, 2 col tablet, 3 col desktop) replace the old dropdown
+- **Configurable Limit**: Template setting controls how many related messages to show (1-20, default 5)
+- **Clickable Cards**: Each card shows title, teacher, date, and optional thumbnail with a direct link to the sermon detail
+
+### Scripture Verse Tooltips
+Hovering over scripture references on the frontend now shows the actual verse text in a popover:
+
+- **Per-Element Control**: Enable tooltips per scripture element in the Layout Editor (defaults to off)
+- **Bootstrap 5 Popover**: Verse text loads via the existing Bible provider AJAX endpoint with a loading spinner
+- **SessionStorage Cache**: Fetched passages are cached per session to avoid duplicate API requests
+- **Mobile Support**: Tap to toggle on touch devices
+- **Keyboard Accessible**: Enter/Space to show, Escape to dismiss, Tab navigation
+- **Graceful Fallback**: Shows "Passage unavailable" on error; without JS, plain text displays as-is
+- **GDPR Compliant**: Uses the configured Bible provider (Local provider makes no external requests)
+
+### Per-Element Scripture Settings
+Scripture display options are now configured per-element in the Layout Editor instead of globally:
+
+- **Show Bible Version**: Per-element toggle to append the version abbreviation (e.g. "KJV") to references
+- **Show Verse Tooltip**: Per-element toggle to enable hover/tap verse popover
+- **Scripture Separator**: Per-element override for how multiple references are joined
+- **No Global Defaults**: These settings default to off and are controlled entirely from the Layout Editor element settings modal
 
 ### Media File UX Improvements
 Comprehensive enhancements to the media file editing experience with AJAX server switching and streamlined file selection:
