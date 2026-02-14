@@ -39,7 +39,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [ ] Create wizard-style interfaces for complex setup processes
 - [x] Improve media management interface *(10.1 - Enhanced message edit media section: server type badges, duration display, card layout with count, better empty states, server JOIN query — PR #1050)*
 - [x] Improve media file server selection UX *(10.1 - Replaced modal server picker with dropdown, added type-change confirmation warning to prevent silent param loss when switching server types — PR #1050)*
-- [ ] Improve media file creation UX *(server/media type selection: current flow requires full page reload via `setServer()` to render addon fields; admin default server from `admin.xml` field `server` not pre-applied on new files; consider AJAX addon field loading or "quick add" from message edit — see Discussion #934)*
+- [x] Improve media file creation UX *(10.1 - AJAX server switching loads addon fields without page reload, server picker modal with card-based UI for new files, Local file browser with folder navigation/type filtering/search, type-change confirmation warning — PR #1061)*
 - [x] Enhance form validation with clear error messages *(10.1 - ColorPicker, IntegrationToggle, LayoutEditor fields)*
 - [x] Implement drag-and-drop functionality for template layout *(10.1 - Layout Editor)*
 - [x] Add keyboard shortcuts for common actions *(10.1 - Ctrl+S save, Ctrl+Shift+S save & close, Ctrl+Shift+N save & new, Escape cancel)*

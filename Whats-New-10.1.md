@@ -291,3 +291,12 @@ A lightweight installer package for safely migrating from Joomla 3 to Joomla 4/5
 - Color fields (template and admin settings) are automatically migrated from legacy `0x` hex to CSS named colors
 - A new system plugin is installed automatically - do not disable it while Proclaim is installed
 - Recommended: Clear cache after updating
+
+### Media File UX Improvements
+Comprehensive enhancements to the media file editing experience with AJAX server switching and streamlined file selection:
+
+- **AJAX Server Switching**: Changing the server in a media file now loads addon-specific fields (path, size, height, width, etc.) via AJAX without requiring a full page reload
+- **Server Picker Modal**: New media files now display a card-based server picker modal for intuitive server selection, using the same input-group field pattern as the message/study_id field
+- **Local File Browser**: Media files using the Local server type now have a file browser button that opens a modal with folder navigation, file type filtering (audio/video/document), and search functionality
+- **Type-Change Warning**: Switching between different server types (e.g., Local to YouTube) shows a confirmation dialog since addon-specific settings are reset on save
+- **Improved Media Section**: The message edit view's media section shows server type badges alongside server names, duration display for media files, and a card-based layout with counts
