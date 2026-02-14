@@ -128,8 +128,8 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [ ] Add annotation capabilities for study notes
 - [ ] Develop presentation mode for live settings
 - [x] Add support for multilingual content *(10.1 - Joomla language system integrated, 7+ translations via sync-languages)*
-- [x] Implement related studies suggestions *(10.1 - Weighted multi-dimension scoring: series 3pts, teacher 2pts, topic 2pts each, book 1pt each, metakey 1pt each. Responsive Bootstrap 5 card grid, configurable limit 1-20 — PR #1063, Discussion #968)*
-- [x] Add Bible verse popup/tooltip functionality *(10.1 - Per-element Layout Editor setting, Bootstrap 5 popover via getPassageXHR AJAX, sessionStorage cache, mobile touch support, keyboard accessible, GDPR compliant — PR #1063, Discussion #973)*
+- [x] Implement related studies suggestions *(10.1 - Weighted multi-dimension scoring: series 3pts, teacher 2pts, topic 2pts each, book 1pt each, metakey 1pt each. Responsive Bootstrap 5 card grid, configurable limit 1-20 — PR #1063, Discussion #931)*
+- [x] Add Bible verse popup/tooltip functionality *(10.1 - Per-element Layout Editor setting, Bootstrap 5 popover via getPassageXHR AJAX, sessionStorage cache, mobile touch support, keyboard accessible, GDPR compliant — PR #1063)*
 - [ ] Implement print-to-PDF functionality
 
 ### 6.2 Analytics and Insights
