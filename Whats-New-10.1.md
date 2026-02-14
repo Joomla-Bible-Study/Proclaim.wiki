@@ -292,6 +292,17 @@ A lightweight installer package for safely migrating from Joomla 3 to Joomla 4/5
 - A new system plugin is installed automatically - do not disable it while Proclaim is installed
 - Recommended: Clear cache after updating
 
+### AJAX Sermon Filtering
+The frontend sermon listing now updates dynamically without full page reloads:
+
+- **Progressive Enhancement**: Filter changes, search queries, sort changes, and pagination all load results via AJAX; falls back to standard form POST when JS is disabled or on error
+- **Search Debounce**: 350ms debounce prevents excessive requests while typing in the search box
+- **Pagination Interception**: Pagination links load the next page via AJAX with smooth scroll to results
+- **URL State Management**: Browser URL updates via `pushState` on each filter change; back/forward navigation restores previous filter states
+- **Loading Indicator**: Semi-transparent overlay with Bootstrap spinner during AJAX requests
+- **Abort Controller**: In-flight requests are cancelled when a new filter change occurs, preventing stale results
+- **Joomla Searchtools Compatible**: Works with Joomla's searchtools `form.submit()` override and session state management
+
 ### Media File UX Improvements
 Comprehensive enhancements to the media file editing experience with AJAX server switching and streamlined file selection:
 
