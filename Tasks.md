@@ -88,7 +88,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [x] Implement CSRF protection on all forms *(10.1 - Session token checks and timeout handling added to controllers)*
 - [x] Review and enhance SQL query security *(10.1 - All SQL identifiers wrapped with `quoteName()`, prepared statement patterns)*
 - [x] Implement content security policy (CSP) *(10.1 - CSP headers via system plugin onAfterRender, configurable enable toggle and extra trusted domains in admin settings, defaults allow self/inline/YouTube/Vimeo)*
-- [x] Add rate limiting for form submissions *(10.1 - Session-based POST throttling with configurable max/window in admin settings)*
+- [x] Add rate limiting for form submissions *(10.1 - Session-based POST throttling with configurable max/window in admin settings; XHR batch endpoints exempt to prevent false positives — PR #1065)*
 
 ### 4.2 Access Control
 - [x] Implement role-based access control for admin functions *(10.1 - `access.xml` defines 11 sections with granular permissions, `authorise()` checks in controllers)*
@@ -189,7 +189,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [x] Add lazy loading for images and media *(10.1 - template-lazyload.js with IntersectionObserver, LayoutEditorField lazy="true", `<picture>` elements with `loading="lazy"` and width/height on all frontend images — PR #1060)*
 - [x] Optimize database queries for frontend pages *(10.1 - quoteName() refactoring, proper query builder usage)*
 - [ ] Implement caching for frequently accessed content
-- [ ] Reduce server response time
+- [x] Reduce server response time *(10.1 - UNION query for book scoring, SQL LIKE for metakey matching instead of PHP-side params deserialization, static cache for Bible translations query, Joomla menu API cache for menu item lookup — PR #1066)*
 - [ ] Optimize critical rendering path
 
 ### 9.2 Backend Performance

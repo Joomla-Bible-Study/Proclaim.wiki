@@ -64,6 +64,7 @@ A new system plugin (`plg_system_proclaim`) provides global admin functionality:
 
 - **PHP Version Check**: Displays a warning on all admin pages when PHP < 8.3 is detected
 - **Graceful Degradation**: On PHP < 8.3, the component returns a safe stub instead of crashing with parse errors
+- **Smart Rate Limiting**: AJAX batch endpoints (Image Tools XHR tasks) are automatically exempt from rate limiting to prevent false positives during batch operations
 - **Extensible**: Framework for future automation features
 
 ### Local Help Files
@@ -175,10 +176,14 @@ Comprehensive image handling overhaul with WebP generation, modern `<picture>` e
 - **`<picture>` Elements**: Frontend images use `<picture>` with `<source type="image/webp">` and JPEG `<img>` fallback for ~30% smaller images on modern browsers
 - **Lazy Loading**: All frontend images use `loading="lazy"` with explicit `width`/`height` attributes to prevent layout shift
 - **Image Migration Tool**: Admin Image Tools tab with batch migration from old folder structure (ID-only) to new alias-ID format, progress bar, error categorization (missing files vs processing errors), relocated file detection
+- **Recover Orphaned Images**: Detects bare numeric ID folders (e.g., `528/`) left by incomplete migrations, migrates their images to the proper alias-ID format (e.g., `title-528/`), updates DB columns, and cleans up old folders. WebP-only folders are supported as fallback sources. Only counts folders with valid DB records (orphan folders are handled separately).
+- **Thumbnail & WebP Regeneration**: Force-regenerate thumbnails at configured sizes and create fresh WebP variants for all studies, teachers, and series images in a single batch operation
 - **WebP Batch Conversion**: Converts all existing JPEG/PNG thumbnails to WebP with output verification and timeout protection
 - **Clear Unresolvable Images**: Preview and bulk-clear DB references to missing source files, with CSV recovery log download
-- **Legacy Files Cleanup**: Scan and selectively delete old image files from pre-migration folder structures with checkbox selection
-- **Orphan Folder Cleanup**: Find and remove image folders not linked to any database record
+- **Legacy Files Cleanup**: Scan and selectively delete old image files from pre-migration folder structures with checkbox selection; empty directories and `index.html`-only stubs are automatically removed
+- **Orphan Folder Cleanup**: Find and remove image folders not linked to any database record (supports both alias-ID and bare numeric ID folder formats)
+- **Core Image Protection**: Component-shipped images in `media/com_proclaim/images/` are excluded from migration, deletion, and regeneration operations
+- **Series Image Column**: Added `image` column to series table for full-size original storage alongside `series_thumbnail`
 - **Dead Field Removal**: Removed unused `studyimage` param field, `StudyImageField.php`, rotating images fallback, and empty `stockimages`/`rotating` directories
 - **HTML Fix**: Fixed a long-standing malformed closing tag in `Cwmlisting::getFluidData()` that produced `<!--</p-->` comment artifacts in frontend output
 
@@ -335,6 +340,14 @@ Scripture display options are now configured per-element in the Layout Editor in
 - **Show Verse Tooltip**: Per-element toggle to enable hover/tap verse popover
 - **Scripture Separator**: Per-element override for how multiple references are joined
 - **No Global Defaults**: These settings default to off and are controlled entirely from the Layout Editor element settings modal
+
+### Sermon Detail Page Performance
+Server response time for the sermon detail page has been reduced through query optimization and caching:
+
+- **Related Studies Book Scoring**: Two separate DB queries (junction table + legacy column) merged into a single `UNION` query
+- **Related Studies Keyword Matching**: Replaced loading all published studies into PHP and deserializing every JSON params blob with per-keyword SQL `LIKE` queries that return only matching IDs
+- **Bible Translations Cache**: The translations table is now queried once per page load instead of once per scripture reference via static request-scope caching
+- **Menu Item Lookup**: Replaced raw DB query with Joomla's cached menu API (`$app->getMenu()->getItems()`)
 
 ### Media File UX Improvements
 Comprehensive enhancements to the media file editing experience with AJAX server switching and streamlined file selection:
