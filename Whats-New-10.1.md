@@ -207,6 +207,21 @@ A new Joomla scheduled task for automatically archiving old messages:
 - **Task Plugin Integration**: Runs via Joomla's built-in Task Scheduler (System > Scheduled Tasks)
 - **Safe Operation**: Only archives published messages past the threshold; does not affect already archived or trashed items
 
+
+
+### Infinite Scroll / Load More Pagination
+Sermon and series listings now support three pagination styles for improved browsing experience:
+
+- **Standard Pagination**: Traditional numbered page links (default)
+- **Load More Button**: Click a button to append the next page of results
+- **Infinite Scroll**: Automatically load more results as you scroll down
+- **Auto-Load Threshold**: Configure how many pages to auto-load (2, 3, 5, 10, or unlimited) before pausing infinite scroll and showing a Load More button
+- **Cross-Browser Compatible**: Works seamlessly in Safari, Firefox, and Chrome with proper Content-Type headers and credentials
+- **Template Configurable**: Each template can specify its pagination style independently for sermons and series listings
+- **Results Counter**: "Showing X of Y" message displays the current visible results count
+- **AJAX Integration**: Sermons reuse the existing `filterAjax` endpoint; series have a new `paginateAjax` endpoint
+- **IntersectionObserver**: Modern API for efficient scroll detection without polling
+- **Initial Count from PHP**: Total result count rendered server-side for immediate display
 ### Frontend HTML Rendering Fixes
 Comprehensive cleanup of the frontend message listing HTML output, fixing 11 issues that produced invalid or broken markup:
 
