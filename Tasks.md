@@ -214,11 +214,11 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [x] Create a lightweight install package that unpublishes all Proclaim 9.x plugins/modules *(10.1 - `file` type extension in `build/migration-bridge/`, disables 12 legacy BibleStudy/Proclaim 9.x plugins and modules via `#__extensions` `enabled=0`, PHP 5.6–8.2+ compatible for Joomla 3 sites, build with `composer build:bridge`)*
 
 ### 10.2 Database Migration
-- [ ] Support importing 9.x backup files and migrating to 10.x schema
+- [x] Support restoring 9.x backup files with full migration to 10.x schema *(10.1 - Scripture junction population from legacy flat columns, template filter param renames to `l`-prefixed names, `media/com_biblestudy/` → `media/com_proclaim/` path rewriting in template and mediafile params, `listheadertype`/`scripture_separator` defaults, color format `0x` → `#` conversion — all run in both legacy and AJAX restore paths. Tested with v9.2.8 production backup.)*
+- [ ] Add migration wizard for direct 9.x database upgrade (without backup/restore)
   - Would require porting migration SQL files from 9.x branch (39 files: 6.1.1 through 9.2.8)
   - Need to handle INI→JSON params conversion
   - Need to handle `#__bsms_version` and `#__bsms_schemaversion` table detection
-  - Consider creating a "Migration Import" wizard separate from regular restore
 - [ ] Add migration status/progress UI for long-running migrations
 - [ ] Create documentation for manual migration path (9.x → 10.x)
 
