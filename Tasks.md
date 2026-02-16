@@ -53,7 +53,8 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [x] Improve playback experience for audio and video *(10.1 - Fancybox v6 lightbox player with `Fancybox.bind()` for proper slide creation, custom audio overlay handler, error handling — PR #1048)*
 - [x] Enhance social sharing capabilities
 - [x] Implement accessibility improvements (WCAG compliance) *(10.1 - WCAG 2.1 Level A)*
-- [ ] Optimize page load times for study listings *(Partial - pagination implemented, no infinite scroll)*
+- [x] Optimize page load times for study listings *(10.1 - Template-configurable pagination_style: Standard Pagination (default), Load More Button, Infinite Scroll. Sermons reuse filterAjax endpoint; series get paginateAjax. IntersectionObserver auto-loading, "Showing X of Y" counter, initial count from PHP — PR #1076)*
+- [ ] Refactor Cwmlisting from `<table>` to semantic `<div>` grid layout *(Cwmlisting::getFluidListing() renders `<table>` with multiple `<tr>` per item. A modern `<div class="row">/<div class="col">` grid would be more responsive-friendly and simplify the infinite scroll append logic. Needs careful migration to preserve existing template rendering.)*
 - [x] Implement lazy loading for media content *(10.1 - template-lazyload.js with IntersectionObserver patterns)*
 - [x] Add print-friendly versions of study content *(10.1 - tmpl=component popup window, proclaim-print.css, text-based scripture passage for print, template-agnostic design — PR #1040)*
 - [x] Archived messages display on frontend *(10.1)*
