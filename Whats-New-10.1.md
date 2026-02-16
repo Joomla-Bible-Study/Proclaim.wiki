@@ -309,6 +309,23 @@ A lightweight installer package for safely migrating from Joomla 3 to Joomla 4/5
 - **PHP 5.6–8.2+ Compatible**: Works on any Joomla 3.x PHP version
 - **Build Command**: `composer build:bridge` generates the installable ZIP
 
+### Scripture Popup Cross-Browser Fix
+The scripture passage popup has been rewritten for reliable cross-browser behavior:
+
+- **Universal Compatibility**: Uses a new-window approach that works across Chrome, Safari, and Firefox (replaces Blob URLs which failed on Safari)
+- **Standalone Document**: Popup renders as a complete styled HTML document with proper language tag and RTL/LTR support
+- **Print Button**: Each popup includes a print button for paper output of the scripture passage
+- **Hidden Template Pattern**: Server-rendered `<template>` element holds the popup HTML; JavaScript opens a new window on click
+
+### Migration & Restore Resilience
+Database restore and migration operations are now more robust and preserve critical data:
+
+- **Bible Verse Preservation**: Downloaded Bible verse data (`bsms_bible_verses`) is preserved during restore instead of being dropped and requiring re-download
+- **Bible Translation Seeding**: `seedBibleTranslations()` runs as a PHP migration step (Joomla's SQL ChangeSet skips INSERT/UPDATE statements), ensuring all 20 canonical translations are present after install, restore, or migration
+- **Template Param Defaults**: New template parameters (`show_passage_view`, `showpassage_icon`, `allow_version_switch`) are populated with correct defaults during migration, so features work immediately without requiring a manual template re-save
+- **Post-Restore Data Fixes**: Both legacy and AJAX restore paths now run teacher alias fixes, junction table population, Bible translation seeding, and template param migration after restore completes
+- **Tmp File Cleanup**: Import SQL files, extracted ZIP directories, and stale export files are automatically cleaned up after migration and template import operations
+
 ## Upgrade Notes
 - **Minimum PHP version: 8.3.0** - Sites running PHP 8.2 or lower will see a warning in the admin panel; the frontend will gracefully skip Proclaim output
 - **Minimum Joomla version: 5.1.0** - Joomla 4.x is no longer supported
