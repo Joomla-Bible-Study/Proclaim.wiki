@@ -132,6 +132,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [x] Implement related studies suggestions *(10.1 - Weighted multi-dimension scoring: series 3pts, teacher 2pts, topic 2pts each, book 1pt each, metakey 1pt each. Responsive Bootstrap 5 card grid, configurable limit 1-20 — PR #1063, Discussion #931)*
 - [x] Add Bible verse popup/tooltip functionality *(10.1 - Per-element Layout Editor setting, Bootstrap 5 popover via getPassageXHR AJAX, sessionStorage cache, mobile touch support, keyboard accessible, GDPR compliant — PR #1063)*
 - [ ] Implement print-to-PDF functionality
+- [ ] Add Google structured data (Schema.org JSON-LD) for sermons, series, teachers, and media *(PodcastEpisode, VideoObject, AudioObject, Event/ChurchEvent, Person, CreativeWorkSeries — improves SEO and enables rich search results)*
 
 ### 6.2 Analytics and Insights
 - [x] Implement view and engagement tracking *(10.1 - hits, plays, downloads fields tracked per media file; AJAX play counting across all player types with per-page deduplication — PR #1052)*
@@ -207,7 +208,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 ### 9.3 Content Workflow
 - [x] Implement bulk import for messages from CSV/spreadsheet *(10.1 - CSV Import tab in admin center with client-side parsing, column auto-detection, preview with correctable mappings, auto-create entities, AJAX batch processing with progress bar, import report with auto-created entity links — PR #1071, Discussion #842)*
 - [x] Add scheduled auto-archive for messages *(10.1 - Joomla Task Scheduler plugin with configurable age threshold, archives published messages past cutoff — PR #1045)*
-- [ ] Add scheduled publishing / auto-publish for messages *(Discussion #935 - queue sermons for future publication)*
+- [x] Add scheduled publishing for messages and series *(10.1 - `proclaim.publish` Joomla Scheduler task auto-publishes/unpublishes both messages and series based on publish_up/publish_down dates; series publish dates with cascading date window filtering on messages like Joomla categories; configurable expired-content action: unpublish or archive — Discussion #935)*
 - [ ] Implement multi-site content synchronization *(Discussion #927 - share sermon libraries across Joomla installations)*
 
 ### 10.1 Migration Bridge Package
