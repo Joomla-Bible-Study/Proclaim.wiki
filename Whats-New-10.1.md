@@ -385,6 +385,17 @@ The series podcast display page has been significantly optimized by eliminating 
 - **Query Caching**: The studies query is cached so the pagination count query clones it instead of rebuilding from scratch
 - **Pre-Parsed Registry**: Template parameters are parsed once in the view instead of per-item in the template
 
+### Schema.org Structured Data
+Frontend pages now include Schema.org JSON-LD structured data in the page head for search engine rich results:
+
+- **Sermon Detail**: `CreativeWork` with name, description, datePublished, author (Person), series (isPartOf), topics (about), genre, location, and publisher
+- **Sermons List**: `ItemList` with numbered entries linking to each sermon with title, date, and author
+- **Teacher Detail**: `Person` with name, jobTitle, description, image, and sameAs social links
+- **Series Detail**: `CreativeWorkSeries` with name, description, image, author, publisher, and hasPart listing all studies
+- **Admin Toggle**: Opt-in via "Schema.org Structured Data" switcher in the SEO panel (default off)
+- **GDPR Safe**: Outputs public metadata only (titles, dates, speaker names) — no visitor tracking or external requests
+- **Print Excluded**: JSON-LD is not injected in print mode (`?print=1`)
+
 ### Sermon Detail Page Performance
 Server response time for the sermon detail page has been reduced through query optimization and caching:
 
