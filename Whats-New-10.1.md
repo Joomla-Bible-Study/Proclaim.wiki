@@ -377,6 +377,14 @@ Scripture display options are now configured per-element in the Layout Editor in
 - **Scripture Separator**: Per-element override for how multiple references are joined
 - **No Global Defaults**: These settings default to off and are controlled entirely from the Layout Editor element settings modal
 
+### Series Podcast Display Performance
+The series podcast display page has been significantly optimized by eliminating an N+1 query pattern:
+
+- **Batch Media Loading**: New `getMediaRowsBatch()` method loads all media files in a single `WHERE IN(...)` query instead of one query per media file
+- **Query Reduction**: A typical page with 20 studies averaging 3 media files each drops from ~62 DB queries to ~3
+- **Query Caching**: The studies query is cached so the pagination count query clones it instead of rebuilding from scratch
+- **Pre-Parsed Registry**: Template parameters are parsed once in the view instead of per-item in the template
+
 ### Sermon Detail Page Performance
 Server response time for the sermon detail page has been reduced through query optimization and caching:
 
