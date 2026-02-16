@@ -205,7 +205,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 ## 10. Migration and Legacy Support
 
 ### 9.3 Content Workflow
-- [ ] Implement bulk import for messages from CSV/spreadsheet *(Discussion #936 - mass import existing sermon archives)*
+- [x] Implement bulk import for messages from CSV/spreadsheet *(10.1 - CSV Import tab in admin center with client-side parsing, column auto-detection, preview with correctable mappings, auto-create entities, AJAX batch processing with progress bar, import report with auto-created entity links — PR #1071, Discussion #842)*
 - [x] Add scheduled auto-archive for messages *(10.1 - Joomla Task Scheduler plugin with configurable age threshold, archives published messages past cutoff — PR #1045)*
 - [ ] Add scheduled publishing / auto-publish for messages *(Discussion #935 - queue sermons for future publication)*
 - [ ] Implement multi-site content synchronization *(Discussion #927 - share sermon libraries across Joomla installations)*

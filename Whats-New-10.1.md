@@ -385,6 +385,19 @@ Server response time for the sermon detail page has been reduced through query o
 - **Bible Translations Cache**: The translations table is now queried once per page load instead of once per scripture reference via static request-scope caching
 - **Menu Item Lookup**: Replaced raw DB query with Joomla's cached menu API (`$app->getMenu()->getItems()`)
 
+### CSV Bulk Import for Messages
+A new CSV Import tab in the admin center allows bulk importing messages from CSV or spreadsheet files:
+
+- **Client-Side Parsing**: CSV files are parsed entirely in the browser with automatic delimiter detection (comma, tab, semicolon) and proper handling of quoted fields
+- **Column Auto-Detection**: 15 fields (title, date, teacher, series, location, type, scripture, topics, intro, body, number, published, thumbnail, author, language) are auto-mapped from common header aliases
+- **Preview & Mapping**: First 5 rows shown in a preview table with per-column mapping dropdowns to correct any mismatches
+- **Import Settings**: Auto-create entities (teachers, series, locations, types, topics), duplicate handling (skip/update/create new), default published state
+- **AJAX Batch Processing**: Rows are sent to the server in batches of 25 with a progress bar and navigation guard
+- **Downloadable Template**: A pre-built CSV template with headers and example row is available for download
+- **Multiple Teachers**: Semicolon-separated teacher names per row (e.g., "Pastor Smith; Rev. Jones") are resolved independently
+- **Scripture References**: Semicolon-separated references parsed via the existing scripture system with full junction table support
+- **Import Report**: Summary cards (imported/skipped/errors), auto-created entity table with admin edit links, and detailed error table
+
 ### Media File UX Improvements
 Comprehensive enhancements to the media file editing experience with AJAX server switching and streamlined file selection:
 
