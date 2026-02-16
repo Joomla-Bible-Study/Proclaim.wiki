@@ -45,6 +45,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [x] Add keyboard shortcuts for common actions *(10.1 - Ctrl+S save, Ctrl+Shift+S save & close, Ctrl+Shift+N save & new, Escape cancel)*
 - [x] Redesign scripture entry UX *(10.1 - Single autocomplete text input for natural references, unlimited references via junction table, per-reference Bible version, drag-to-reorder, dark theme, Display Defaults tab, configurable separator — PR #1056, Discussion #846)*
 - [x] Add studytext to Layout Editor *(10.1 - `dstudytext` element in details context, mod_proclaim query support — PR #1058)*
+- [x] Support multiple teachers per sermon *(10.1 - Junction table, repeatable subform, 20+ query files updated, teacher filter, Layout Editor `teachers-list` element, batch loading via `CwmstudyteacherHelper`, auto-migration with duplicate teacher cleanup, DB restore support — PR #1069, Discussion #928)*
 
 ### 2.2 Frontend Experience
 - [x] Implement responsive design for all templates *(10.1 - Flexbox podcast layout, mobile breakpoints in cwmcore/general/podcast CSS, col-lg→col-12 col-md-6 col-lg responsive grid across 10+ templates — PR #1041)*

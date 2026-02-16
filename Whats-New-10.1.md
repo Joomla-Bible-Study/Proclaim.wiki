@@ -154,6 +154,19 @@ A completely redesigned scripture entry system replacing the legacy 10-field inp
 - **Smart Search**: Finder plugin indexes all junction table scriptures
 - **Module Support**: mod_proclaim batch-loads junction table scriptures for identical rendering
 
+### Multiple Teachers per Sermon
+Messages can now have multiple teachers assigned, replacing the single-teacher limitation:
+
+- **Repeatable Subform**: The admin message edit form uses a Joomla subform to add, remove, and reorder teachers
+- **Junction Table**: New `#__bsms_study_teachers` table links messages to teachers with an `ordering` column
+- **All Queries Updated**: 20+ query files (models, helpers, plugins) JOIN through the junction table with COALESCE fallback to the legacy `teacher_id` column
+- **Teacher Filter**: Uses EXISTS subquery to match any teacher on a message, not just the primary
+- **Layout Editor**: New `teachers-list` element displays all teachers as a comma-separated list
+- **Batch Loading**: `CwmstudyteacherHelper` with static cache follows the same pattern as `CwmscriptureHelper`
+- **Backward Compatible**: Legacy `teacher_id` column is kept and synced from the primary teacher (ordering=0)
+- **Auto-Migration**: Existing `teacher_id` data is automatically populated into the junction table during migration and DB restore
+- **Duplicate Teacher Cleanup**: Migration merges duplicate teachers (same name), deduplicates aliases, and adds a UNIQUE KEY on the alias column
+
 ### Message Body in Layout Editor
 The full sermon body (`studytext`) is now available as a Layout Editor element on the sermon detail page:
 
@@ -270,7 +283,7 @@ Complete codebase modernization for PHP 8.3:
 
 ### Code Quality
 - Full PSR-12 coding standards compliance
-- Focused unit test suite (233 PHPUnit behavior tests, 514 assertions; 136 Jest tests)
+- Focused unit test suite (250 PHPUnit behavior tests, 546 assertions; 136 Jest tests)
 - PHP CS Fixer integration
 - JavaScript testing with Jest
 - Replaced direct Model and Table instantiation with Joomla 4 MVCFactory patterns
