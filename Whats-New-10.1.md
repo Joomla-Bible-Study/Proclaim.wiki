@@ -322,9 +322,15 @@ Database restore and migration operations are now more robust and preserve criti
 
 - **Bible Verse Preservation**: Downloaded Bible verse data (`bsms_bible_verses`) is preserved during restore instead of being dropped and requiring re-download
 - **Bible Translation Seeding**: `seedBibleTranslations()` runs as a PHP migration step (Joomla's SQL ChangeSet skips INSERT/UPDATE statements), ensuring all 20 canonical translations are present after install, restore, or migration
-- **Template Param Defaults**: New template parameters (`show_passage_view`, `showpassage_icon`, `allow_version_switch`) are populated with correct defaults during migration, so features work immediately without requiring a manual template re-save
-- **Post-Restore Data Fixes**: Both legacy and AJAX restore paths now run teacher alias fixes, junction table population, Bible translation seeding, and template param migration after restore completes
+- **Template Param Defaults**: New template parameters (`show_passage_view`, `showpassage_icon`, `allow_version_switch`, `listheadertype`, `scripture_separator`) are populated with correct defaults during migration, so features work immediately without requiring a manual template re-save
+- **Post-Restore Data Fixes**: Both legacy and AJAX restore paths now run teacher alias fixes, junction table population, scripture junction migration, mediafile path fixes, Bible translation seeding, and template param migration after restore completes
 - **Tmp File Cleanup**: Import SQL files, extracted ZIP directories, and stale export files are automatically cleaned up after migration and template import operations
+- **v9.x Backup Restore Fixes**: Restoring a v9.2.8 backup now correctly handles all migration gaps:
+  - **Scripture Junction Population**: `CwmscriptureMigration::migrate()` runs during restore to populate the `study_scriptures` junction table from legacy flat columns
+  - **Template Filter Param Renames**: Legacy filter params (`teacher_id`, `series_id`, `booknumber`, `topic_id`, `messagetype`, `locations`) are renamed to the `l`-prefixed names (`lteacher_id`, etc.) that the frontend model expects
+  - **Component Media Path Rewriting**: Template params referencing `media/com_biblestudy/` are converted to `media/com_proclaim/` (fixes broken popup images)
+  - **Mediafile Path Rewriting**: Mediafile params referencing `media/com_biblestudy/` are converted to `media/com_proclaim/`
+  - **Color Format Conversion**: Legacy `0x` hex color values are converted to standard `#` CSS format
 
 ## Upgrade Notes
 - **Minimum PHP version: 8.3.0** - Sites running PHP 8.2 or lower will see a warning in the admin panel; the frontend will gracefully skip Proclaim output
