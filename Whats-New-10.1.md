@@ -414,3 +414,14 @@ Comprehensive enhancements to the media file editing experience with AJAX server
 - **Local File Browser**: Media files using the Local server type now have a file browser button that opens a modal with folder navigation, file type filtering (audio/video/document), and search functionality
 - **Type-Change Warning**: Switching between different server types (e.g., Local to YouTube) shows a confirmation dialog since addon-specific settings are reset on save
 - **Improved Media Section**: The message edit view's media section shows server type badges alongside server names, duration display for media files, and a card-based layout with counts
+
+### 9.x → 10.x Migration Wizard
+A new in-place upgrade wizard for sites migrating from Proclaim 9.x (Joomla 3) to 10.x (Joomla 5/6):
+
+- **Automatic Detection**: System plugin shows a persistent warning banner on all admin pages when legacy 9.x schema tables are detected, with a direct link to the admin center upgrade tab
+- **Install-Time Warning**: Fresh installs that detect 9.x data show a one-time warning message guiding users to the upgrade wizard
+- **6-Step AJAX Wizard**: Sequential steps with progress bar and step indicators — backup, INI→JSON params conversion, schema migration, data fixes (11 sub-steps), asset rebuild, and verification
+- **Safety First**: Automatic backup before any changes; all steps are idempotent (safe to retry); cancel support at any point
+- **Data Fixes Pipeline**: Runs the same comprehensive pipeline as backup restore — menu fixes, access/language defaults, deprecated player migration, template param migration, Bible translation seeding, multi-teacher population, scripture junction migration, media file path fixes, guided tours registration
+- **Verification & Cleanup**: Final step checks all required tables exist and drops legacy 9.x artifact tables (`#__bsms_version`, `#__bsms_schemaversion`, `#__bsms_timeset`); upgrade tab and warnings disappear automatically
+- **Minimum Version**: Requires 9.2.0+ to ensure prior 9.x data migrations already ran on Joomla 3

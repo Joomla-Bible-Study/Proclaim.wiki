@@ -36,7 +36,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [x] Implement batch processing for common tasks *(10.1 - Servers, Podcasts, Templates)*
 - [x] Add inline help and tooltips for complex features *(10.1 - Local help files for all admin views)*
 - [x] Organize admin settings into logical grouped panels *(10.1 - cwmadmin-panel cards with section headings across Admin Parameters, System Defaults, Image Tools, Scripture tabs)*
-- [ ] Create wizard-style interfaces for complex setup processes
+- [x] Create wizard-style interfaces for complex setup processes *(10.1 - 9.x→10.x migration wizard with step-by-step AJAX progress UI — PR #1074)*
 - [x] Improve media management interface *(10.1 - Enhanced message edit media section: server type badges, duration display, card layout with count, better empty states, server JOIN query — PR #1050)*
 - [x] Improve media file server selection UX *(10.1 - Replaced modal server picker with dropdown, added type-change confirmation warning to prevent silent param loss when switching server types — PR #1050)*
 - [x] Improve media file creation UX *(10.1 - AJAX server switching loads addon fields without page reload, server picker modal with card-based UI for new files, Local file browser with folder navigation/type filtering/search, type-change confirmation warning — PR #1061)*
@@ -216,11 +216,8 @@ For implementation strategy and phasing, see [Plan](Plan).
 
 ### 10.2 Database Migration
 - [x] Support restoring 9.x backup files with full migration to 10.x schema *(10.1 - Scripture junction population from legacy flat columns, template filter param renames to `l`-prefixed names, `media/com_biblestudy/` → `media/com_proclaim/` path rewriting in template and mediafile params, `listheadertype`/`scripture_separator` defaults, color format `0x` → `#` conversion — all run in both legacy and AJAX restore paths. Tested with v9.2.8 production backup.)*
-- [ ] Add migration wizard for direct 9.x database upgrade (without backup/restore)
-  - Would require porting migration SQL files from 9.x branch (39 files: 6.1.1 through 9.2.8)
-  - Need to handle INI→JSON params conversion
-  - Need to handle `#__bsms_version` and `#__bsms_schemaversion` table detection
-- [ ] Add migration status/progress UI for long-running migrations
+- [x] Add migration wizard for direct 9.x database upgrade (without backup/restore) *(10.1 - Conditional admin center tab with 6-step AJAX wizard: backup, INI→JSON params, schema migration via DatabaseModel::fix(), 11 data fix sub-steps, asset rebuild, verification with 9.x artifact cleanup. System plugin persistent warning banner + install script one-time warning. Requires >= 9.2.0. — PR #1074)*
+- [x] Add migration status/progress UI for long-running migrations *(10.1 - AJAX progress bar with step indicators, cancel support, beforeunload navigation guard, per-step error reporting — PR #1074)*
 - [ ] Create documentation for manual migration path (9.x → 10.x)
 
 ### 10.3 Legacy Format Support (NOT PLANNED)
