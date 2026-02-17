@@ -471,6 +471,17 @@ Comprehensive enhancements to the media file editing experience with AJAX server
 - **Type-Change Warning**: Switching between different server types (e.g., Local to YouTube) shows a confirmation dialog since addon-specific settings are reset on save
 - **Improved Media Section**: The message edit view's media section shows server type badges alongside server names, duration display for media files, and a card-based layout with counts
 
+### Video Platform Support
+Three new video hosting platform addons enable churches to embed videos from additional major services:
+
+- **Vimeo Integration**: Full support for Vimeo video hosting with URL detection and conversion to embed format, oEmbed API metadata retrieval, and configurable button/icon display options
+- **Wistia Integration**: Business video platform support with media hash URL pattern recognition, oEmbed API integration, and professional presentation options
+- **Resi.io Integration**: Church-focused live streaming and VOD platform support distinguishing between live streams (account-only URLs) and on-demand videos (account+video URLs), with API connection testing
+- **Consistent Architecture**: All three addons follow the established YouTube addon pattern for maintainability
+- **Self-Contained**: Each addon has its own directory with XML config, PHP class, and 60+ language keys for full internationalization
+- **Frontend Integration**: Automatic inline player rendering, Fancybox lightbox popup support, and Font Awesome icon detection in simple mode
+- **GDPR Compliant**: All iframe embed fields document privacy implications in field descriptions
+
 ### 9.x → 10.x Migration Wizard
 A new in-place upgrade wizard for sites migrating from Proclaim 9.x (Joomla 3) to 10.x (Joomla 5/6):
 

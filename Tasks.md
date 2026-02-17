@@ -64,7 +64,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 
 ### 3.1 Media Processing
 - [ ] Implement automatic transcoding for different devices/bandwidths
-- [ ] Add support for additional video platforms beyond YouTube *(Discussion #845 - Vimeo, Wistia, etc.)*
+- [x] Add support for additional video platforms beyond YouTube *(10.1 - Vimeo, Wistia, and Resi.io addons following YouTube pattern, oEmbed API integration, GDPR-compliant iframe embeds — PR #1097, Discussion #845)*
 - [ ] Implement progressive loading for large media files
 - [x] Add automatic thumbnail generation *(10.1 - WebP + JPEG dual thumbnail generation, batch WebP conversion for existing images, `<picture>` elements with lazy loading — PR #1060)*
 - [x] Improve media metadata extraction and display *(10.1 - Metadata and duration fix JS helpers)*
