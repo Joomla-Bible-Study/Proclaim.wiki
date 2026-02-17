@@ -451,6 +451,17 @@ The teacher edit form has been completely redesigned with international phone ha
 - **Messages Tab**: View all messages by this teacher directly from the teacher edit form
 - **Database Migration**: Adds `social_links` TEXT column to store JSON array of unlimited links
 
+### Statistics Access Rights Security Fix
+Multi-campus view-level filtering now applies to all dashboard statistics to prevent unauthorized data exposure:
+
+- **Multi-Campus Isolation**: Non-super-admin users now see statistics only for messages/media in their authorized access levels
+- **7 Methods Updated**: All statistics methods in the dashboard (`getTotalMessages`, `getTotalTopics`, `getTopStudies`, `getTopThirtyDays`, `getTopDownloads`, `getDownloadsLastThreeMonths`, `getTopScore`) now respect user access rights
+- **Security Pattern**: Implements the same `!$user->authorise('core.admin')` + `whereIn(user->getAuthorisedViewLevels())` pattern used in list models
+- **User-Aware Caching**: Statistics cache keys now include user context to prevent cross-user cache pollution
+- **Before/After**: Campus A admins previously saw statistics for ALL messages; they now see only messages in their authorized view levels
+- **Super Admin Unaffected**: Users with `core.admin` permission continue to see all statistics across all campuses
+- **Privacy Compliance**: Closes a data exposure gap in multi-tenant deployments where different organizations share a single Proclaim installation
+
 ### Media File UX Improvements
 Comprehensive enhancements to the media file editing experience with AJAX server switching and streamlined file selection:
 
