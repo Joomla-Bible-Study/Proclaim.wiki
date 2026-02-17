@@ -454,3 +454,20 @@ A new in-place upgrade wizard for sites migrating from Proclaim 9.x (Joomla 3) t
 - **Data Fixes Pipeline**: Runs the same comprehensive pipeline as backup restore — menu fixes, access/language defaults, deprecated player migration, template param migration, Bible translation seeding, multi-teacher population, scripture junction migration, media file path fixes, guided tours registration
 - **Verification & Cleanup**: Final step checks all required tables exist and drops legacy 9.x artifact tables (`#__bsms_version`, `#__bsms_schemaversion`, `#__bsms_timeset`); upgrade tab and warnings disappear automatically
 - **Minimum Version**: Requires 9.2.0+ to ensure prior 9.x data migrations already ran on Joomla 3
+
+### Div Grid Listing Layout
+The sermon listing has been modernized from a `<table>` layout to a semantic div-based CSS Grid:
+
+- **Responsive Grid**: Div-based layout with CSS Grid replaces the legacy `<table>` markup for sermon listings
+- **Podcast Subscribe Cards**: Modernized card layout for podcast subscription links
+- **Improved Infinite Scroll**: New div structure simplifies AJAX append logic for Load More and Infinite Scroll pagination
+
+### Scripture Version Switcher Improvements
+The Bible version switcher on the frontend has been significantly improved:
+
+- **Deferred UI Commits**: Dropdown text and select value only update after a successful API response — no more broken state on failure
+- **Automatic Rollback**: On API failure, the original scripture text and version label are fully restored
+- **Client-Side Cache**: Previously fetched versions are cached and restore instantly without a network call
+- **Same-Version Short-Circuit**: Clicking the currently displayed version is a no-op (no spinner, no fetch)
+- **Non-Destructive Error Banner**: Failures show a dismissible alert with diagnostic details (provider name, error message) below the restored content instead of replacing it
+- **GetBible URL Encoding Fix**: Corrected URL encoding for the GetBible API (requires `%20` for spaces and literal colons)
