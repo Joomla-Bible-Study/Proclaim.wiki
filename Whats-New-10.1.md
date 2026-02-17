@@ -352,7 +352,10 @@ Database restore and migration operations are now more robust and preserve criti
 - **Minimum Joomla version: 5.1.0** - Joomla 4.x is no longer supported
 - Color fields (template and admin settings) are automatically migrated from legacy `0x` hex to CSS named colors
 - A new system plugin is installed automatically - do not disable it while Proclaim is installed
+- BibleGateway provider has been removed - reconfigure to GetBible, API.Bible, or Local
+- jQuery has been completely removed - custom JS using jQuery must be updated
 - Recommended: Clear cache after updating
+- See [Backward Compatibility Breaks](Backward-Compatibility-Breaks-10.1) for full details on schema changes, removed classes, and renamed parameters
 
 ### AJAX Sermon Filtering
 The frontend sermon listing now updates dynamically without full page reloads:

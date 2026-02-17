@@ -221,7 +221,10 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [x] Add migration status/progress UI for long-running migrations *(10.1 - AJAX progress bar with step indicators, cancel support, beforeunload navigation guard, per-step error reporting — PR #1074)*
 - [ ] Create documentation for manual migration path (9.x → 10.x)
 
-### 10.3 Legacy Format Support (NOT PLANNED)
+### 10.3 Backward Compatibility Review
+- [ ] Review and test all B/C breaks documented in [Backward-Compatibility-Breaks-10.1](Backward-Compatibility-Breaks-10.1) *(Initial audit completed 2026-02-16. Needs manual verification of migration paths, third-party impact assessment, and end-to-end upgrade testing from a 10.0.x installation.)*
+
+### 10.4 Legacy Format Support (NOT PLANNED)
 The following legacy database formats are **unsupported** and cannot be directly imported:
 
 | Version | Era | Reason |
