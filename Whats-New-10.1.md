@@ -435,6 +435,22 @@ A new CSV Import tab in the admin center allows bulk importing messages from CSV
 - **Scripture References**: Semicolon-separated references parsed via the existing scripture system with full junction table support
 - **Import Report**: Summary cards (imported/skipped/errors), auto-created entity table with admin edit links, and detailed error table
 
+### Modernized Teacher Form
+The teacher edit form has been completely redesigned with international phone handling and flexible social media management:
+
+- **International Phone Input**: New phone field uses intl-tel-input library (v26.4.1) with country picker dropdown, flag icons, auto-formatting as you type, and automatic conversion to international format on form submit
+- **Country Search**: Search countries by name in the picker dropdown for faster selection
+- **Preferred Countries**: Common church-ministry regions (US, CA, GB, AU, NZ, etc.) appear at the top of the country list
+- **Dark Mode Support**: Full CSS overrides for Joomla's Atum dark theme
+- **Unlimited Social Links**: New JSON subform field replaces the old fixed link fields (Facebook, Twitter, Blog, Link1-3) with unlimited platform-specific links
+- **42 Platform Types**: Support for all major social networks (Facebook, Instagram, X/Twitter, YouTube, TikTok, LinkedIn, Threads, etc.), audio/video platforms (Spotify, Apple Podcasts, SoundCloud, etc.), church platforms (Subsplash, Church Center, Faithlife), developer platforms (GitHub), and general links (Website, Blog, Email, RSS)
+- **Custom Labels**: Each social link can have an optional custom label
+- **Platform Icons**: Automatic FontAwesome icon assignment per platform type
+- **Legacy Link Preservation**: Old Facebook/Twitter/Blog/Link1-3 fields preserved in a collapsible Bootstrap accordion for backward compatibility
+- **Clean Layout Flow**: Simplified tab structure with Website → Social Links → Legacy Links hierarchy
+- **Messages Tab**: View all messages by this teacher directly from the teacher edit form
+- **Database Migration**: Adds `social_links` TEXT column to store JSON array of unlimited links
+
 ### Media File UX Improvements
 Comprehensive enhancements to the media file editing experience with AJAX server switching and streamlined file selection:
 
