@@ -471,3 +471,12 @@ The Bible version switcher on the frontend has been significantly improved:
 - **Same-Version Short-Circuit**: Clicking the currently displayed version is a no-op (no spinner, no fetch)
 - **Non-Destructive Error Banner**: Failures show a dismissible alert with diagnostic details (provider name, error message) below the restored content instead of replacing it
 - **GetBible URL Encoding Fix**: Corrected URL encoding for the GetBible API (requires `%20` for spaces and literal colons)
+
+### Consistent "Message" Terminology
+All user-facing text now consistently uses "Message/Messages" instead of the legacy "Study/Studies" terminology:
+
+- **Language Files**: 8 English language files updated across admin, module, plugin, and guided tour strings
+- **Form Defaults**: Page title, return link text, and comment subject defaults updated
+- **Layout Editor**: Element and context labels updated ("Message Intro", "Message Number", "Message Details")
+- **CSV Import**: "message title/date/text/number" added as preferred column aliases (legacy "study" aliases kept for backward compatibility)
+- **Translation Sync**: All non-English translations updated automatically
