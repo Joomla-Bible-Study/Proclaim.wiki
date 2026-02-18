@@ -54,6 +54,9 @@ See [Development Setup](Setting-up-your-development-environment) for full detail
 |----------|-------------|
 | [What's New in 10.1](Whats-New-10.1) | New features and improvements in version 10.1 |
 | [B/C Breaks in 10.1](Backward-Compatibility-Breaks-10.1) | Backward compatibility breaks from 10.0.x to 10.1.0 |
+| [Multi-Campus Admin Guide](Multi-Campus-Admin-Guide) | Set up and manage location-based campus separation |
+| [Multi-Campus User Guide](Multi-Campus-User-Guide) | Day-to-day guide for campus content editors |
+| [Location API Reference](Location-API-Reference) | Developer reference for `CwmlocationHelper` and the location system |
 | [Requirements](Requirements) | Project requirements, goals, and success metrics |
 | [Plan](Plan) | Implementation strategy and improvement roadmap |
 | [Tasks](Tasks) | Actionable improvement tasks with progress tracking |

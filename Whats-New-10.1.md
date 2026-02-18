@@ -547,3 +547,20 @@ The series podcast card grid has been polished to display images consistently (P
 - **Overlay Removed**: The hover `+` expand button has been removed; the entire card is a direct link to the series
 - **Hover JS Removed**: `mouseenter`/`mouseleave` event listeners removed from `cwmcore.js`
 - **Thumbnail Regeneration**: New thumbnails use the `-fit` suffix; old `-200x112` files become orphans cleaned up by the Image Tools orphan scan
+
+### Multi-Campus Location System
+A new location-based system lets a single Proclaim installation serve multiple campuses with proper content isolation — campus staff see only their own messages, series, and podcasts:
+
+- **Location Records**: New `#__bsms_locations` table and Locations admin view; each location represents one campus or congregation
+- **Three-Source Access Model**: A user's accessible locations are the union of (1) locations mapped to their Joomla groups, (2) teacher-linked locations *(planned)*, and (3) unrestricted locations with no group mapping
+- **Setup Wizard**: Step-by-step wizard maps Joomla user groups to locations; CPanel shows an onboarding prompt when filtering is enabled but not configured
+- **Admin List Filtering**: All 11 admin list models filter by location — non-super-admin users see only records belonging to their accessible campuses
+- **Content Location Fields**: Location dropdown added to message, series, podcast, and server edit forms; shows only locations the current user is authorized to access
+- **Server Shared-Resource Pattern**: Servers with no location assigned (`NULL`) are visible to all campus users; campus-specific servers are visible only to that campus's users
+- **Module Integration**: `mod_proclaim` supports three location filter modes — All Locations, Specific Location, or Current User's Locations (dynamic per-visitor filtering)
+- **Smart Search Integration**: Location name is indexed as a Finder taxonomy facet; Smart Search results can be filtered by campus via the taxonomy sidebar
+- **Empty State Messaging**: Admin lists show a friendly "No locations accessible" alert (with a link to the Locations view) when a user's groups have no location mapping, instead of a generic "no results" message
+- **Super Admin Bypass**: Super administrators always see all campuses regardless of mapping configuration
+- **Migration Support**: Migration helper assigns `location_id` to existing content based on series-level access level patterns; restore paths preserve location data
+
+See [Multi-Campus Admin Guide](Multi-Campus-Admin-Guide) for setup instructions and [Location API Reference](Location-API-Reference) for developer details.
