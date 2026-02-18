@@ -462,6 +462,16 @@ Multi-campus view-level filtering now applies to all dashboard statistics to pre
 - **Super Admin Unaffected**: Users with `core.admin` permission continue to see all statistics across all campuses
 - **Privacy Compliance**: Closes a data exposure gap in multi-tenant deployments where different organizations share a single Proclaim installation
 
+### Persistent Cross-Request Caching
+Admin dashboard statistics and frontend filter dropdowns now survive across HTTP requests, dramatically reducing repeated DB load without any new invalidation logic:
+
+- **Two-Layer Cache**: L1 (existing static in-memory cache, per-request) + new L2 (Joomla `CallbackController`, persistent across requests) via the `com_proclaim` cache group
+- **Cwmstats Dashboard** (15 min TTL): `getTopStudies`, `getTopThirtyDays`, `getTopDownloads`, `getDownloadsLastThreeMonths`, `getTopScore`, `getTotalTopics` — complex multi-table queries now run once per 15 minutes instead of on every admin page load
+- **Filter Dropdowns** (1 hour TTL): `getTeachers`, `getYears`, `getBooks`, `getSeries` in `CwmsermonsModel` — these rarely-changing lists are now cached across all frontend page requests
+- **Multi-Campus Safe**: Cache keys for stat methods include user access levels so non-super-admin users never see cross-campus data; `getSeries` similarly uses a user-aware key to preserve PHP-side access filtering
+- **Zero New Invalidation**: All 12 admin models already call `cleanCache('com_proclaim')` on every save/delete; the Asset Tools "Clear Cache" button also clears both groups — no wiring changes needed
+- **PR**: #1099
+
 ### Media File UX Improvements
 Comprehensive enhancements to the media file editing experience with AJAX server switching and streamlined file selection:
 
