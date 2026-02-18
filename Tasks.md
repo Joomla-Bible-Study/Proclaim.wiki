@@ -193,7 +193,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [x] Optimize database queries for frontend pages *(10.1 - quoteName() refactoring, proper query builder usage)*
 - [ ] Implement caching for frequently accessed content
 - [x] Reduce server response time *(10.1 - UNION query for book scoring, SQL LIKE for metakey matching instead of PHP-side params deserialization, static cache for Bible translations query, Joomla menu API cache for menu item lookup — PR #1066)*
-- [ ] Optimize critical rendering path
+- [x] Optimize critical rendering path *(10.1 - Print CSS: `media="print"` + minified; podcast audio: extracted to WAM-deferred `podcast-audio.es6.js` with `Joomla.Text._()` + `Text::script()`; list template `<style>` tags → `addInlineStyle()`; podcast validation `<script>` → `addInlineScript()` — PR #1100)*
 
 ### 9.2 Backend Performance
 - [ ] Optimize admin interface loading times

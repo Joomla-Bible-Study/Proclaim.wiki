@@ -472,6 +472,14 @@ Admin dashboard statistics and frontend filter dropdowns now survive across HTTP
 - **Zero New Invalidation**: All 12 admin models already call `cleanCache('com_proclaim')` on every save/delete; the Asset Tools "Clear Cache" button also clears both groups — no wiring changes needed
 - **PR**: #1099
 
+### Critical Rendering Path Optimization
+Four targeted improvements that eliminate render-blocking and inline script/style patterns from the page critical path:
+
+- **Print Stylesheet**: `com_proclaim.print` now registers with `media="print"` so browsers skip it entirely for non-print rendering; switched to the minified file (2.8 KB vs 7.9 KB)
+- **Podcast Audio JS**: Extracted the `loadVideo()` function from a raw `<script>` block injected before page content in the podcast display template into a new WAM-deferred `podcast-audio.es6.js`; PHP `Text::_()` calls migrated to `Joomla.Text._()` registered via `Text::script()`
+- **List Template Styles**: Raw mid-body `<style>img { border-radius: 4px; }</style>` tags in `default_simple.php` and `default_easy.php` replaced with `$wa->addInlineStyle()`, consistent with the existing accent-color variable pattern
+- **Podcast Validation Script**: End-of-body raw `<script>` in the podcast validation template replaced with `$wa->addInlineScript()` using a PHP heredoc; Joomla now controls script placement
+
 ### Media File UX Improvements
 Comprehensive enhancements to the media file editing experience with AJAX server switching and streamlined file selection:
 
