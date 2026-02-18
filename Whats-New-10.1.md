@@ -536,3 +536,12 @@ All user-facing text now consistently uses "Message/Messages" instead of the leg
 - **Layout Editor**: Element and context labels updated ("Message Intro", "Message Number", "Message Details")
 - **CSV Import**: "message title/date/text/number" added as preferred column aliases (legacy "study" aliases kept for backward compatibility)
 - **Translation Sync**: All non-English translations updated automatically
+
+### Series Podcast Card Layout Fix
+The series podcast card grid has been polished to display images consistently:
+
+- **16:9 Aspect Ratio**: All cards are now a uniform 16:9 box (`aspect-ratio: 16/9`) regardless of each series image's original dimensions — no more tall portrait images breaking the grid row height
+- **Vertically Centered Images**: `object-position` changed to `center center` so images are centered both horizontally and vertically within the box (previously offset to the top 20%)
+- **Consistent Placeholder**: The grey no-image placeholder now fills the same 16:9 box as real images
+- **Overlay Removed**: The hover `+` expand button has been removed; the entire image card is now a direct link to the podcast series, matching modern card UI patterns
+- **Hover JS Removed**: The `mouseenter`/`mouseleave` event listeners that toggled the overlay are removed from `cwmcore.js`
