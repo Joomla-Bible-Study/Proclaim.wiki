@@ -538,10 +538,12 @@ All user-facing text now consistently uses "Message/Messages" instead of the leg
 - **Translation Sync**: All non-English translations updated automatically
 
 ### Series Podcast Card Layout Fix
-The series podcast card grid has been polished to display images consistently:
+The series podcast card grid has been polished to display images consistently (PR #1102):
 
-- **16:9 Aspect Ratio**: All cards are now a uniform 16:9 box (`aspect-ratio: 16/9`) regardless of each series image's original dimensions — no more tall portrait images breaking the grid row height
-- **Vertically Centered Images**: `object-position` changed to `center center` so images are centered both horizontally and vertically within the box (previously offset to the top 20%)
-- **Consistent Placeholder**: The grey no-image placeholder now fills the same 16:9 box as real images
-- **Overlay Removed**: The hover `+` expand button has been removed; the entire image card is now a direct link to the podcast series, matching modern card UI patterns
-- **Hover JS Removed**: The `mouseenter`/`mouseleave` event listeners that toggled the overlay are removed from `cwmcore.js`
+- **Uniform Card Width**: All cards are a fixed 200px wide so the grid is consistent regardless of image dimensions or placeholder content
+- **16:9 Aspect Ratio**: Each card uses `aspect-ratio: 16/9` — the image area is always 200×112px
+- **Letterboxed Thumbnails**: Portrait and non-16:9 images are letterboxed (scaled to fit, centred, grey fill on sides) rather than cropped — `resizeImage()` now uses scale-to-fit + centred placement instead of clip-at-canvas-edge
+- **Full Image Preserved**: `object-fit: contain` ensures no cropping in the browser; the grey background fills any remaining space
+- **Overlay Removed**: The hover `+` expand button has been removed; the entire card is a direct link to the series
+- **Hover JS Removed**: `mouseenter`/`mouseleave` event listeners removed from `cwmcore.js`
+- **Thumbnail Regeneration**: New thumbnails use the `-fit` suffix; old `-200x112` files become orphans cleaned up by the Image Tools orphan scan
