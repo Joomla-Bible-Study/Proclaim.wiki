@@ -298,13 +298,24 @@ Complete codebase modernization for PHP 8.3:
 
 ### Code Quality
 - Full PSR-12 coding standards compliance
-- Focused unit test suite (250 PHPUnit behavior tests, 546 assertions; 136 Jest tests)
+- Focused unit test suite (270 PHPUnit behavior tests, 630 assertions; 136 Jest tests)
 - PHP CS Fixer integration
 - JavaScript testing with Jest
 - Replaced direct Model and Table instantiation with Joomla 4 MVCFactory patterns
 - CSRF token checks and session timeout handling added to all controllers
 - Zero deprecated Joomla API calls remaining in own code
 - All SQL identifiers properly quoted with `quoteName()` for injection safety
+
+### Playwright E2E Test Suite
+A new end-to-end test suite verifies that real Joomla pages render correctly across both Joomla 5 and Joomla 6:
+
+- **4 Test Projects**: Admin (authenticated) and Site (unauthenticated) against both j5-dev (Joomla 5 + PHP 8.3) and j6-dev (Joomla 6 + PHP 8.5) — differences in rendering surface as test failures
+- **7 Spec Files**: Admin dashboard, messages, teachers, series, and templates; site sermon listing and detail page
+- **29 Passing Smoke Tests**: Covers page load, key structural selectors, form field presence, and link navigation; data-conditional tests skip gracefully when the DB has no records
+- **Browser-Based Auth**: Global setup logs into both Joomla backends using a real Chromium browser context (matching the PHP session user-agent fingerprint) and saves `storageState` for reuse across all admin specs
+- **Two-Layer Config**: `build.dist.properties` supplies generic `admin`/`admin` defaults so fresh clones work without setup; `build.properties` (gitignored) overrides credentials and URLs for local installs
+- **4 npm Scripts**: `npm run test:e2e`, `test:e2e:ui`, `test:e2e:headed`, `test:e2e:report`
+- **PR**: #1104
 
 ## Guided Tour
 A new guided tour is available after updating to help you discover the new features. Access it from the Joomla Guided Tours menu or it will appear automatically after installation.

@@ -150,7 +150,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 ### 7.1 Automated Testing
 - [x] Implement unit testing for core functionality *(10.1 - PHPUnit + Jest)*
 - [x] Add integration tests for key workflows *(10.1 - 76 integration tests: Table check() validation, Cwmthumbnail helper logic, Cwmstats caching — PR #1039)*
-- [ ] Implement end-to-end testing for critical user journeys
+- [x] Implement end-to-end testing for critical user journeys *(10.1 - Playwright 1.58.2 E2E suite: 4 projects (admin/site × Joomla 5/Joomla 6), browser-based auth with storageState, 7 spec files covering admin dashboard/messages/teachers/series/templates + site listing/detail; 29 passing smoke tests — PR #1104)*
 - [x] Set up continuous integration pipeline *(10.1 - GitHub Actions CI workflow: PHP 8.3 lint+PHPUnit, Node 20 Jest, runs on push/PR to development and 10.x)*
 - [x] Add code coverage reporting *(10.1 - Jest coverage)*
 - [x] Implement static code analysis *(10.1 - PHP CS Fixer, JSHint)*
