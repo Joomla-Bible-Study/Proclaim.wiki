@@ -575,3 +575,15 @@ A new location-based system lets a single Proclaim installation serve multiple c
 - **Migration Support**: Migration helper assigns `location_id` to existing content based on series-level access level patterns; restore paths preserve location data
 
 See [Multi-Campus Admin Guide](Multi-Campus-Admin-Guide) for setup instructions and [Location API Reference](Location-API-Reference) for developer details.
+
+### Analytics Dashboard & Campus Reports (PR #1105)
+
+Two-tier GDPR-aware event tracking with a full analytics dashboard:
+
+- **Raw event log** (`#__bsms_analytics_events`) — page_view, play, download, outbound_click events; configurable 90-day retention, then rolled into permanent monthly aggregates
+- **Monthly aggregates** (`#__bsms_analytics_monthly`) — kept forever for year-over-year trends
+- **GDPR by design** — no IP addresses stored; UA and country classified at log-time; DNT header + opt-out cookie respected; personal-data columns suppressed on opt-out
+- **Analytics dashboard** (`view=cwmanalytics`) — date presets (7d/30d/90d/1y/custom), campus filter, KPI cards, Chart.js line/bar/doughnut charts, browser/OS/language/UTM tables, CSV export
+- **Admin center Analytics tab** — quick 30-day KPIs, tracking settings, link to full dashboard  
+- **Scheduled task** (`proclaim.analytics`) — rollup, purge, optional HTML email report
+- **Site integration** — page_view logged on sermon detail, play/download logged in controllers

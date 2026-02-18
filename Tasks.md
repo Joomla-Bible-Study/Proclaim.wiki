@@ -138,11 +138,11 @@ For implementation strategy and phasing, see [Plan](Plan).
 
 ### 6.2 Analytics and Insights
 - [x] Implement view and engagement tracking *(10.1 - hits, plays, downloads fields tracked per media file; AJAX play counting across all player types with per-page deduplication — PR #1052)*
-- [ ] Add download and sharing analytics
-- [ ] Create a reporting dashboard for content performance
+- [x] Add download and sharing analytics *(10.1 - Raw event log + monthly aggregates; play/download events logged in controllers; CSV export from dashboard — PR #1105)*
+- [x] Create a reporting dashboard for content performance *(10.1 - cwmanalytics view: date presets, campus filter, KPI cards, Chart.js charts, browser/OS/language/UTM tables, CSV export — PR #1105)*
 - [ ] Add heat mapping for video engagement
 - [ ] Implement user feedback mechanisms
-- [ ] Add export functionality for analytics data
+- [x] Add export functionality for analytics data *(10.1 - CSV export from analytics dashboard — PR #1105)*
 - [ ] Implement automated insights and recommendations
 
 ## 7. Testing and Quality Assurance
