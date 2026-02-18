@@ -101,6 +101,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 - ~~Review and enhance password policies~~ *(Joomla core, not component-level)*
 - [x] Implement secure session management *(10.1 - 63 `Session::checkToken()` calls across controllers, `getIdentity()` used everywhere)*
 - [x] Implement check-in/checkout record locking *(10.1 - Native Joomla record locking across all 12 entity types with DB columns, toolbar buttons, lock indicators, and `com_checkin` integration — PR #1049)*
+- [x] Implement multi-campus content isolation *(10.1 - Location-to-user-group mapping system; all 11 admin list models filter by `getAuthorisedViewLevels()`; non-super-admin users see only their campus's content; setup wizard maps Joomla groups to campus locations; `CwmlocationHelper` provides shared access helper; Smart Search indexes location as taxonomy facet; module supports per-visitor dynamic location filtering — PR #1103)*
 
 ## 5. Integration and Extensibility
 
