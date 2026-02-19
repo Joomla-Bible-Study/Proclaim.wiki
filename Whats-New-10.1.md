@@ -626,3 +626,17 @@ Full retirement of JSHint in favour of ESLint 10 with native flat config, matchi
 - **`npm run lint:js` scope expanded** (PR #1107) — now covers `build/media_source/js/` (46 source files), `tests/js/` (11 Jest test files), and `tests/e2e/` (8 Playwright specs); Node.js build tooling (`rollup.config.js`, `jest.config.js`) intentionally excluded (CommonJS, different runtime)
 - **145 test-file issues fixed** — `var` → `const`/`let` throughout, unused variables removed, default parameter syntax, `+= 1` instead of `++`; `prefer-destructuring` disabled in test override (nested `mock.calls` destructuring hurts readability)
 - All **150 Jest tests passing**, `npm run lint:js` reports **0 errors, 0 warnings**
+
+### Build Pipeline: Source Assets Consolidated into `build/media_source/` (PR #1108, 2026-02-19)
+
+Adopts the Joomla CMS pattern: source files live in `build/media_source/`, the `media/` output directory is gitignored, and `npm run build` generates it. Eliminates the "4 file diffs per JS change" noise in git history and removes ~18,000 committed generated files.
+
+- **Source files moved to `build/media_source/`** — 13 CSS source files, 83 images, fancybox, chart.js, and intl-tel-input vendor libraries all removed from `media/` and committed under `build/media_source/` alongside the existing JS sources
+- **Generated `media/` directories gitignored** — `/media/js/`, `/media/css/`, `/media/images/`, `/media/vendor/` are now gitignored; only `joomla.asset.json`, `backup/`, and `index.html` remain committed
+- **New `build/build-assets.js`** — copies vendor libraries and images from `build/media_source/` to `media/`; also copies `node_modules/sortablejs/` so Sortable is a proper npm dependency instead of a hand-managed committed file
+- **`build/build-css.js` rewritten** — reads CSS from `build/media_source/css/`, writes minified output to `media/css/`; source maps point back to `build/media_source/css/` for accurate debugging
+- **`npm run build` extended** — `build:js && build:css && build:assets`; all three steps run together
+- **Vendor library consolidation** — all four third-party libraries (chart.js, fancybox, intl-tel-input, sortable) now live exclusively under `media/vendor/`; eliminated the duplicate `media/fancybox/` top-level directory
+- **sortablejs added as npm dependency** — `sortablejs@^1.15.0` in `package.json`; was previously a hand-committed minified file
+- **WAM paths updated** — `joomla.asset.json` fancybox URIs updated from `media/com_proclaim/fancybox/` to `media/com_proclaim/vendor/fancybox/`; Sortable updated from auto-resolved `com_proclaim/vendor/Sortable.min.js` to full literal `media/com_proclaim/vendor/sortable/Sortable.min.js`
+- **Developer setup** — after `git clone`: `npm install && npm run build` generates the full `media/` tree before running `composer symlink`
