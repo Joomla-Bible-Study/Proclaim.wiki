@@ -592,3 +592,18 @@ Two-tier GDPR-aware event tracking with a full analytics dashboard and drill-dow
 - **Admin center Analytics tab** — quick 30-day KPIs, tracking settings, link to full dashboard
 - **Scheduled task** (`proclaim.analytics`) — monthly rollup, configurable event retention purge, optional HTML email report with campus-aware filtering
 - **Site integration** — page_view events logged on sermon detail, series detail, and series podcast display pages; play and download events logged in controllers with full series attribution
+
+
+### Backward Compatibility Verification Test Suite (2026-02-19)
+
+73-test PHPUnit suite that verifies the 10.0.x → 10.1.0 upgrade migration path executes correctly:
+
+- **Data completeness** — all 11 documented new default params, 14 param renames (including 6 teacherimag**e**rrow typo fixes), 7 color conversion fields, and `media/com_biblestudy/` → `media/com_proclaim/` path mapping are present in the helper
+- **Rename logic** — old param name removed, value transferred to new name; six `l`-prefix renames (teacher_id, series_id, booknumber, topic_id, messagetype, locations) and search filter renames all verified
+- **Color conversion** — `0xRRGGBB` format → `#RRGGBB`; all seven color fields; leaves `#` format and empty values untouched
+- **Path conversion** — raw JSON string replacement updates `media/com_biblestudy/` paths without corrupting surrounding params
+- **Apply-if-missing** — new defaults added only when absent; existing custom values preserved
+- **Rowspan image migration** — four image elements mapped, Bootstrap 2→5 CSS class updates, six context prefixes, already-placed elements skipped
+- **Version filtering** — correct migration set selected for any `fromVersion`; `migrateAll()` equivalent to `migrateFromVersion('0.0.0')`
+- **Public API** — `getMigrations()`, `addMigration()`, `migrateAll()` tested
+- Registry stub enhanced: `toString()` (was missing), `remove()` (was missing), `loadString()` parses JSON correctly, `JSON_UNESCAPED_SLASHES` flag for realistic path string matching

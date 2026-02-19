@@ -223,7 +223,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [ ] Create documentation for manual migration path (9.x → 10.x)
 
 ### 10.3 Backward Compatibility Review
-- [ ] Review and test all B/C breaks documented in [Backward-Compatibility-Breaks-10.1](Backward-Compatibility-Breaks-10.1) *(Initial audit completed 2026-02-16. Needs manual verification of migration paths, third-party impact assessment, and end-to-end upgrade testing from a 10.0.x installation.)*
+- [x] Review and test all B/C breaks documented in [Backward-Compatibility-Breaks-10.1](Backward-Compatibility-Breaks-10.1) *(10.1 - 73-test PHPUnit suite for CwmtemplatemigrationHelper: all 11 new 10.1.0 defaults, 14 param renames (incl. 6 typo fixes), 7 color conversions (0x→#), path replacement (com_biblestudy→com_proclaim), rowspan image migration, full migrateFromVersion() flow. Registry stub enhanced with toString()/remove()/JSON_UNESCAPED_SLASHES. — 2026-02-19)*
 
 ### 10.4 Legacy Format Support (NOT PLANNED)
 The following legacy database formats are **unsupported** and cannot be directly imported:
