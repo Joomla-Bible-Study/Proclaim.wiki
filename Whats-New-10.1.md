@@ -578,12 +578,17 @@ See [Multi-Campus Admin Guide](Multi-Campus-Admin-Guide) for setup instructions 
 
 ### Analytics Dashboard & Campus Reports (PR #1105)
 
-Two-tier GDPR-aware event tracking with a full analytics dashboard:
+Two-tier GDPR-aware event tracking with a full analytics dashboard and drill-down navigation:
 
 - **Raw event log** (`#__bsms_analytics_events`) — page_view, play, download, outbound_click events; configurable 90-day retention, then rolled into permanent monthly aggregates
 - **Monthly aggregates** (`#__bsms_analytics_monthly`) — kept forever for year-over-year trends
+- **Series attribution** — every event carries `series_id` for accurate series-level reporting; auto-resolved from `study_id` at log time when not supplied by the caller
 - **GDPR by design** — no IP addresses stored; UA and country classified at log-time; DNT header + opt-out cookie respected; personal-data columns suppressed on opt-out
-- **Analytics dashboard** (`view=cwmanalytics`) — date presets (7d/30d/90d/1y/custom), campus filter, KPI cards, Chart.js line/bar/doughnut charts, browser/OS/language/UTM tables, CSV export
-- **Admin center Analytics tab** — quick 30-day KPIs, tracking settings, link to full dashboard  
-- **Scheduled task** (`proclaim.analytics`) — rollup, purge, optional HTML email report
-- **Site integration** — page_view logged on sermon detail, play/download logged in controllers
+- **Analytics dashboard** (`view=cwmanalytics`) — date presets (7d/30d/90d/1y/custom), campus filter, all-time KPI cards (views/plays/downloads), Chart.js line/bar/doughnut charts (engagement over time, top sermons, traffic sources, device breakdown), browser/OS/language/UTM tables
+- **Four-level drill-down**: Overview → By Series → Series Detail (messages within one series) → Message Detail (KPI strip, time-series chart, per-media-file breakdown)
+- **Breadcrumb navigation** — contextual breadcrumb trail on all drill-down levels with back-links that preserve the active date preset and campus filter
+- **CSV export** — one-click download of all raw events for the selected date range and campus; streamed directly as a file download bypassing the Joomla admin template
+- **Legacy data seed** — "Import Legacy Counters" button imports existing hit/play/download totals from study and media-file records into the aggregates table for continuity; idempotent (safe to run multiple times)
+- **Admin center Analytics tab** — quick 30-day KPIs, tracking settings, link to full dashboard
+- **Scheduled task** (`proclaim.analytics`) — monthly rollup, configurable event retention purge, optional HTML email report with campus-aware filtering
+- **Site integration** — page_view events logged on sermon detail, series detail, and series podcast display pages; play and download events logged in controllers with full series attribution
