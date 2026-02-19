@@ -299,9 +299,10 @@ Complete codebase modernization for PHP 8.3:
 
 ### Code Quality
 - Full PSR-12 coding standards compliance
-- Focused unit test suite (270 PHPUnit behavior tests, 630 assertions; 136 Jest tests)
+- Focused unit test suite (270 PHPUnit behavior tests, 630 assertions; 150 Jest tests)
 - PHP CS Fixer integration
-- JavaScript testing with Jest
+- JavaScript linting with ESLint 10 (native flat config, matches Joomla CMS standards)
+- JavaScript testing with Jest + Playwright E2E
 - Replaced direct Model and Table instantiation with Joomla 4 MVCFactory patterns
 - CSRF token checks and session timeout handling added to all controllers
 - Zero deprecated Joomla API calls remaining in own code
@@ -612,3 +613,16 @@ Two-tier GDPR-aware event tracking with a full analytics dashboard and drill-dow
 - **Version filtering** — correct migration set selected for any `fromVersion`; `migrateAll()` equivalent to `migrateFromVersion('0.0.0')`
 - **Public API** — `getMigrations()`, `addMigration()`, `migrateAll()` tested
 - Registry stub enhanced: `toString()` (was missing), `remove()` (was missing), `loadString()` parses JSON correctly, `JSON_UNESCAPED_SLASHES` flag for realistic path string matching
+
+### JavaScript Linting Migration: JSHint → ESLint 10 (PRs #1106, #1107, 2026-02-19)
+
+Full retirement of JSHint in favour of ESLint 10 with native flat config, matching Joomla CMS standards:
+
+- **ESLint 10 flat config** (`build/eslint.config.mjs`) — uses `defineConfig` + `js.configs.recommended` from `@eslint/js`; no FlatCompat shim, no airbnb-base, matching Joomla CMS's own ESLint approach
+- **4 npm packages removed** — `@eslint/eslintrc`, `eslint-config-airbnb-base`, `eslint-plugin-import`, `eslint-plugin-vue`
+- **116 code quality issues fixed** across all 46 JS source files: unused variables, missing `radix` parameters, `++`/`--` operators, hoisting violations, `for..in` loops without `hasOwnProperty`, `Object.prototype.builtin` usage, inconsistent returns, parameter reassignment
+- **JSHint test infrastructure deleted** — `tests/js/helpers/jshint-helper.js` removed; JSHint describe blocks removed from all 11 test files; `setup.js` cleaned up; `.jshintrc` retired
+- **Semantic NaN fix** — `Number.isNaN(value)` → `Number.isNaN(Number(value))` in `cwmcore.es6.js` to preserve type-coercion behaviour (`isNaN('abc') === true`, `Number.isNaN('abc') === false`)
+- **`npm run lint:js` scope expanded** (PR #1107) — now covers `build/media_source/js/` (46 source files), `tests/js/` (11 Jest test files), and `tests/e2e/` (8 Playwright specs); Node.js build tooling (`rollup.config.js`, `jest.config.js`) intentionally excluded (CommonJS, different runtime)
+- **145 test-file issues fixed** — `var` → `const`/`let` throughout, unused variables removed, default parameter syntax, `+= 1` instead of `++`; `prefer-destructuring` disabled in test override (nested `mock.calls` destructuring hurts readability)
+- All **150 Jest tests passing**, `npm run lint:js` reports **0 errors, 0 warnings**
