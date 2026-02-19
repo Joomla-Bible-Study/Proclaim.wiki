@@ -53,6 +53,7 @@ See [Development Setup](Setting-up-your-development-environment) for full detail
 | Document | Description |
 |----------|-------------|
 | [What's New in 10.1](Whats-New-10.1) | New features and improvements in version 10.1 |
+| [Upgrading from 9.x](Upgrading-From-9x) | Step-by-step guide for migrating from Proclaim 9.x to 10.x |
 | [B/C Breaks in 10.1](Backward-Compatibility-Breaks-10.1) | Backward compatibility breaks from 10.0.x to 10.1.0 |
 | [Multi-Campus Admin Guide](Multi-Campus-Admin-Guide) | Set up and manage location-based campus separation |
 | [Multi-Campus User Guide](Multi-Campus-User-Guide) | Day-to-day guide for campus content editors |

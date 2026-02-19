@@ -517,10 +517,14 @@ A new in-place upgrade wizard for sites migrating from Proclaim 9.x (Joomla 3) t
 - **Automatic Detection**: System plugin shows a persistent warning banner on all admin pages when legacy 9.x schema tables are detected, with a direct link to the admin center upgrade tab
 - **Install-Time Warning**: Fresh installs that detect 9.x data show a one-time warning message guiding users to the upgrade wizard
 - **6-Step AJAX Wizard**: Sequential steps with progress bar and step indicators — backup, INI→JSON params conversion, schema migration, data fixes (11 sub-steps), asset rebuild, and verification
+- **Per-Step Retry Buttons**: Each step has its own Run/Retry button so a single failed step can be re-run without repeating the full sequence
+- **Post-Upgrade Next Steps**: On successful completion the wizard shows a guided next-steps panel pointing to Image Migration, template review, and frontend testing
+- **Go to Image Tools**: One-click button navigates directly to the Image Tools tab after the database upgrade, with a contextual notice explaining that Image Migration should be run first
 - **Safety First**: Automatic backup before any changes; all steps are idempotent (safe to retry); cancel support at any point
 - **Data Fixes Pipeline**: Runs the same comprehensive pipeline as backup restore — menu fixes, access/language defaults, deprecated player migration, template param migration, Bible translation seeding, multi-teacher population, scripture junction migration, media file path fixes, guided tours registration
 - **Verification & Cleanup**: Final step checks all required tables exist and drops legacy 9.x artifact tables (`#__bsms_version`, `#__bsms_schemaversion`, `#__bsms_timeset`); upgrade tab and warnings disappear automatically
 - **Minimum Version**: Requires 9.2.0+ to ensure prior 9.x data migrations already ran on Joomla 3
+- **Full documentation**: See [Upgrading from 9.x](Upgrading-From-9x) for the step-by-step migration guide
 
 ### Div Grid Listing Layout
 The sermon listing has been modernized from a `<table>` layout to a semantic div-based CSS Grid:
