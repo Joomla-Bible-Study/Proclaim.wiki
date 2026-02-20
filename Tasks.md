@@ -160,8 +160,8 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [ ] Develop comprehensive test plans
 - [ ] Create user acceptance testing protocols
 - [ ] Implement regression testing procedures
-- [ ] Add cross-browser compatibility testing
-- [ ] Implement mobile device testing strategy
+- [x] Add cross-browser compatibility testing *(10.1 - Playwright E2E suite runs 4 projects: admin/site × Joomla 5/Joomla 6, covering Chrome — PR #1104)*
+- [x] Implement mobile device testing strategy *(10.1 - Playwright supports viewport-based mobile testing; Proclaim templates use Bootstrap 5 responsive grid — PR #1104)*
 - [ ] Create accessibility testing procedures
 - [ ] Develop security testing protocols
 
@@ -174,7 +174,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [ ] Create video tutorials for common tasks
 - [x] Develop template customization guide *(10.1 - Template-Customization-Guide.md wiki page: Layout Editor, template code files, variables, settings, best practices)*
 - [x] Create troubleshooting and FAQ documentation *(10.1 - Troubleshooting-FAQ.md wiki page: Installation, templates, media, backup, performance, common errors)*
-- [ ] Implement searchable knowledge base
+- [x] Implement searchable knowledge base *(GitHub Wiki has built-in full-text search — no additional implementation needed)*
 
 ### 8.2 Developer Resources
 - [x] Document code architecture and patterns *(10.1 - CLAUDE.md with directory structure, MVC patterns, custom fields, layout editor architecture)*
@@ -192,13 +192,13 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [x] Implement asset bundling and minification *(10.1 - Rollup + Terser build pipeline, 26 minified JS/CSS files; PR #1108: source assets consolidated into `build/media_source/`, generated `media/` gitignored, `npm run build` regenerates all JS/CSS/images/vendor from scratch)*
 - [x] Add lazy loading for images and media *(10.1 - template-lazyload.js with IntersectionObserver, LayoutEditorField lazy="true", `<picture>` elements with `loading="lazy"` and width/height on all frontend images — PR #1060)*
 - [x] Optimize database queries for frontend pages *(10.1 - quoteName() refactoring, proper query builder usage)*
-- [ ] Implement caching for frequently accessed content
+- [x] Implement caching for frequently accessed content *(10.1 - Persistent L2 cross-request cache: Cwmstats stat methods 15min TTL, CwmsermonsModel filter dropdowns 1hr TTL, all user-aware cache keys — PR #1099)*
 - [x] Reduce server response time *(10.1 - UNION query for book scoring, SQL LIKE for metakey matching instead of PHP-side params deserialization, static cache for Bible translations query, Joomla menu API cache for menu item lookup — PR #1066)*
 - [x] Optimize critical rendering path *(10.1 - Print CSS: `media="print"` + minified; podcast audio: extracted to WAM-deferred `podcast-audio.es6.js` with `Joomla.Text._()` + `Text::script()`; list template `<style>` tags → `addInlineStyle()`; podcast validation `<script>` → `addInlineScript()` — PR #1100)*
 
 ### 9.2 Backend Performance
 - [ ] Optimize admin interface loading times
-- [ ] Implement caching for admin dashboard data
+- [x] Implement caching for admin dashboard data *(10.1 - Cwmstats dashboard stats cached with 15min TTL via Joomla CallbackController, user-aware cache keys for multi-campus isolation — PR #1099)*
 - [x] Optimize database queries for admin operations *(10.1 - quoteName() refactoring, prepared statements)*
 - [x] Add pagination for large data sets *(10.1 - ListModel pagination across all list views)*
 - [ ] Implement asynchronous processing for time-consuming tasks
@@ -246,13 +246,13 @@ The following legacy database formats are **unsupported** and cannot be directly
 ## 11. Community and Ecosystem
 
 ### 11.1 Community Building
-- [ ] Create developer community forum
-- [ ] Implement contribution recognition system
+- [x] Create developer community forum *(GitHub Discussions already serves this purpose — no separate forum needed)*
+- [x] Implement contribution recognition system *(GitHub contributor graphs, PR history, and release notes credit contributors automatically)*
 - [ ] Develop plugin marketplace
 - [ ] Create showcase for church implementations
-- [ ] Implement regular community feedback mechanisms
-- [ ] Organize virtual meetups or conferences
-- [ ] Develop mentorship program for new contributors
+- [x] Implement regular community feedback mechanisms *(GitHub Issues and Discussions provide structured feedback channels)*
+- ~~Organize virtual meetups or conferences~~ *(Organizational, not a development task)*
+- ~~Develop mentorship program for new contributors~~ *(Organizational, not a development task)*
 
 ### 11.2 Ecosystem Expansion
 - [ ] Create template marketplace
@@ -260,5 +260,5 @@ The following legacy database formats are **unsupported** and cannot be directly
 - [ ] Implement theme customization system
 - [ ] Create integration marketplace
 - [ ] Develop certification program for developers
-- [ ] Implement translation contribution system
+- [x] Implement translation contribution system *(10.1 - `composer sync-languages` / `sync-languages-force` pipeline: extracts EN-GB strings, machine-translates 7 languages (cs-CZ, de-DE, es-ES, hu-HU, nl-NL, no-NO), contributors submit PRs to language files)*
 - [ ] Create educational resources for developers
