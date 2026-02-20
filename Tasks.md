@@ -142,7 +142,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [x] Create a reporting dashboard for content performance *(10.1 - cwmanalytics view: date presets, campus filter, KPI cards, Chart.js charts, browser/OS/language/UTM tables, CSV export — PR #1105)*
 - [ ] Add heat mapping for video engagement
 - [ ] Implement user feedback mechanisms
-- [x] Add export functionality for analytics data *(10.1 - CSV export from analytics dashboard — PR #1105)*
+- [x] Add export functionality for analytics data *(10.1 - CSV export from analytics dashboard — PR #1105; printable pastor-ready report with KPI summaries, clean tables, site branding — PR #1114, Discussion #848)*
 - [ ] Implement automated insights and recommendations
 
 ## 7. Testing and Quality Assurance

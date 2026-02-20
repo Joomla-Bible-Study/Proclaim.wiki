@@ -641,6 +641,20 @@ Adopts the Joomla CMS pattern: source files live in `build/media_source/`, the `
 - **WAM paths updated** — `joomla.asset.json` fancybox URIs updated from `media/com_proclaim/fancybox/` to `media/com_proclaim/vendor/fancybox/`; Sortable updated from auto-resolved `com_proclaim/vendor/Sortable.min.js` to full literal `media/com_proclaim/vendor/sortable/Sortable.min.js`
 - **Developer setup** — after `git clone`: `npm install && npm run build` generates the full `media/` tree before running `composer symlink`
 
+### Printable Analytics Report (PR #1114, Discussion #848)
+
+A new "Print Report" button on the analytics dashboard generates a clean, pastor-ready report suitable for sharing with staff:
+
+- **Print Report Button**: Appears next to the CSV export button on the analytics dashboard filter bar
+- **Popup Window**: Opens a `tmpl=component&print=1` popup with a paper-optimized layout — no Chart.js canvases, no interactive UI
+- **All Drill-Down Levels**: Supports overview (KPI summaries, top messages, traffic sources, devices, browsers, OS), series list, series detail, message detail, and media type breakdown
+- **Professional Header**: Report includes the Joomla site name, default study image as logo, date range, and campus name (when filtered)
+- **KPI Summary Boxes**: All-time and period totals displayed in prominent inline boxes with large numbers
+- **Clean Tables**: Zebra-striped tables with proper column alignment for all data sections
+- **Landscape Print**: `@page` rule sets landscape orientation for better table readability
+- **Print/PDF**: Click the "Print Report" button in the popup or use browser's native Print/Save as PDF
+- **Empty State**: Graceful "No data available" message when no events exist for the selected period
+
 ### Teacher Detail — Multiple Message Display Modes (PR #1113, Discussion #923)
 
 The teacher detail page now offers three ways to display a teacher's messages, replacing the single full-grid option that required configuring 30+ params:
