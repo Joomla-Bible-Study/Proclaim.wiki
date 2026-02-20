@@ -640,3 +640,15 @@ Adopts the Joomla CMS pattern: source files live in `build/media_source/`, the `
 - **sortablejs added as npm dependency** — `sortablejs@^1.15.0` in `package.json`; was previously a hand-committed minified file
 - **WAM paths updated** — `joomla.asset.json` fancybox URIs updated from `media/com_proclaim/fancybox/` to `media/com_proclaim/vendor/fancybox/`; Sortable updated from auto-resolved `com_proclaim/vendor/Sortable.min.js` to full literal `media/com_proclaim/vendor/sortable/Sortable.min.js`
 - **Developer setup** — after `git clone`: `npm install && npm run build` generates the full `media/` tree before running `composer symlink`
+
+### Teacher Detail — Multiple Message Display Modes (PR #1113, Discussion #923)
+
+The teacher detail page now offers three ways to display a teacher's messages, replacing the single full-grid option that required configuring 30+ params:
+
+- **Card Grid** (mode 3): Responsive Bootstrap card layout — thumbnail (16:9 aspect), linked title, date, scripture, series name, and truncated intro excerpt. 1 column on mobile, 2 on tablet, 3 on desktop.
+- **Simple List** (mode 4): Compact text-focused rows with date, title, and scripture columns. Column headers on desktop, stacked layout on mobile.
+- **Grid Layout** (mode 2): Existing full `Cwmlisting` configurable grid (unchanged)
+- **Hide** (mode 0): No messages shown (unchanged; now the correct default — was previously `1` which was not a valid option)
+- **Section Heading**: All non-hidden modes display the `label_teacher` param as a section heading (defaults to "Latest Messages")
+- **Language Fix**: Fixed "Messagess" typo in `JBS_TPL_SHOW_STUDIES_STUDIESLIST`
+- **No New Queries**: Both new modes render from the existing `teacherstudies` data prepared by `studyBuilder()` + `buildPage()`
