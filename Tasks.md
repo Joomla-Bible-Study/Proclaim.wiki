@@ -133,7 +133,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [x] Add support for multilingual content *(10.1 - Joomla language system integrated, 7+ translations via sync-languages)*
 - [x] Implement related studies suggestions *(10.1 - Weighted multi-dimension scoring: series 3pts, teacher 2pts, topic 2pts each, book 1pt each, metakey 1pt each. Responsive Bootstrap 5 card grid, configurable limit 1-20 — PR #1063, Discussion #931)*
 - [x] Add Bible verse popup/tooltip functionality *(10.1 - Per-element Layout Editor setting, Bootstrap 5 popover via getPassageXHR AJAX, sessionStorage cache, mobile touch support, keyboard accessible, GDPR compliant — PR #1063)*
-- [ ] Implement print-to-PDF functionality
+- [x] Implement print-to-PDF functionality *(10.1 - Already covered by the existing browser-print mechanism: `tmpl=component&print=1` popup, `proclaim-print.css` (296 lines, WAM-registered as `media="print"`), print-mode scripture text passage, and `$isPrint` branching across all sub-templates. Modern browsers (Chrome, Firefox, Edge, Safari) all offer native "Save as PDF" in the print dialog — no server-side PDF library needed)*
 - [x] Add Google structured data (Schema.org JSON-LD) for sermons, series, teachers, and media *(10.1 - Schema.org JSON-LD in frontend page headers: CreativeWork for sermon detail, ItemList for sermons list, Person for teacher detail, CreativeWorkSeries for series detail. Admin toggle (default off), GDPR safe (public metadata only, no tracking/external requests), print mode excluded — PR #1075)*
 
 ### 6.2 Analytics and Insights
