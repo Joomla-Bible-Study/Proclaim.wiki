@@ -666,3 +666,15 @@ The teacher detail page now offers three ways to display a teacher's messages, r
 - **Section Heading**: All non-hidden modes display the `label_teacher` param as a section heading (defaults to "Latest Messages")
 - **Language Fix**: Fixed "Messagess" typo in `JBS_TPL_SHOW_STUDIES_STUDIESLIST`
 - **No New Queries**: Both new modes render from the existing `teacherstudies` data prepared by `studyBuilder()` + `buildPage()`
+
+### Batch Location Assignment + Task Routing Fix (PR #1117)
+
+Batch processing now supports location assignment across all entity types that have `location_id`, and fixes broken batch routing that affected 4 entity types:
+
+- **Batch Location for Series, Podcasts, Templates**: New `batchLocation()` method on `CwmserieModel`, `CwmpodcastModel`, and `CwmtemplateModel` with `CwmlocationHelper` access checks — non-admin users can only assign locations they're authorized for
+- **Batch Body Templates Updated**: `Cwmhtml::location()` dropdown added to Series, Podcasts, and Templates batch modals alongside existing access level selector
+- **Fixed 4 Broken Batch Footers**: Series (`serie.batch` → `cwmserie.batch`), Teachers (`techer.batch` → `cwmteacher.batch`), Comments (no JS loaded at all), MessageTypes (reused wrong JS). All four were silently failing — the submit button did nothing
+- **Generic Batch Footer JS**: New `cwmadmin-batch-footer.es6.js` replaces 8 entity-specific duplicate files. Accepts any `*.batch` task via `data-submit-task` attribute with a `.batch` suffix guard. All 10 batch footers now use this single handler
+- **LocationListField Auto-Default**: Only fires for new records (`empty($this->form->getValue('id'))`), preventing existing records from having their location silently changed on edit
+- **Table check() Normalization**: `-1` sentinel from "Select Location" dropdown normalized to `NULL` in `CwmserieTable` and `CwmmessageTable`
+- **Series Edit Form**: Location field added between Published and Access Level fields

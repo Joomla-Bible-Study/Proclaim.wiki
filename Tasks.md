@@ -33,7 +33,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 
 ### 2.1 Admin Interface Improvements
 - [x] Redesign admin dashboard with key metrics and shortcuts *(10.1 - CPanel hover effects, dark mode)*
-- [x] Implement batch processing for common tasks *(10.1 - Servers, Podcasts, Templates)*
+- [x] Implement batch processing for common tasks *(10.1 - All entity types: Messages, Servers, Podcasts, Templates, Series, Teachers, Locations, MediaFiles, Comments, MessageTypes. Batch location assignment for entities with location_id. Generic batch footer JS consolidated from 8 duplicate files — PR #1117)*
 - [x] Add inline help and tooltips for complex features *(10.1 - Local help files for all admin views)*
 - [x] Organize admin settings into logical grouped panels *(10.1 - cwmadmin-panel cards with section headings across Admin Parameters, System Defaults, Image Tools, Scripture tabs)*
 - [x] Create wizard-style interfaces for complex setup processes *(10.1 - 9.x→10.x migration wizard with step-by-step AJAX progress UI — PR #1074)*
