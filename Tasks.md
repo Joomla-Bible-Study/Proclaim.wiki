@@ -18,7 +18,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [x] Refactor JavaScript code to use ES6+ features and best practices *(10.1 - jQuery to vanilla JS)*
 - [x] Implement dependency injection where appropriate to improve testability *(10.1 - Service providers, DI container)*
 - [x] Reduce technical debt by eliminating redundant or duplicate code *(10.1 - MVCFactory for Models/Tables, Cwmassets static, Input/Session cleanups, `$this->_db`/`getDbo()` → `getDatabase()`, raw SQL identifiers → `quoteName()`, mod_proclaim query consolidated with CwmsermonsModel via `setModuleState()` — PR #1059)*
-- [ ] Joomla 6 compatibility updates *(Partial - `$app->getInput()` migrated, `$user->id`/`$user->guest` direct access, `$this->getRules()` in Tables, `Table::getInstance('Extension')` → `new ExtensionTable()`, `BaseDatabaseModel::getInstance()` → MVCFactory, `$_POST` → Input class. Remaining: typed event dispatcher, BaseController getter methods — blocked until J6 is stable. See [Joomla 4 MVC Cleanup](Joomla-4-MVC-Cleanup) for other J4-era patterns)*
+- [ ] Joomla 6 compatibility updates *(Partial - `$app->getInput()` migrated, `$user->id`/`$user->guest` direct access, `$this->getRules()` in Tables, `Table::getInstance('Extension')` → `new ExtensionTable()`, `BaseDatabaseModel::getInstance()` → MVCFactory, `$_POST` → Input class, `get('DatabaseDriver')` → `get(DatabaseInterface::class)` across 280 calls/98 files — PR #1121. Remaining: typed event dispatcher, BaseController getter methods — blocked until J6 is stable. See [Joomla 4 MVC Cleanup](Joomla-4-MVC-Cleanup) for other J4-era patterns)*
 
 ### 1.2 Database Optimization
 - [x] Review and optimize database schema for performance *(10.1 - Comprehensive query pattern audit, 17 new composite indexes)*
@@ -67,7 +67,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 - [x] Add support for additional video platforms beyond YouTube *(10.1 - Vimeo, Wistia, and Resi.io addons following YouTube pattern, oEmbed API integration, GDPR-compliant iframe embeds — PR #1097, Discussion #845)*
 - [ ] Implement progressive loading for large media files
 - [x] Add automatic thumbnail generation *(10.1 - WebP + JPEG dual thumbnail generation, batch WebP conversion for existing images, `<picture>` elements with lazy loading — PR #1060; series podcast thumbnails now letterboxed (scale-to-fit + grey fill) instead of cropped — PR #1102)*
-- [x] Improve media metadata extraction and display *(10.1 - Metadata and duration fix JS helpers)*
+- [x] Improve media metadata extraction and display *(10.1 - Metadata and duration fix JS helpers; polymorphic `detectMetadata()` moved from CwmmediafileModel into all 15 server addon classes with oEmbed (Vimeo/Wistia), YouTube Data API, local file detection, and MIME defaults — PR #1121)*
 - [ ] Implement video/audio chaptering functionality
 - [ ] Add support for subtitles and closed captions
 - [ ] Implement audio waveform visualization

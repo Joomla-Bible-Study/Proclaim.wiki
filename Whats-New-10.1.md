@@ -678,3 +678,26 @@ Batch processing now supports location assignment across all entity types that h
 - **LocationListField Auto-Default**: Only fires for new records (`empty($this->form->getValue('id'))`), preventing existing records from having their location silently changed on edit
 - **Table check() Normalization**: `-1` sentinel from "Select Location" dropdown normalized to `NULL` in `CwmserieTable` and `CwmmessageTable`
 - **Series Edit Form**: Location field added between Published and Access Level fields
+
+### Addon Metadata Detection & DatabaseInterface Migration (PR #1121)
+
+Two related refactors improving addon architecture and Joomla 6 forward-compatibility:
+
+**Metadata Detection Delegation**
+- **Polymorphic Detection**: Moved `autoDetectMetadata()` and its 3 private helpers out of `CwmmediafileModel` into per-addon `detectMetadata()` overrides — each of the 15 server addons now handles its own metadata strategy
+- **oEmbed Integration**: Vimeo and Wistia addons use their free oEmbed APIs (no auth required) to fetch duration, title, and set MIME type
+- **YouTube API**: YouTube addon uses Google Data API v3 with ISO 8601 duration parsing; fixed non-standard `video/youtube` MIME to `video/mp4`
+- **Local File Detection**: Local addon uses `filesize()`, `mime_content_type()`/`finfo`, and FFprobe for full metadata
+- **Shared Helpers**: Base `CWMAddon` class provides `needsDetection()` (checks what's missing) and `detectRemoteMetadata()` (HTTP HEAD + extension MIME + FFprobe) for reuse
+- **Platform Defaults**: Streaming-only platforms (Dailymotion, Rumble, Facebook, Resi) set `video/mp4`; Soundcloud sets `audio/mpeg`
+- **240 Lines Removed**: `CwmmediafileModel` replaced its monolithic detection method with a 4-line addon dispatch
+
+**DatabaseInterface Migration**
+- **280 Container Lookups**: All `get('DatabaseDriver')` calls replaced with `get(DatabaseInterface::class)` across 98 files — the Joomla 6 recommended DI pattern per `Factory::getDbo()` deprecation notice
+- **Import Cleanup**: Removed all `use DatabaseDriver` imports (except 2 files using the static `DatabaseDriver::splitSql()` utility), removed redundant `@var` annotations
+- **Table Constructor Types**: Updated PHPDoc and `CwmcommentTable` type hint from `DatabaseDriver` to `DatabaseInterface`
+- **proclaim.script.php**: Simplified `$dbo` property from `DatabaseDriver|null|DatabaseInterface` to `DatabaseInterface|null`
+
+**Language Sync Fix**
+- **Auto-Locale Detection**: `sync_languages.py` now discovers all project locales from `admin/language/` and creates missing locale directories for new addons automatically
+- **Full Coverage**: All 15 server addons now have translations for all 7 supported locales
