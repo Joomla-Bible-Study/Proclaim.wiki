@@ -702,3 +702,29 @@ Two related refactors improving addon architecture and Joomla 6 forward-compatib
 **Language Sync Fix**
 - **Auto-Locale Detection**: `sync_languages.py` now discovers all project locales from `admin/language/` and creates missing locale directories for new addons automatically
 - **Full Coverage**: All 15 server addons now have translations for all 7 supported locales
+
+### Site Model & HtmlView Optimization (PR #1124)
+
+Comprehensive bug-fix and cleanup pass across 25 site-side files, removing ~300 net lines of code.
+
+**Critical Bug Fixes**
+- **Cartesian Product**: Fixed double `#__bsms_mediafiles` JOIN in 3 models (CwmsermonsModel, CwmseriesdisplayModel, CwmseriespodcastdisplayModel) that inflated play/download counts — replaced with batch-load pattern using separate grouped query
+- **CwmlandingpageModel Input Bug**: `Factory::getApplication()` was assigned to `$input`, calling `Application::get()` instead of `Input::get()` — template ID parameter was silently ignored
+- **CwmsermonModel Media JOIN**: Same Cartesian product fix, plus corrected `Text::_()` call signature and error handler caching bug
+- **Cwmsermon HtmlView Fatal Call**: Removed `_displayPagebrake` (non-existent method with underscore prefix) — the correct `displayPageBrake` check already existed later
+- **Cwmseriesdisplay Undefined Variable**: `$studies` was only assigned inside expert-mode `if` block but used unconditionally
+- **Search SQL Precedence**: Added missing parentheses around OR conditions in CwmsermonsModel search filter
+
+**Filter Deduplication (CwmsermonsModel)**
+- Extracted 3 helper methods (`addParamFilter`, `addTeacherFilter`, `addBookFilter`) replacing 14 copy-paste filter blocks (~280 lines → ~60 lines)
+- Teacher filter now uses `EXISTS` subquery against `#__bsms_study_teachers` junction table for proper multi-teacher support
+- Removed `$$filterid` variable-variable dead code and merged 3 `getItems()` loops into 1
+
+**PageBuilder enrichStudies()**
+- Extracted `enrichStudies()` method in Cwmpagebuilder to replace duplicated property-copy loops across 5 call sites (3 views, 1 module dispatcher, 1 helper)
+
+**Code Quality**
+- Removed deprecated `Factory::getApplication('site')` calls, `date()` → `Date::toSql()`, `@` error suppression → null coalescing
+- Fixed loose comparisons, added strict `in_array()`, removed unused variables and imports
+- Moved `UpdateFiltersTrait` from `Site\View` to `Site\Helper` namespace
+- Removed dead code: scripture links plugin variables, duplicate meta keywords blocks, pointless `getItems()` override
