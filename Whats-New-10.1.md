@@ -424,9 +424,22 @@ Frontend pages now include Schema.org JSON-LD structured data in the page head f
 - **Sermons List**: `ItemList` with numbered entries linking to each sermon with title, date, and author
 - **Teacher Detail**: `Person` with name, jobTitle, description, image, and sameAs social links
 - **Series Detail**: `CreativeWorkSeries` with name, description, image, author, publisher, and hasPart listing all studies
-- **Admin Toggle**: Opt-in via "Schema.org Structured Data" switcher in the SEO panel (default off)
+- **Always Enabled**: Structured data is always output on frontend pages — no admin toggle required
 - **GDPR Safe**: Outputs public metadata only (titles, dates, speaker names) — no visitor tracking or external requests
 - **Print Excluded**: JSON-LD is not injected in print mode (`?print=1`)
+
+### Dual-Mode Social Sharing (GDPR-Compliant)
+Social sharing buttons now support three modes, controlled per-template via the "Use Social Media Links" setting:
+
+- **Hide** (0): No share buttons displayed
+- **AddToAny** (1, default): Full-featured sharing via the AddToAny service — loads external script from `addtoany.com` with Facebook, X, Email, Copy Link, and 100+ services
+- **Local / Privacy** (2): Direct platform share links (Facebook, X, Email, Copy Link) using native URLs only — **no external scripts loaded**, fully GDPR compliant
+- **Copy Link Button**: Clipboard handler with `navigator.clipboard` API and `execCommand('copy')` fallback, visual checkmark feedback on copy
+- **GDPR Mode Integration**: When GDPR Compliance Mode is enabled in Proclaim Settings, AddToAny is automatically overridden to Local/Privacy mode at runtime — same pattern as Bible provider enforcement
+- **Admin Warnings**: Template editor shows a `showon` warning note when AddToAny is selected, informing admins about the external script and GDPR override behavior
+- **Backward Compatible**: Existing `socialnetworking=1` (old "Show") naturally maps to AddToAny; legacy `embedshare="TRUE"/"FALSE"` string values handled automatically — no database migration needed
+- **Print Hidden**: Both share button modes are hidden in print output via `proclaim-print.css`
+- **Module Support**: `mod_proclaim` embedshare field updated with the same three-mode options plus "Use Global" fallback
 
 ### Sermon Detail Page Performance
 Server response time for the sermon detail page has been reduced through query optimization and caching:
