@@ -1,5 +1,3 @@
-# What's New in Proclaim 10.1
-
 Proclaim 10.1 is the biggest release in the project's history — a ground-up modernization for Joomla 5/6 and PHP 8.3 with dozens of new features for churches of every size. This page covers the highlights and links to PRs for full details. Developer and code-level changes are in the [Developer Changelog](Whats-New-10.1-Developer-Changelog).
 
 ---
