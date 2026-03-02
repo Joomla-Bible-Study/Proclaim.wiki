@@ -34,7 +34,7 @@ For implementation strategy and phasing, see [Plan](Plan).
 ### 2.1 Admin Interface Improvements
 - [x] Redesign admin dashboard with key metrics and shortcuts *(10.1 - CPanel hover effects, dark mode)*
 - [x] Implement batch processing for common tasks *(10.1 - All entity types: Messages, Servers, Podcasts, Templates, Series, Teachers, Locations, MediaFiles, Comments, MessageTypes. Batch location assignment for entities with location_id. Generic batch footer JS consolidated from 8 duplicate files — PR #1117)*
-- [x] Add inline help and tooltips for complex features *(10.1 - Local help files for all admin views)*
+- [x] Add inline help and tooltips for complex features *(10.1 - Wiki-based help for all admin views via helpURL component parameter — PR #1134)*
 - [x] Organize admin settings into logical grouped panels *(10.1 - cwmadmin-panel cards with section headings across Admin Parameters, System Defaults, Image Tools, Scripture tabs)*
 - [x] Create wizard-style interfaces for complex setup processes *(10.1 - 9.x→10.x migration wizard with step-by-step AJAX progress UI — PR #1074)*
 - [x] Improve media management interface *(10.1 - Enhanced message edit media section: server type badges, duration display, card layout with count, better empty states, server JOIN query — PR #1050)*
@@ -170,8 +170,8 @@ For implementation strategy and phasing, see [Plan](Plan).
 
 ### 8.1 User Documentation
 - [x] Create step-by-step getting started guide *(10.1 - 12-step Joomla Guided Tour: CPanel→Teachers→Series→Messages→Templates→Menu Item, post-install message trigger — PR #1042)*
-- [x] Develop comprehensive admin manual *(10.1 - 31 help files covering all admin views)*
-- [x] Add context-sensitive help throughout the interface *(10.1 - Local help files with ToolbarHelper::help() on every view)*
+- [x] Develop comprehensive admin manual *(10.1 - 28 wiki help pages covering all admin views, migrated from local HTML to GitHub wiki — PR #1134)*
+- [x] Add context-sensitive help throughout the interface *(10.1 - GitHub wiki help via helpURL param with {keyref} substitution, ToolbarHelper::help() on every view — PR #1134)*
 - [ ] Create video tutorials for common tasks
 - [x] Develop template customization guide *(10.1 - Template-Customization-Guide.md wiki page: Layout Editor, template code files, variables, settings, best practices)*
 - [x] Create troubleshooting and FAQ documentation *(10.1 - Troubleshooting-FAQ.md wiki page: Installation, templates, media, backup, performance, common errors)*

@@ -67,8 +67,8 @@ A new system plugin (`plg_system_proclaim`) provides global admin functionality:
 - **Smart Rate Limiting**: AJAX batch endpoints (Image Tools XHR tasks) are automatically exempt from rate limiting to prevent false positives during batch operations
 - **Extensible**: Framework for future automation features
 
-### Local Help Files
-Added comprehensive help documentation directly within the admin interface for all views.
+### Wiki-Based Help System
+Migrated help from 28 local HTML files to the [GitHub wiki](https://github.com/Joomla-Bible-Study/Proclaim/wiki). Help buttons now open wiki pages via a configurable `helpURL` component parameter with `{keyref}` substitution. Admins can customize the URL in Component Options or clear it to disable remote help. (PR #1134)
 
 ### Template Code Snippet Panel
 The Template Code editor now includes a smart snippet insertion panel:
