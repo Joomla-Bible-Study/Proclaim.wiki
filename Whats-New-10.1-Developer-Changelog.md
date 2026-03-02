@@ -1,5 +1,3 @@
-# Proclaim 10.1 — Developer Changelog
-
 Technical and code-level changes in Proclaim 10.1. For user-facing features, see [What's New in Proclaim 10.1](Whats-New-10.1).
 
 ---
