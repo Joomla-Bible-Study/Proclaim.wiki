@@ -3,7 +3,7 @@
 - [[Requirements]]
 - [[Upgrading-From-9x]]
 - [[Whats-New-10.1]]
-- [[Whats-New-10.1-Developer-Changelog|Developer Changelog]]
+- [[Developer Changelog|Whats-New-10.1-Developer-Changelog]]
 
 ### Guides
 - [[Multi-Campus-Admin-Guide]]
