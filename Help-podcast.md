@@ -1,0 +1,94 @@
+# Podcast (Edit)
+
+## Overview
+
+The Podcast edit screen configures an RSS podcast feed. Podcasts aggregate published media files into an RSS feed suitable for submission to Apple Podcasts, Spotify, and other podcast directories.
+
+## How to Access
+
+**Components -> Proclaim -> Podcasts**, then click **New** or click an existing podcast title.
+
+## Toolbar
+
+| Button | Action |
+|--------|--------|
+| **Save** | Saves and stays on the edit screen |
+| **Save & Close** | Saves and returns to the podcasts list |
+| **Save & New** | Saves and opens a blank form |
+| **Cancel** | Discards changes and returns to the list |
+| **Help** | Opens this help page |
+
+## Tabs
+
+### Details Tab
+
+| Field | Description |
+|-------|-------------|
+| **Podcast Title** | Required. The name of the podcast feed. |
+| **Description** | Full podcast description (editor). |
+| **Subtitle** | Short description for directory listings. |
+| **Website** | Ministry or podcast website URL. |
+| **Podcast Link** | Direct URL to the podcast page. |
+| **Author** | Podcast author name for feed metadata. |
+| **Editor Name** | Managing editor name. |
+| **Editor Email** | Managing editor email. |
+| **Search Keywords** | Keywords for podcast discovery. |
+| **Podcast Language** | Language of the podcast content. |
+| **Location** | Location assignment for multi-campus filtering. |
+| **Status** | Published, Unpublished, or Trashed. |
+| **Language** | Joomla language assignment. |
+
+### iTunes/Apple Podcasts Settings
+
+| Field | Description |
+|-------|-------------|
+| **Category** | Primary Apple Podcasts category. |
+| **Subcategory** | Secondary category for refined classification. |
+| **Author** | iTunes author field. |
+| **Owner Name** | Account owner name for Apple Podcasts Connect. |
+| **Owner Email** | Account owner email. |
+| **Explicit Content** | Whether the podcast contains explicit content. |
+
+### Image Tab
+
+| Field | Description |
+|-------|-------------|
+| **Podcast Image** | Main artwork. Apple requires 1400x1400 min, 3000x3000 max, JPEG or PNG. |
+| **Podcast Logo** | Logo image for feed metadata. |
+| **Subscribe Button Image** | Image for the subscribe button on the frontend. |
+| **Alternate Subscription Image** | Alternative subscription image. |
+
+### Feed Settings
+
+| Field | Description |
+|-------|-------------|
+| **XML Filename** | Output filename for the RSS feed file. |
+| **Items per Feed** | Maximum number of episodes in the feed. |
+| **Episode Title** | Format for episode titles (7 options + custom with `{code}` substitution). |
+| **Episode Subtitle** | Format for episode subtitles (8 options + custom). |
+| **Link Type** | How episode links work: episode page, direct media, or media player. |
+
+### Subscription Settings
+
+| Field | Description |
+|-------|-------------|
+| **Subscribe Description** | Text displayed with the subscribe option. |
+| **Show Subscribe** | Display options: No, Main, Alternate, or Both. |
+| **Alternate Link** | URL for alternate subscription service. |
+
+### Permissions Tab
+
+Per-item access control.
+
+## Tips
+
+- Assign media files to podcasts from the Media Files edit screen -- select this podcast in the Podcast(s) field.
+- Only published media files appear in the RSS feed.
+- Apple Podcasts artwork must be square, between 1400x1400 and 3000x3000 pixels, in JPEG or PNG format.
+- Create separate podcasts for different audiences, topics, or media types. Each generates its own RSS feed.
+- The Feed URL (displayed on the form) is what you submit to podcast directories.
+
+## Related
+
+- [[Help-podcasts]] -- Podcasts list view
+- [[Help-mediafile]] -- Media file entry (assign to podcasts)

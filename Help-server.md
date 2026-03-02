@@ -1,0 +1,75 @@
+# Server (Edit)
+
+## Overview
+
+The Server edit screen configures a media hosting platform. Servers define where and how media files are stored, embedded, and played. The form dynamically changes based on the selected server type, showing fields specific to each platform.
+
+## How to Access
+
+**Components -> Proclaim -> Servers**, then click **New** or click an existing server name.
+
+## Toolbar
+
+| Button | Action |
+|--------|--------|
+| **Save** | Saves and stays on the edit screen |
+| **Save & Close** | Saves and returns to the servers list |
+| **Save & New** | Saves and opens a blank form |
+| **Cancel** | Discards changes and returns to the list |
+| **Help** | Opens this help page |
+
+## Fields
+
+### Details Tab
+
+| Field | Description |
+|-------|-------------|
+| **Server Name** | Required. A descriptive name for this server configuration. |
+| **Server Type** | Required. The hosting platform. Opens a modal picker. Cannot be changed after creation. |
+| **Status** | Published, Unpublished, or Trashed. |
+| **Location** | Optional location assignment for multi-campus filtering. |
+
+### Server-Specific Fields
+
+The form displays additional fields based on the selected server type. Each of the 15 addon types provides its own configuration:
+
+| Server Type | Key Configuration |
+|-------------|-------------------|
+| **Local** | File path settings for locally-hosted media |
+| **YouTube** | API key, quota tracking, video ID detection |
+| **Vimeo** | oEmbed metadata auto-detection from video URL |
+| **Facebook** | Page videos, Watch URLs, fb.watch short links, Reels |
+| **Wistia** | oEmbed metadata auto-detection |
+| **SoundCloud** | Audio embed settings |
+| **Amazon S3** | Bucket name, AWS region, credentials |
+| **Resi** | OAuth authentication configuration |
+| **Direct Link** | URL to media resource, MIME type |
+| **Embed Code** | Raw HTML embed code |
+| **Legacy** | Path-based file references (older installations) |
+| **SermonAudio** | SermonAudio.com integration |
+| **InternalLink** | Links to Joomla articles or other internal content |
+| **JWPlayer** | JW Player embed settings |
+| **Livestream** | Live streaming platform settings |
+
+Each addon also provides its own embed options that control how media files render on the frontend (player type, dimensions, autostart, popup behavior).
+
+### Publishing Tab
+
+Standard audit fields: Created Date, Created By, Modified Date, Modified By.
+
+### Permissions Tab
+
+Per-item access control for Delete, Edit, and Edit State.
+
+## Tips
+
+- Create one server per hosting platform you use. Multiple media files can share the same server.
+- The YouTube server includes API quota tracking -- monitor usage in the Admin Center's YouTube Status tab.
+- For Vimeo and Wistia servers, metadata (title, duration, thumbnail) is automatically detected when creating media files.
+- In multi-campus setups, assign servers to locations if different campuses use different media hosting.
+
+## Related
+
+- [[Help-servers]] -- Servers list view
+- [[Help-mediafile]] -- Media file entry (links to a server)
+- [[Help-admin]] -- Admin Center (YouTube Status tab)

@@ -1,0 +1,89 @@
+# Admin Center
+
+## Overview
+
+The Admin Center is the central administration hub for Proclaim. It provides tools for database maintenance, backup and restore, content archiving, asset verification, analytics, CSV import, and YouTube API health monitoring.
+
+## How to Access
+
+**Components -> Proclaim -> Administration**
+
+## Toolbar
+
+| Button | Action |
+|--------|--------|
+| **Options** | Opens Component Options for configuring global settings |
+| **Help** | Opens this help page |
+
+## Tabs
+
+### Database Tab
+
+Check and repair Proclaim database tables. Use this after upgrades or if you encounter data inconsistencies.
+
+- **Check Tables** -- Verifies all Proclaim database tables have the correct structure
+- **Fix Tables** -- Repairs any structural issues found during the check
+- **Reset Hits** -- Resets the hit counter for all messages to zero
+
+### Backup Tab
+
+Export and import Proclaim data. See [[Help-cwmbackup]] for full details.
+
+- **Download Backup** -- Generates an SQL file and downloads it
+- **Save to Server** -- Saves the backup to `/media/com_proclaim/backup/`
+- **Import** -- Restore from uploaded file, server backup, or tmp folder
+
+### Archive Tab
+
+Bulk-archive older messages by timeframe. See [[Help-cwmarchive]] for full details.
+
+### Assets Tab
+
+Verify and fix Joomla asset permissions for all Proclaim items. Use this if you encounter permission errors on specific records.
+
+### Analytics Tab
+
+Dashboard showing message views, media plays, downloads, and engagement trends. Features include:
+- Chart.js visualizations with date range selection
+- Five drill-down levels (overview, category, item, detail, event)
+- Printable report (Print Report button opens clean HTML)
+- GDPR opt-out support
+- Archived item indicators with status filter
+
+### CSV Import Tab
+
+Bulk import messages from CSV files. Supports 15 fields including title, date, teacher, series, topics, scripture, and more. Processes in batches of 25 records with automatic entity creation for teachers, series, and topics that don't already exist.
+
+### YouTube Status Tab
+
+YouTube API health card showing:
+- Current quota usage and remaining quota
+- API key status and connectivity
+- Self-correcting quota detection
+- Usage-based quota display
+- API call log viewer
+
+## Component Options
+
+The Options button opens the component configuration with these sections:
+
+### General Settings
+Upload settings (allowed extensions, MIME types, size limits), Help URL template, media defaults, thumbnail sizes, scripture providers, AI assistant configuration (provider, API key, model).
+
+### Location Management
+Enable location-based content filtering, location-to-access-level group mapping.
+
+### Integrations
+Toggle VirtueMart and DOCman integration.
+
+### Permissions
+Standard Joomla ACL configuration for the component.
+
+### Text Filters
+HTML filtering settings for editor content.
+
+## Related
+
+- [[Help-cwmbackup]] -- Backup & Restore details
+- [[Help-cwmarchive]] -- Archive utility details
+- [[Help-proclaim]] -- Component overview
