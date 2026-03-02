@@ -33,6 +33,7 @@ The Message Types list view displays all message classifications in Proclaim. Me
 | **Search** | Free-text search by type name |
 | **Status** | Published, Unpublished, Archived, Trashed, or All |
 | **Access** | Filter by view access level |
+| **Language** | Filter by language |
 
 ## Batch Operations
 

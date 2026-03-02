@@ -18,18 +18,41 @@ The Template edit screen uses a visual Layout Editor to configure how Proclaim c
 | **Cancel** | Discards changes and returns to the list |
 | **Help** | Opens this help page |
 
-## General Settings
+## Tabs
+
+### General Tab
+
+The General tab contains the template settings, terms & conditions, and filter configuration all in one view.
+
+#### Template Settings
 
 | Field | Description |
 |-------|-------------|
 | **Template Title** | Required. Descriptive name for this template. |
+| **Text** | Optional descriptive text for the template. |
 | **Status** | Published, Unpublished, or Trashed. |
-| **Access** | Joomla view access level. |
 | **ID** | Auto-generated identifier (read-only). |
 
-## Layout Editor Contexts
+#### Content Scope
 
-The Layout Editor provides 7 tabs, one for each view context:
+Settings that control which content is included in this template's output.
+
+#### Terms & Conditions
+
+A section within the General tab for configuring terms displayed on the frontend:
+
+| Field | Description |
+|-------|-------------|
+| **Use Terms** | Toggle to enable/disable terms display. |
+| **Terms** | Rich text editor for the terms content. |
+
+#### Filter Settings
+
+Configure which search and filter tools appear on frontend list views. Located at the bottom of the General tab.
+
+### Layout Editor Tab
+
+The Layout Editor provides 7 context tabs, one for each view type:
 
 | Context | Prefix | Description |
 |---------|--------|-------------|
@@ -41,7 +64,9 @@ The Layout Editor provides 7 tabs, one for each view context:
 | **Series Details** | sd | How a single series displays on its detail page. |
 | **Landing Page** | (none) | Section ordering for the Proclaim landing page. |
 
-### Element Configuration
+The Layout Editor loads via AJAX when you switch to this tab for faster initial page load.
+
+#### Element Configuration
 
 Each context contains a list of display elements that can be:
 - **Reordered** by dragging up/down
@@ -54,23 +79,29 @@ Each context contains a list of display elements that can be:
 | **Link Option** | How the element links: No Link, Sermon Link, Popup, Teacher Link, Series Link, Direct Download, etc. |
 | **Display Settings** | Show/hide toggles, text formatting, color (via ColorPicker) |
 
-### View Settings
+#### View Settings
 
 Each context has a gear icon for additional view-level settings including filter display, pagination, and verse rendering options.
 
-## Additional Tabs
+### Media Tab
 
-### Terms & Conditions
-Toggle and editor for displaying terms on the frontend.
+Configure media button appearance for this template:
 
-### Template Code Overrides
-Advanced users can link custom PHP template code files for each view type, overriding the Layout Editor output.
+| Setting | Description |
+|---------|-------------|
+| **Button Style** | Bootstrap button type (Primary, Success, Info, etc.) |
+| **Button Color** | Custom color via ColorPicker |
+| **Icon Type** | Icon displayed on media buttons |
+| **Button Size** | Button dimensions |
+| **Player Settings** | Default player width, height, popup behavior |
 
-### Media Settings
-Configure media button appearance (style, icon type, size, color) for this template.
+### Display Defaults Tab
 
-### Filter Settings
-Configure which search and filter tools appear on frontend list views.
+Configure default verse and scripture display settings for this template.
+
+### Permissions Tab
+
+Per-item access control for Delete, Edit, and Edit State. Only visible to users with `core.admin` permission.
 
 ## Tips
 
@@ -79,6 +110,7 @@ Configure which search and filter tools appear on frontend list views.
 - Use the **Landing Page** context to control which sections (Teachers, Series, Topics, Locations) appear and in what order.
 - For pixel-perfect control, use custom Template Codes (see [[Help-templatecode]]).
 - In multi-campus deployments, create separate templates per campus and assign via menu items.
+- The Layout Editor loads on demand -- switch to the tab and wait briefly for it to initialize.
 
 ## Related
 

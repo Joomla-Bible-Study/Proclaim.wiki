@@ -32,12 +32,19 @@ The Servers list view displays all configured media hosting platforms in Proclai
 |--------|-------------|
 | **Search** | Free-text search by server name |
 | **Status** | Published, Unpublished, Archived, Trashed, or All |
+| **Location** | Filter by location (multi-campus) |
 
 ## Batch Operations
 
 | Option | Description |
 |--------|-------------|
 | **Access Level** | Change the view access level |
+| **Location** | Assign to a different location |
+
+## Tips
+
+- Create one server per hosting platform you use. Multiple media files can share the same server.
+- In multi-campus deployments, assign servers to locations if different campuses use different media hosting.
 
 ## Related
 

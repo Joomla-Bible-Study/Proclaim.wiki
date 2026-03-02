@@ -34,7 +34,7 @@ This opens the Control Panel, which provides quick links to all Proclaim section
 ### Media and Hosting
 
 - **Media Files** -- Attach audio, video, and document files to messages. Each media file is linked to a server that defines how it is hosted and played.
-- **Servers** -- Define media hosting platforms. Proclaim includes 15 server addons: Local, YouTube, Vimeo, Facebook, Wistia, SoundCloud, Amazon S3, Resi, Embed Code, Direct Link, Legacy, SermonAudio, InternalLink, JWPlayer, and Livestream.
+- **Servers** -- Define media hosting platforms. Proclaim includes 15 server addons: Local, YouTube, Vimeo, Facebook, Wistia, SoundCloud, Resi, Rumble, Dailymotion, Embed Code, Direct Link, Legacy, Article (Joomla articles), VirtueMart, and DOCman.
 - **YouTube Sync** -- Automatically sync metadata from YouTube videos. Includes API quota tracking and a health dashboard.
 - **Podcasts** -- Generate podcast RSS feeds from your messages for distribution to Apple Podcasts, Spotify, and other platforms.
 

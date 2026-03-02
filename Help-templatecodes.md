@@ -33,6 +33,7 @@ The Template Codes list screen displays all custom PHP template code files in Pr
 | **Search** | Free-text search by filename |
 | **Status** | Published, Unpublished, Archived, Trashed, or All |
 | **Type** | Filter by template type |
+| **Location** | Filter by location (multi-campus) |
 
 ## Tips
 

@@ -41,15 +41,15 @@ The form displays additional fields based on the selected server type. Each of t
 | **Facebook** | Page videos, Watch URLs, fb.watch short links, Reels |
 | **Wistia** | oEmbed metadata auto-detection |
 | **SoundCloud** | Audio embed settings |
-| **Amazon S3** | Bucket name, AWS region, credentials |
 | **Resi** | OAuth authentication configuration |
+| **Rumble** | Rumble video embed settings |
+| **Dailymotion** | Dailymotion video embed settings |
 | **Direct Link** | URL to media resource, MIME type |
 | **Embed Code** | Raw HTML embed code |
 | **Legacy** | Path-based file references (older installations) |
-| **SermonAudio** | SermonAudio.com integration |
-| **InternalLink** | Links to Joomla articles or other internal content |
-| **JWPlayer** | JW Player embed settings |
-| **Livestream** | Live streaming platform settings |
+| **Article** | Links to Joomla articles |
+| **VirtueMart** | VirtueMart product integration |
+| **DOCman** | DOCman document integration |
 
 Each addon also provides its own embed options that control how media files render on the frontend (player type, dimensions, autostart, popup behavior).
 

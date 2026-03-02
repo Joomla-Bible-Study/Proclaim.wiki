@@ -44,36 +44,32 @@ The editor loads dynamically when you open the tab for faster page performance.
 The editor shows all available content elements for your view type:
 
 **For Sermons (Messages):**
-- Scripture 1 & 2
-- Secondary References
-- Media
-- Title
-- Date
-- Teacher (name, image, title)
-- Duration
-- Study Intro
-- Series (name, thumbnail, description)
-- Submitted By
-- Hits & Downloads
-- Study Number
-- Topics
-- Location
-- Message Type
-- Thumbnail
-- Custom Text
+
+*Scripture:* Scriptures, Secondary References, Scripture 1 & 2 (deprecated)
+
+*Message:* Title, Date, Study Intro, Study Number, Duration
+
+*Teacher:* Teacher Name, Teacher Image, Teacher Title, Teacher Short Bio, Teacher Long Bio, Teacher Large Image, Teacher All-in-One
+
+*Contact:* Teacher Email, Teacher Website, Teacher Phone
+
+*Social:* Teacher Facebook, Teacher Twitter, Teacher Blog
+
+*Series:* Series Name, Series Thumbnail, Series Description
+
+*Media:* Media Player, Thumbnail, Downloads
+
+*Metadata:* Topics, Location, Message Type, Hits
+
+*Custom:* Custom Text
 
 **For Teachers:**
-- Teacher Name
-- Teacher Image
-- Teacher Link
-- Additional teacher-specific fields
+- Teacher Name, Teacher Image, Teacher Link
+- Teacher-specific bio and contact fields
 
 **For Series:**
-- Series Title
-- Series Description
-- Series Image
-- Series Link
-- Additional series-specific fields
+- Series Title, Series Description, Series Image, Series Link
+- Series-specific fields
 
 #### Building Your Layout
 
@@ -91,11 +87,13 @@ Click the settings icon (⚙) on any element to configure:
 - **Link Type** - What happens when clicked:
   - No Link
   - Link to Details
-  - Link to Details with Tooltip
   - Link to Media File
   - Link to Download
-  - Link to Media with Tooltip
   - Link to Teacher's Profile
+  - Link to First Article
+  - Link to VirtueMart
+  - Link to DOCman
+  - Link to Series
 - **Custom Class** - Add CSS classes or inline styles (e.g., `class="my-class"` or `style="color: red;"`)
 - **Date Format** - For date elements, choose from 10+ format options
 - **Show Verses** - For scripture elements, show chapters only or chapters with verses
@@ -356,8 +354,12 @@ These colors control the visual theme and are available as CSS variables:
 - **Light Color** - Accent/highlight color
 - **Screen Color** - Screen/modal backgrounds
 - **Popup Background** - Popup/tooltip backgrounds
+- **Teacher Display Color** - Color for teacher elements in the Layout Editor
+- **Series Display Color** - Color for series elements in the Layout Editor
+- **Download Button Color** - Color for download buttons
+- **Media Button Color** - Color for media player buttons
 
-Colors can be selected from 140+ named colors or entered as hex values.
+Colors use the ColorPicker field, which provides a tabbed interface: a "Named Colors" tab with 140+ CSS color names (searchable), and a "Custom Color" tab for hex values.
 
 ### Template Parameters
 

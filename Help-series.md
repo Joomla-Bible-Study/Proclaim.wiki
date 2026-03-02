@@ -36,6 +36,7 @@ The Series list view displays all sermon series in Proclaim. Series group relate
 | **Search** | Free-text search by series title |
 | **Status** | Published, Unpublished, Archived, Trashed, or All |
 | **Access** | Filter by view access level |
+| **Location** | Filter by location (multi-campus) |
 | **Language** | Filter by language |
 
 ## Batch Operations
@@ -44,6 +45,7 @@ The Series list view displays all sermon series in Proclaim. Series group relate
 |--------|-------------|
 | **Language** | Change language assignment |
 | **Access Level** | Change view access level |
+| **Location** | Assign to a different location |
 
 ## Related
 

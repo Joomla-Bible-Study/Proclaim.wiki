@@ -23,6 +23,7 @@ The Podcasts list view displays all podcast feed configurations in Proclaim. Eac
 | **Checkbox** | Select items for batch operations |
 | **Status** | Publication status icon |
 | **Podcast Title** | Name of the podcast (click to edit) |
+| **XML Filename** | Output filename for the RSS feed file |
 | **Language** | Language assignment |
 | **ID** | Unique database identifier |
 
@@ -32,6 +33,8 @@ The Podcasts list view displays all podcast feed configurations in Proclaim. Eac
 |--------|-------------|
 | **Search** | Free-text search by podcast title |
 | **Status** | Published, Unpublished, Archived, Trashed, or All |
+| **Access** | Filter by view access level |
+| **Location** | Filter by location (multi-campus) |
 | **Language** | Filter by language |
 
 ## Batch Operations
@@ -40,6 +43,7 @@ The Podcasts list view displays all podcast feed configurations in Proclaim. Eac
 |--------|-------------|
 | **Language** | Change language assignment |
 | **Access Level** | Change view access level |
+| **Location** | Assign to a different location |
 
 ## Tips
 

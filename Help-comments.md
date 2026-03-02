@@ -26,6 +26,7 @@ The Comments list view serves as the moderation interface for all comments on me
 | **Email** | Commenter's email address |
 | **Study Title** | The parent message title |
 | **Comment Date** | When the comment was submitted |
+| **Access** | Joomla view access level |
 | **Language** | Language assignment |
 | **ID** | Unique database identifier |
 
@@ -35,6 +36,8 @@ The Comments list view serves as the moderation interface for all comments on me
 |--------|-------------|
 | **Search** | Search within comment text |
 | **Status** | Published, Unpublished, Archived, Trashed, or All |
+| **Access** | Filter by view access level |
+| **Location** | Filter by location (multi-campus) |
 | **Language** | Filter by language |
 
 ## Batch Operations

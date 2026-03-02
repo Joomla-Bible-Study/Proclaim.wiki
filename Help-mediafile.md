@@ -43,10 +43,18 @@ Fields below the Server dropdown change based on the selected addon:
 | **Local** | Filename (file picker), File Size, Duration (HH:MM:SS) |
 | **YouTube** | Video ID or URL, Duration (auto-detected via API) |
 | **Vimeo** | Video URL (oEmbed auto-detection of title, duration, thumbnail) |
-| **Amazon S3** | Bucket name, Object key, File size |
 | **Wistia** | Video URL (oEmbed auto-detection) |
 | **Facebook** | Page video URL, Watch URL, fb.watch, Reels URL |
+| **Rumble** | Rumble video URL or embed code |
+| **Dailymotion** | Dailymotion video URL |
+| **SoundCloud** | Audio track URL |
+| **Resi** | OAuth-authenticated stream or VOD |
 | **Direct Link** | Full URL to media resource, MIME type |
+| **Embed Code** | Raw HTML embed code |
+| **Article** | Joomla article reference |
+| **VirtueMart** | VirtueMart product reference |
+| **DOCman** | DOCman document reference |
+| **Legacy** | Path-based file reference (older installations) |
 
 ### Media Options Tab
 

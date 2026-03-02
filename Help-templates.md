@@ -32,6 +32,7 @@ The Templates list screen displays all display templates in Proclaim. Templates 
 |--------|-------------|
 | **Search** | Free-text search by template title |
 | **Status** | Published, Unpublished, Trashed, or All |
+| **Location** | Filter by location (multi-campus) |
 
 ## Batch Operations
 
