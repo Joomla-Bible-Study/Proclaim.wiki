@@ -21,43 +21,43 @@
 - [[Tasks]]
 
 ### Help Screens
-- [[Help-proclaim|Overview]]
-- [[Help-admin|Admin Center]]
+- [[Overview|Help-proclaim]]
+- [[Admin Center|Help-admin]]
 - **Messages**
-  - [[Help-messages|Messages List]]
-  - [[Help-message|Message Edit]]
+  - [[Messages List|Help-messages]]
+  - [[Message Edit|Help-message]]
 - **Media Files**
-  - [[Help-mediafiles|Media Files List]]
-  - [[Help-mediafile|Media File Edit]]
+  - [[Media Files List|Help-mediafiles]]
+  - [[Media File Edit|Help-mediafile]]
 - **Servers**
-  - [[Help-servers|Servers List]]
-  - [[Help-server|Server Edit]]
+  - [[Servers List|Help-servers]]
+  - [[Server Edit|Help-server]]
 - **Teachers**
-  - [[Help-teachers|Teachers List]]
-  - [[Help-teacher|Teacher Edit]]
+  - [[Teachers List|Help-teachers]]
+  - [[Teacher Edit|Help-teacher]]
 - **Series**
-  - [[Help-series|Series List]]
-  - [[Help-serie|Series Edit]]
+  - [[Series List|Help-series]]
+  - [[Series Edit|Help-serie]]
 - **Podcasts**
-  - [[Help-podcasts|Podcasts List]]
-  - [[Help-podcast|Podcast Edit]]
+  - [[Podcasts List|Help-podcasts]]
+  - [[Podcast Edit|Help-podcast]]
 - **Topics**
-  - [[Help-topics|Topics List]]
-  - [[Help-topic|Topic Edit]]
+  - [[Topics List|Help-topics]]
+  - [[Topic Edit|Help-topic]]
 - **Locations**
-  - [[Help-locations|Locations List]]
-  - [[Help-location|Location Edit]]
+  - [[Locations List|Help-locations]]
+  - [[Location Edit|Help-location]]
 - **Comments**
-  - [[Help-comments|Comments List]]
-  - [[Help-comment|Comment Edit]]
+  - [[Comments List|Help-comments]]
+  - [[Comment Edit|Help-comment]]
 - **Message Types**
-  - [[Help-messagetypes|Message Types List]]
-  - [[Help-messagetype|Message Type Edit]]
+  - [[Message Types List|Help-messagetypes]]
+  - [[Message Type Edit|Help-messagetype]]
 - **Templates**
-  - [[Help-templates|Templates List]]
-  - [[Help-template|Template Edit]]
-  - [[Help-templatecodes|Template Codes List]]
-  - [[Help-templatecode|Template Code Edit]]
+  - [[Templates List|Help-templates]]
+  - [[Template Edit|Help-template]]
+  - [[Template Codes List|Help-templatecodes]]
+  - [[Template Code Edit|Help-templatecode]]
 - **Utilities**
-  - [[Help-cwmarchive|Archive Messages]]
-  - [[Help-cwmbackup|Backup & Restore]]
+  - [[Archive Messages|Help-cwmarchive]]
+  - [[Backup & Restore|Help-cwmbackup]]
