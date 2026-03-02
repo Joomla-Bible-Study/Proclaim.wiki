@@ -1,4 +1,4 @@
-Proclaim 10.1 is the biggest release in the project's history — a ground-up modernization for Joomla 5/6 and PHP 8.3 with dozens of new features for churches of every size. This page covers the highlights and links to PRs for full details. Developer and code-level changes are in the [Developer Changelog](Whats-New-10.1-Developer-Changelog).
+Proclaim 10.1 is the biggest release in the project's history — a ground-up modernization for Joomla 5/6 and PHP 8.3 with dozens of new features for churches of every size. This page covers the highlights and links to PRs for full details. Developer and code-level changes are in the [Developer Changelog](What's-New-v10.1-Developer-Changelog).
 
 ---
 
@@ -110,4 +110,4 @@ An in-place upgrade wizard for sites migrating from Proclaim 9.x (Joomla 3). Aut
 
 Proclaim 10.1 includes extensive code-level modernization: full PSR-12 compliance, PHP 8.3 typed properties/constants/`#[\Override]`, jQuery removal with WAM migration, Joomla 5/6 forward-compatible APIs, Playwright E2E tests, ESLint 10, and a consolidated build pipeline.
 
-See the **[Developer Changelog](Whats-New-10.1-Developer-Changelog)** for the complete technical change list with PR links.
+See the **[Developer Changelog](What's-New-v10.1-Developer-Changelog)** for the complete technical change list with PR links.
