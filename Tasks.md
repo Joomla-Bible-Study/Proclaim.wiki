@@ -65,7 +65,7 @@ For detailed 10.1.0 implementation notes, see [What's New v10.1](What's-New-v10.
 ## 3. Media Handling Enhancements
 
 ### 3.1 Media Processing
-- [ ] Implement automatic transcoding for different devices/bandwidths
+- ~~Implement automatic transcoding for different devices/bandwidths~~ *(Deferred — external platforms handle this natively; [Discussion #1142](https://github.com/Joomla-Bible-Study/Proclaim/discussions/1142))*
 - [x] Add support for additional video platforms beyond YouTube *(10.1)*
 - [ ] Implement progressive loading for large media files
 - [x] Add automatic thumbnail generation *(10.1)*
