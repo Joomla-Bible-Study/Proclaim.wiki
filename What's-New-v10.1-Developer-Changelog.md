@@ -74,6 +74,14 @@ Two-layer cache: L1 (static in-memory, per-request) + L2 (Joomla `CallbackContro
 
 Cards fixed at 200px wide with `aspect-ratio: 16/9`. Letterboxed thumbnails via scale-to-fit + centered placement. Hover overlay removed. Thumbnail regeneration uses `-fit` suffix. ([#1101](https://github.com/Joomla-Bible-Study/Proclaim/pull/1101), [#1102](https://github.com/Joomla-Bible-Study/Proclaim/pull/1102))
 
+## Modern Modal Series Field (ModalSelectField)
+
+Replaced the legacy 294-line `SeriesField` (deprecated Bootstrap modal + `field.modal-fields` JS) with Joomla's modern `ModalSelectField` pattern. Uses PostMessage + JoomlaDialog for inline series selection, creation, and editing from the message form. New `modal.php`, `modalreturn.php` templates and modal toolbar/redirect handling in the controller and view.
+
+## URL Normalization on Save
+
+Added `normalizeFilename()` to the base `CWMAddon` class and all 8 platform addons (YouTube, Vimeo, Wistia, Facebook, Dailymotion, Rumble, SoundCloud, Resi). Media file URLs are converted to canonical embed format at save time via `CwmmediafileModel::save()`, ensuring consistent storage regardless of input URL format (e.g., YouTube `/live/` URLs → standard `/watch?v=` format).
+
 ## NPM Security & Dependency Cleanup
 
 Removed unused jshint, added `serialize-javascript` override, fixed 57 ESLint errors. ([#1132](https://github.com/Joomla-Bible-Study/Proclaim/pull/1132))

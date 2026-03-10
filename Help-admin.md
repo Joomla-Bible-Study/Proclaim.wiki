@@ -23,7 +23,7 @@ Check and repair Proclaim database tables. Use this after upgrades or if you enc
 
 - **Check Tables** -- Verifies all Proclaim database tables have the correct structure
 - **Fix Tables** -- Repairs any structural issues found during the check
-- **Reset Hits** -- Resets the hit counter for all messages to zero
+- **Reset Hits** -- Resets the hit counter for all messages to zero. Displays a confirmation dialog before proceeding since this action cannot be undone.
 
 ### Backup Tab
 

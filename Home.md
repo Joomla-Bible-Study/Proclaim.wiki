@@ -4,8 +4,8 @@
 
 | Branch | Version | Release Date | Joomla | PHP |
 |--------|---------|--------------|--------|-----|
-| Main | 10.0.1 | Sep 10, 2025 | 4+ | 8.3.0+ |
-| Development | 10.1.x | - | 5.1+ | 8.3.0+ |
+| Main | 10.1.0 | Mar 9, 2026 | 5.1+ | 8.3.0+ |
+| Development | 10.2.x | - | 5.1+ | 8.3.0+ |
 
 ### Features
 

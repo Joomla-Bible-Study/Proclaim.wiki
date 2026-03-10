@@ -73,6 +73,10 @@ An in-place upgrade wizard for sites migrating from Proclaim 9.x (Joomla 3). Aut
 - **Check-In/Checkout** — Record locking across all 12 entity types with lock indicators, toolbar check-in, and global check-in integration.
 - **Auto-Archive Task** — Joomla scheduled task to automatically archive messages past a configurable age threshold.
 - **Batch Processing** — Batch operations for servers, podcasts, templates, and location assignment across all entity types. Fixed 4 broken batch footers. ([#1117](https://github.com/Joomla-Bible-Study/Proclaim/pull/1117))
+- **Modal Series Field** — The series picker on the message form now uses Joomla's modern ModalSelectField with **Select** (browse list), **New** (create inline), **Edit** (modify selected), and **Clear** buttons. No more leaving the message form to manage series.
+- **Reset Hits Confirmation** — The Reset Hits button now shows a confirmation dialog before clearing the counter, preventing accidental resets.
+- **URL Normalization on Save** — Media file URLs (YouTube, Vimeo, Facebook, etc.) are automatically converted to their canonical embed format when saved, ensuring consistent playback regardless of what URL format the user pastes.
+- **Default Teacher Auto-Fill** — When creating a new message, the teacher subform automatically populates with the default teacher configured in Component Options.
 - **Modernized Teacher Form** — International phone input with country picker (intl-tel-input v26.4.1), unlimited social links subform with 42 platform types, and legacy field accordion. ([#1081](https://github.com/Joomla-Bible-Study/Proclaim/pull/1081))
 - **Statistics Access Rights** — All 7 dashboard statistics methods now respect multi-campus view-level filtering with user-aware cache keys. ([#1082](https://github.com/Joomla-Bible-Study/Proclaim/pull/1082))
 - **Printable Analytics Report** — "Print Report" button generates a clean, pastor-ready report for all drill-down levels with landscape layout. ([#1114](https://github.com/Joomla-Bible-Study/Proclaim/pull/1114))

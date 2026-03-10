@@ -16,6 +16,7 @@ The Message edit screen is where you create or edit a sermon, Bible study, or te
 | **Save & Close** | Saves and returns to the messages list |
 | **Save & New** | Saves and opens a blank form |
 | **Cancel** | Discards changes and returns to the list |
+| **Reset Hits** | Resets the hit counter for this message (existing messages only, requires edit permission). Displays a confirmation dialog since this cannot be undone. |
 | **Help** | Opens this help page |
 
 ## Media Files Card
@@ -70,7 +71,7 @@ The scripture field is a repeatable table where each row represents one scriptur
 | **Image** | Message image via Joomla media picker. |
 | **Primary Teacher** | Hidden legacy field (maintained for backward compatibility). |
 | **Teachers** | Subform for assigning multiple teachers (see below). |
-| **Series** | The sermon series this message belongs to. |
+| **Series** | The sermon series this message belongs to. Uses a modal picker with **Select** (browse existing series), **New** (create a series without leaving the form), **Edit** (edit the selected series in a popup), and **Clear** buttons. |
 
 #### Teacher Subform
 

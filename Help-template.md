@@ -78,6 +78,7 @@ Each context contains a list of display elements that can be:
 | **Element** | What to display (Title, Scripture, Teacher, Date, Image, Media, etc.) |
 | **Link Option** | How the element links: No Link, Sermon Link, Popup, Teacher Link, Series Link, Direct Download, etc. |
 | **Display Settings** | Show/hide toggles, text formatting, color (via ColorPicker) |
+| **Scripture Settings** | Per-element settings for scripture display: show Bible version, verse tooltip on hover, and scripture separator character. These are configured individually for each element that displays scripture. |
 
 #### View Settings
 
