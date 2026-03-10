@@ -31,7 +31,7 @@ The Server edit screen configures a media hosting platform. Servers define where
 
 ### Server-Specific Fields
 
-The form displays additional fields based on the selected server type. Each of the 15 addon types provides its own configuration:
+The form displays additional fields based on the selected server type. Each of the 16 addon types provides its own configuration:
 
 | Server Type | Key Configuration |
 |-------------|-------------------|
@@ -44,6 +44,7 @@ The form displays additional fields based on the selected server type. Each of t
 | **Resi** | OAuth authentication configuration |
 | **Rumble** | Rumble video embed settings |
 | **Dailymotion** | Dailymotion video embed settings |
+| **Google Drive** | Drive files, Docs, Sheets, and Slides embedding (no API key needed) |
 | **Direct Link** | URL to media resource, MIME type |
 | **Embed Code** | Raw HTML embed code |
 | **Legacy** | Path-based file references (older installations) |
@@ -66,6 +67,7 @@ Per-item access control for Delete, Edit, and Edit State.
 - Create one server per hosting platform you use. Multiple media files can share the same server.
 - The YouTube server includes API quota tracking -- monitor usage in the Admin Center's YouTube Status tab.
 - For Vimeo and Wistia servers, metadata (title, duration, thumbnail) is automatically detected when creating media files.
+- The Google Drive server embeds documents, spreadsheets, and presentations directly in the page. Files must have link sharing enabled ("Anyone with the link can view").
 - In multi-campus setups, assign servers to locations if different campuses use different media hosting.
 
 ## Related
