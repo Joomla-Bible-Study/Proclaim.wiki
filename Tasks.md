@@ -67,12 +67,12 @@ For detailed 10.1.0 implementation notes, see [What's New v10.1](What's-New-v10.
 ### 3.1 Media Processing
 - ~~Implement automatic transcoding for different devices/bandwidths~~ *(Deferred — external platforms handle this natively; [Discussion #1142](https://github.com/Joomla-Bible-Study/Proclaim/discussions/1142))*
 - [x] Add support for additional video platforms beyond YouTube *(10.1)*
-- [ ] Implement progressive loading for large media files
+- ~~Implement progressive loading for large media files~~ *(Not needed — HTML5 audio/video handles this natively; streaming platforms manage their own delivery)*
 - [x] Add automatic thumbnail generation *(10.1)*
 - [x] Improve media metadata extraction and display *(10.1)*
 - [ ] Implement video/audio chaptering functionality
 - [ ] Add support for subtitles and closed captions
-- [ ] Implement audio waveform visualization
+- ~~Implement audio waveform visualization~~ *(Low ROI — requires FFmpeg backend + waveform library; niche benefit for self-hosted audio only)*
 
 ### 3.2 Storage and Delivery
 - [ ] Add support for CDN integration
