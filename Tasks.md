@@ -70,8 +70,8 @@ For detailed 10.1.0 implementation notes, see [What's New v10.1](What's-New-v10.
 - ~~Implement progressive loading for large media files~~ *(Not needed — HTML5 audio/video handles this natively; streaming platforms manage their own delivery)*
 - [x] Add automatic thumbnail generation *(10.1)*
 - [x] Improve media metadata extraction and display *(10.1)*
-- [ ] Implement video/audio chaptering functionality
-- [ ] Add support for subtitles and closed captions
+- [x] Implement video/audio chaptering functionality *(10.2 — PR #1142: chapter markers subform, clickable chapter list, HTML5+YouTube seek, import from YouTube descriptions)*
+- [x] Add support for subtitles and closed captions *(10.2 — PR #1142: subtitle tracks subform, native `<track>` elements, YouTube OAuth caption download as VTT)*
 - ~~Implement audio waveform visualization~~ *(Low ROI — requires FFmpeg backend + waveform library; niche benefit for self-hosted audio only)*
 
 ### 3.2 Storage and Delivery
@@ -122,14 +122,14 @@ For detailed 10.1.0 implementation notes, see [What's New v10.1](What's-New-v10.
 - [ ] Implement integration with email marketing platforms
 - [ ] Add support for social media auto-posting
 - [x] Create integration with Bible reference APIs *(10.1)*
-- [ ] Implement integration with streaming platforms
+- [x] Implement integration with streaming platforms *(10.2 — YouTube OAuth 2.0 write operations: sync descriptions, import chapters, download captions)*
 - [ ] Add support for payment gateways for donations
 
 ## 6. Content Enhancement
 
 ### 6.1 Study Presentation
 - [ ] Add support for interactive transcripts
-- [ ] Implement chaptered video/audio with navigation
+- [x] Implement chaptered video/audio with navigation *(10.2 — PR #1142)*
 - [ ] Add annotation capabilities for study notes
 - [ ] Develop presentation mode for live settings
 - [x] Add support for multilingual content *(10.1)*
