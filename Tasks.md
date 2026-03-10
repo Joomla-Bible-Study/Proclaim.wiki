@@ -222,7 +222,7 @@ For detailed 10.1.0 implementation notes, see [What's New v10.1](What's-New-v10.
 - [x] Support restoring 9.x backup files with full migration to 10.x schema *(10.1)*
 - [x] Add migration wizard for direct 9.x database upgrade *(10.1)*
 - [x] Add migration status/progress UI for long-running migrations *(10.1)*
-- [ ] Create documentation for manual migration path (9.x → 10.x)
+- [x] Create documentation for manual migration path (9.x → 10.x) *(10.2)*
 
 ### 10.4 Backward Compatibility Review
 - [x] Review and test all B/C breaks documented in [Backward-Compatibility-Breaks-10.1](Backward-Compatibility-Breaks-10.1) *(10.1)*

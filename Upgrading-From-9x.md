@@ -6,7 +6,12 @@ This guide covers the full migration path from Proclaim 9.x (running on Joomla 3
 
 ## Overview
 
-Proclaim 10.x introduces a modernised architecture built on Joomla 5/6 MVC, PHP 8.3+, and a significantly improved database schema. Direct in-place database upgrade is supported via the built-in **Upgrade Wizard** in the Admin Center.
+Proclaim 10.x introduces a modernised architecture built on Joomla 5/6 MVC, PHP 8.3+, and a significantly improved database schema. There are two supported migration paths:
+
+| Path | Best for |
+|---|---|
+| **[Upgrade Wizard](#recommended-path-upgrade-wizard)** | Sites migrating the full Joomla 3 database to Joomla 5 |
+| **[Backup & Restore](#alternative-path-backup--restore)** | Sites wanting a clean Joomla 5 install with only Proclaim data imported |
 
 **Minimum requirements before upgrading:**
 
@@ -16,7 +21,7 @@ Proclaim 10.x introduces a modernised architecture built on Joomla 5/6 MVC, PHP 
 | Joomla (new site) | 5.1.0+ |
 | PHP (new site) | 8.3+ |
 
-> **Important:** You must upgrade your Proclaim 9.x installation to at least **9.2.0** on your Joomla 3 site before migrating. Earlier 9.x versions use a schema that is not compatible with the upgrade wizard.
+> **Important:** You must upgrade your Proclaim 9.x installation to at least **9.2.0** on your Joomla 3 site before migrating. Earlier 9.x versions use a schema that is not compatible with either migration path. Versions 7.x and earlier require a two-step upgrade (see [Legacy Versions](#legacy-versions-before-9x) below).
 
 ---
 
@@ -94,13 +99,254 @@ Visit your site's frontend and test:
 
 ---
 
-## Manual Migration (Advanced)
+## Alternative Path: Backup & Restore
 
-If the Upgrade Wizard fails at a specific step, you can run each step individually using its **Retry** button. If a step continues to fail, you can also run the PHP migration logic manually.
+If you prefer a clean Joomla 5 installation without migrating the full Joomla 3 database, use Proclaim's built-in backup/restore to transfer only the Proclaim data.
 
-### Running steps individually
+### Step-by-step
 
-Each wizard step maps to a controller task. You can trigger them directly via the browser URL bar (with a valid session token):
+**1. Export from your 9.x site**
+
+On your Joomla 3 site with Proclaim 9.x:
+
+1. Go to **Components → Biblestudy → Administration → Backup**
+2. Click **Download Backup** to save the `.sql` file to your computer
+3. Note the backup filename — it includes the version number for reference
+
+**2. Copy media files**
+
+Download your media files from the Joomla 3 site via FTP or file manager:
+
+| Source (Joomla 3) | Destination (Joomla 5) |
+|---|---|
+| `images/biblestudy/` | `images/com_proclaim/` |
+| `images/com_biblestudy/` | `images/com_proclaim/` |
+| Custom image paths used in media files | Same paths on new server |
+
+> If your media files are hosted externally (YouTube, Vimeo, SoundCloud, etc.), you only need to copy locally-stored images and thumbnails.
+
+**3. Install Proclaim 10.x on Joomla 5**
+
+Install Proclaim 10.x on your new Joomla 5 site through the Extension Manager. Complete the initial setup wizard — this creates the 10.x database schema.
+
+**4. Import the backup**
+
+1. Go to **Components → Proclaim → Administration → Backup** tab
+2. Choose **Upload File** and select your 9.x backup `.sql` file
+3. Click **Import**
+
+The restore process automatically detects the 9.x schema version and runs all necessary migrations:
+
+- Converts INI parameters to JSON format
+- Creates new tables and columns introduced in 10.x
+- Migrates scripture references to the junction table format
+- Fixes legacy media file paths (`images/biblestudy/` → `media/com_proclaim/`)
+- Populates multi-teacher junction table from legacy single teacher_id field
+- Deduplicates teacher records and generates unique aliases
+- Migrates deprecated player types to HTML5
+- Sets empty access levels to Public and empty language fields to All
+- Seeds Bible translation data for the scripture popup feature
+
+**5. Upload media files**
+
+Upload the media files you copied in step 2 to the new server:
+
+- Place images in `images/com_proclaim/` on the Joomla 5 site
+- If you had custom paths, recreate the same structure
+
+**6. Recreate site menus**
+
+Proclaim menu item view names changed between 9.x and 10.x. If you're creating menus from scratch on the new site, use the new view names:
+
+| Old 9.x View | New 10.x View | Description |
+|---|---|---|
+| `studieslist` | `cwmsermons` | Message/sermon listing |
+| `studydetails` | `cwmsermon` | Single message detail |
+| `serieslist` | `cwmseriesdisplays` | Series listing |
+| `seriesdetail` | `cwmseriesdisplay` | Single series detail |
+| `teacherlist` | `cwmteachers` | Teacher listing |
+| `teacherdisplay` | `cwmteacher` | Single teacher page |
+
+> If you migrated your Joomla 3 database instead of using backup/restore, the Upgrade Wizard automatically updates existing menu items with the new view names.
+
+**7. Update modules**
+
+Proclaim module names changed in 10.x:
+
+| Old 9.x Module | New 10.x Module |
+|---|---|
+| `mod_biblestudy` | `mod_proclaim` |
+
+If you previously used the `mod_biblestudy` module, create a new `mod_proclaim` module on your Joomla 5 site and configure it with the same settings.
+
+**8. Verify**
+
+Follow the [Post-Upgrade Checklist](#post-upgrade-checklist) below.
+
+---
+
+## What the Migration Does
+
+This section describes what happens to your data during migration, regardless of which path you use.
+
+### Parameter Format Conversion
+
+Proclaim 9.x stored component and template parameters in Joomla 3's INI format. Migration converts all parameters to JSON format used by Joomla 5+. This affects the `params` column in most tables.
+
+### Scripture Reference Migration
+
+9.x stored up to 2 scripture references as individual columns on each message (`booknumber`, `chapter_begin`, `verse_begin`, `chapter_end`, `verse_end`, and their `*2` variants). 10.x uses a junction table (`#__bsms_study_scriptures`) supporting unlimited references per message.
+
+Migration copies all existing references to the junction table. The legacy columns are preserved for backward compatibility but are no longer used for display.
+
+### Teacher Migration
+
+9.x stored a single `teacher_id` per message. 10.x supports multiple teachers per message via a junction table (`#__bsms_study_teachers`).
+
+Migration:
+1. Populates the junction table from the legacy `teacher_id` column
+2. Deduplicates teachers with identical names (keeps the lowest ID, reassigns all references)
+3. Generates unique URL-safe aliases for all teachers
+
+### Template Parameter Migration
+
+Template parameters are renamed and reformatted:
+
+- Color values: `0x` hex prefix → `#` hex prefix
+- Parameter key renames (typo corrections, prefix updates)
+- New default parameters added for features introduced in 10.x (pagination styles, view settings, etc.)
+- Media image paths updated from legacy locations
+
+### Media File Path Migration
+
+File paths in media file parameters are updated:
+
+| Old Path | New Path |
+|---|---|
+| `images/biblestudy/` | `media/com_proclaim/` |
+| `images/com_biblestudy/` | `media/com_proclaim/` |
+
+### Player Type Migration
+
+Deprecated media player types are converted to the HTML5 internal player:
+
+| Old Player | New Player |
+|---|---|
+| Player 3 (AV Plugin) | Player 1 (HTML5 Internal) |
+| Player 7 (Legacy Audio) | Player 1 (HTML5 Internal) |
+
+### Access Level and Language Defaults
+
+Records with blank access levels are set to **Public** (view level 1). Records with blank language fields are set to **All** (`*`).
+
+### Legacy Component Cleanup
+
+If upgrading via the database migration path, the installer automatically:
+
+- Removes the old `com_biblestudy` component record
+- Uninstalls legacy modules (`mod_biblestudy`, `mod_biblestudy_podcast`)
+- Uninstalls legacy plugins (`biblestudysearch`, `jbspodcast`, `jbsbackup`)
+- Updates Joomla menu items from `com_biblestudy` to `com_proclaim`
+
+---
+
+## Manual Database Operations
+
+If neither the Upgrade Wizard nor the Backup/Restore path works for your situation, you can perform the migration manually using SQL. This is an advanced procedure and requires database administration skills.
+
+### Prerequisites
+
+- phpMyAdmin or MySQL CLI access to the Joomla 5 database
+- The Joomla 3 database dump (or the `#__bsms_*` tables already imported)
+- Proclaim 10.x installed on the Joomla 5 site (creates the target schema)
+
+### Step 1: Import 9.x tables
+
+Import your Joomla 3 `#__bsms_*` tables into the Joomla 5 database. If using phpMyAdmin, import only the Proclaim tables from your database dump.
+
+### Step 2: Run schema migrations
+
+Execute the SQL migration files from `administrator/components/com_proclaim/sql/updates/mysql/` in date order. Each file is named with a date prefix (e.g., `10.1.0-20251225.sql`). These add new columns, tables, and indexes.
+
+### Step 3: Convert parameters
+
+If your 9.x data has INI-format parameters, convert them to JSON. This typically affects:
+
+- `#__bsms_admin` (component settings)
+- `#__bsms_templates` (template parameters)
+- `#__bsms_servers` (server parameters)
+- `#__bsms_mediafiles` (media file parameters)
+
+### Step 4: Fix data integrity
+
+Run the following data fixups (these match what `CwmmigrationHelper` does automatically):
+
+```sql
+-- Set empty access levels to Public (1)
+UPDATE #__bsms_studies SET access = 1 WHERE access IS NULL OR access = 0;
+UPDATE #__bsms_teachers SET access = 1 WHERE access IS NULL OR access = 0;
+-- (repeat for: series, servers, mediafiles, podcast, topics, templatecode, comments, messagetype, books)
+
+-- Set empty language to All
+UPDATE #__bsms_studies SET language = '*' WHERE language IS NULL OR language = '';
+UPDATE #__bsms_teachers SET language = '*' WHERE language IS NULL OR language = '';
+UPDATE #__bsms_series SET language = '*' WHERE language IS NULL OR language = '';
+UPDATE #__bsms_podcast SET language = '*' WHERE language IS NULL OR language = '';
+UPDATE #__bsms_topics SET language = '*' WHERE language IS NULL OR language = '';
+
+-- Populate multi-teacher junction table from legacy single teacher_id
+INSERT IGNORE INTO #__bsms_study_teachers (study_id, teacher_id, ordering)
+SELECT id, teacher_id, 1 FROM #__bsms_studies WHERE teacher_id IS NOT NULL AND teacher_id > 0;
+
+-- Migrate deprecated player types to HTML5
+UPDATE #__bsms_mediafiles
+SET params = REPLACE(params, '"player":"3"', '"player":"1"')
+WHERE params LIKE '%"player":"3"%';
+UPDATE #__bsms_mediafiles
+SET params = REPLACE(params, '"player":"7"', '"player":"1"')
+WHERE params LIKE '%"player":"7"%';
+
+-- Fix legacy media file paths in params
+UPDATE #__bsms_mediafiles
+SET params = REPLACE(params, 'images/biblestudy/', 'media/com_proclaim/')
+WHERE params LIKE '%images/biblestudy/%';
+UPDATE #__bsms_mediafiles
+SET params = REPLACE(params, 'images/com_biblestudy/', 'media/com_proclaim/')
+WHERE params LIKE '%images/com_biblestudy/%';
+```
+
+### Step 5: Rebuild assets
+
+After data migration, rebuild the Joomla ACL asset tree for Proclaim. From the Joomla admin, go to **System → Global Configuration**, save without changes — this triggers an asset rebuild. Or run the rebuild from Proclaim's Admin Center.
+
+### Step 6: Verify
+
+Check these tables exist and have data:
+
+| Table | Purpose |
+|---|---|
+| `#__bsms_studies` | Messages/sermons |
+| `#__bsms_teachers` | Teachers |
+| `#__bsms_series` | Series |
+| `#__bsms_mediafiles` | Media file records |
+| `#__bsms_servers` | Server configurations |
+| `#__bsms_templates` | Display templates |
+| `#__bsms_templatecode` | Template code files |
+| `#__bsms_topics` | Topics |
+| `#__bsms_podcast` | Podcasts |
+| `#__bsms_locations` | Locations |
+| `#__bsms_comments` | Comments |
+| `#__bsms_books` | Bible books |
+| `#__bsms_study_topics` | Message-topic associations |
+| `#__bsms_study_teachers` | Message-teacher associations |
+| `#__bsms_study_scriptures` | Message-scripture references |
+| `#__bsms_bible_translations` | Bible translation registry |
+
+---
+
+## Running Upgrade Steps Individually
+
+If the Upgrade Wizard fails at a specific step, you can run each step individually using its **Retry** button. You can also trigger each step directly via the browser URL bar (with a valid session token):
 
 ```
 index.php?option=com_proclaim&task=cwmadmin.upgradeBackupXHR&TOKEN=1
@@ -126,7 +372,22 @@ Replace `TOKEN` with the form token from the page source (`<input type="hidden" 
 
 All helpers are located in `admin/src/Helper/`.
 
-### Known migration issues
+---
+
+## Legacy Versions (before 9.x)
+
+Versions before 9.2.0 cannot be directly migrated to 10.x. The recommended path:
+
+| Starting Version | Steps |
+|---|---|
+| **9.0.x – 9.1.x** | Update to 9.2.8 on Joomla 3 first, then follow this guide |
+| **7.0.x – 8.x** | Install Proclaim 9.2.8 on Joomla 3, run its built-in migration, then follow this guide |
+| **6.0.8 – 6.2.x** | Install Proclaim 9.2.8 on Joomla 3 (handles 6.0.8+ automatically), then follow this guide |
+| **6.0.x and earlier** | Schema too different — no automated path. Manual SQL export/transform required. |
+
+---
+
+## Known Migration Issues
 
 **9.x version too old**
 
@@ -144,18 +405,28 @@ These are warnings, not errors. The data step logs sub-step results and continue
 
 The backup writes to `administrator/components/com_proclaim/backups/`. Ensure this directory is writable. If it is not, either fix permissions or skip the backup step (not recommended) — the Upgrade Wizard will still proceed.
 
+**Large database timeout**
+
+If migration times out on large databases (1000+ messages), increase PHP's `max_execution_time` to at least 300 seconds. The backup/restore path handles large datasets better than the wizard because the SQL import runs directly against the database.
+
+**Images not displaying after migration**
+
+Ensure media files were copied to the correct location (`images/com_proclaim/` on the Joomla 5 site). The migration updates path references in the database, but the actual files must be moved manually.
+
 ---
 
 ## Post-Upgrade Checklist
 
-- [ ] Wizard completed all 6 steps with "Done" badges
-- [ ] Image Migration run from the Image Tools tab
+- [ ] Wizard completed all 6 steps with "Done" badges (or backup/restore completed successfully)
+- [ ] Image Migration run from the Image Tools tab (if using wizard path)
+- [ ] Media files copied to `images/com_proclaim/` (if using backup/restore path)
 - [ ] All templates reviewed in the template editor
 - [ ] Frontend sermon listing loads correctly
 - [ ] Frontend message detail page loads correctly
 - [ ] Teachers and series pages load correctly
 - [ ] mod_proclaim module displays correctly (if used)
 - [ ] Analytics tab shows play/view counts as expected
+- [ ] Menu items point to correct views
 
 ---
 
