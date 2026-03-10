@@ -60,7 +60,7 @@ For detailed 10.1.0 implementation notes, see [What's New v10.1](What's-New-v10.
 - [x] Add print-friendly versions of study content *(10.1)*
 - [x] Archived messages display on frontend *(10.1)*
 - [x] Fix frontend HTML rendering issues *(10.1)*
-- [ ] Enhance YouTube module with live stream countdown and mini-player *(mod_proclaim_youtube: countdown timer, scheduled date display, notify-me button via Notification API, PiP mini-player via IntersectionObserver — data already available from `CWMAddonYoutube::fetchLiveVideos()`)*
+- [x] Enhance YouTube module with live stream countdown and mini-player *(10.1)*
 
 ## 3. Media Handling Enhancements
 
