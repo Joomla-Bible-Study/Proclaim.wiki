@@ -180,7 +180,7 @@ For detailed 10.1.0 implementation notes, see [What's New v10.1](What's-New-v10.
 
 ### 8.2 Developer Resources
 - [x] Document code architecture and patterns *(10.1)*
-- [ ] Create plugin development guide
+- ~~Create plugin development guide~~ *(No public plugin API — internal addon system, not needed)*
 - [x] Add inline code documentation *(10.2 — verified 100% PHPDoc coverage on all public/protected methods)*
 - [x] Develop contribution guidelines *(10.1)*
 - [ ] Create example extensions
