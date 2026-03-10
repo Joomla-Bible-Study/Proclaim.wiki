@@ -203,7 +203,7 @@ For detailed 10.1.0 implementation notes, see [What's New v10.1](What's-New-v10.
 - [x] Implement caching for admin dashboard data *(10.1)*
 - [x] Optimize database queries for admin operations *(10.1)*
 - [x] Add pagination for large data sets *(10.1)*
-- [ ] Implement asynchronous processing for time-consuming tasks
+- [x] Implement asynchronous processing for time-consuming tasks *(10.2 — PR #1140: chunked export, async post-restore steps)*
 - [ ] Optimize media processing operations
 - [ ] Implement database query logging and optimization
 
