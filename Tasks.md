@@ -181,7 +181,7 @@ For detailed 10.1.0 implementation notes, see [What's New v10.1](What's-New-v10.
 ### 8.2 Developer Resources
 - [x] Document code architecture and patterns *(10.1)*
 - [ ] Create plugin development guide
-- [ ] Add inline code documentation *(Partial — PHPDoc blocks on main classes, some gaps)*
+- [x] Add inline code documentation *(10.2 — verified 100% PHPDoc coverage on all public/protected methods)*
 - [x] Develop contribution guidelines *(10.1)*
 - [ ] Create example extensions
 - [x] Document database schema *(10.1)*
