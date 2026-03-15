@@ -17,11 +17,12 @@ For specific actionable tasks, see [Tasks](Tasks).
 - Podcasting functionality
 
 ### Areas for Improvement
-- Modernization for full Joomla 5.1+ compatibility
-- User interface enhancements for improved usability
-- Performance optimization for media handling
-- Security hardening
-- Documentation and onboarding experience
+- ~~Modernization for full Joomla 5/6 compatibility~~ *(Complete — v10.1/10.2)*
+- ~~User interface enhancements~~ *(Complete — Layout Editor, dark mode, responsive, accessibility)*
+- ~~Performance optimization for media handling~~ *(Complete — caching, query optimization, lazy loading)*
+- ~~Security hardening~~ *(Complete — CSP, CSRF, XSS, SQL injection prevention, CodeQL clean)*
+- RESTful API for external integrations (scaffolded, not yet shipped)
+- Documentation and onboarding experience (ongoing)
 
 ## Improvement Areas
 

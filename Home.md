@@ -4,17 +4,19 @@
 
 | Branch | Version | Release Date | Joomla | PHP |
 |--------|---------|--------------|--------|-----|
-| Main | 10.1.0 | Mar 9, 2026 | 5.1+ | 8.3.0+ |
-| Development | 10.2.x | - | 5.1+ | 8.3.0+ |
+| Main | 10.2.0 | Mar 15, 2026 | 5.1+ / 6.0 | 8.3.0+ |
+| Development | 10.3.x | - | 5.1+ / 6.0 | 8.3.0+ |
 
 ### Features
 
 - **Content Management** - Organize studies by series, teachers, locations, and topics
-- **Media Support** - Audio playback, YouTube embedding, video integration
-- **Podcasting** - Built-in podcast feed generation
-- **Social Sharing** - Share studies on social media platforms
-- **Customizable Templates** - Flexible template system for custom displays
-- **Custom HTML Pages** - Create your own display pages
+- **Media Support** - Audio playback, YouTube/Vimeo/Wistia embedding, video chapters, interactive transcripts
+- **Podcasting** - Built-in podcast feed generation with multi-platform links
+- **Social Sharing** - Share studies on social media with GDPR-compliant local option
+- **Customizable Templates** - Visual drag-and-drop Layout Editor for custom displays
+- **Multi-Campus** - Location-based content isolation for multi-site installations
+- **Analytics** - Play/download tracking with drill-down dashboard and printable reports
+- **AI Assist** - Topic suggestion, description generation, and chapter timestamps
 
 ### Quick Start
 
@@ -52,7 +54,8 @@ See [Development Setup](Setting-up-your-development-environment) for full detail
 
 | Document | Description |
 |----------|-------------|
-| [What's New v10.1](What's-New-v10.1) | New features and improvements in version 10.1 |
+| [What's New v10.2](What's-New-v10.2) | Chapters, subtitles, transcripts, YouTube OAuth, Google Drive addon |
+| [What's New v10.1](What's-New-v10.1) | Layout Editor, multi-campus, analytics, CSV import, scripture redesign |
 | [Upgrading from 9.x](Upgrading-From-9x) | Step-by-step guide for migrating from Proclaim 9.x to 10.x |
 | [B/C Breaks in 10.1](Backward-Compatibility-Breaks-10.1) | Backward compatibility breaks from 10.0.x to 10.1.0 |
 | [Multi-Campus Admin Guide](Multi-Campus-Admin-Guide) | Set up and manage location-based campus separation |
