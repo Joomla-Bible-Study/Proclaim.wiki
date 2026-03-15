@@ -205,7 +205,7 @@ For detailed 10.1.0 implementation notes, see [What's New v10.1](What's-New-v10.
 - [x] Add pagination for large data sets *(10.1)*
 - [x] Implement asynchronous processing for time-consuming tasks *(10.2 — PR #1140: chunked export, async post-restore steps)*
 - [x] Optimize media processing operations *(10.2 — PR #1141: skip redundant API calls, HEAD timeouts, streaming platform skip, per-request cache)*
-- [ ] Implement database query logging and optimization
+- [x] Implement database query logging and optimization *(10.2 — Joomla's built-in debug plugin handles query logging; audited all queries: added SQL LIMIT to 7 landing page queries, narrowed SELECT * in getOtherlinks, capped chapter fallback query. Multi-join queries already optimized with scalar subqueries and batch loading.)*
 
 ## 10. Migration and Legacy Support
 
