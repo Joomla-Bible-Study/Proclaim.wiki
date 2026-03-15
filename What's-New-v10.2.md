@@ -56,6 +56,20 @@ A new server addon for Google Drive enables embedding documents, spreadsheets, a
 
 **Setup:** Create a new Server, choose "Google Drive" as the type. No configuration needed — just start creating media files with Google Drive URLs.
 
+### Interactive Transcripts *(PR #1148)*
+
+Media files with VTT/SRT subtitle tracks now automatically display an interactive transcript panel below the player:
+
+- **Scrollable transcript** — each VTT cue rendered as a clickable line with timestamp
+- **Click-to-seek** — clicking any line seeks the player to that timestamp (HTML5 audio/video and YouTube iframes)
+- **Active cue highlighting** — current cue highlighted during playback with auto-scroll
+- **Search/filter** — text input filters transcript lines with match highlighting
+- **Dark mode aware** — uses Bootstrap 5.3 theme variables throughout
+- **Print friendly** — full transcript shown without scroll constraints
+- **Caption file cleanup** — locally stored VTT files automatically deleted when the media record is deleted
+
+No configuration needed — if a media file has a subtitle track, the transcript panel appears automatically on the sermon detail page.
+
 ### Chunked Export/Import *(PR #1140)*
 
 Large database backup/restore operations now use chunked processing with async post-restore steps, preventing timeout failures on big installations.
@@ -154,7 +168,7 @@ Settings modal is now driven by XML schema — adding a new per-element setting 
 ## Testing
 
 - **523 PHPUnit tests** (1,149 assertions) — all pass
-- **231 Jest tests** (17 suites) — includes 45 new tests for chapters, VTT upload, AI assist, and YouTube tracks
+- **246 Jest tests** (18 suites) — includes 45 new tests for chapters, VTT upload, AI assist, YouTube tracks, plus 15 for interactive transcripts
 - **PHP CS Fixer**: 0 issues across 376 files
 - **PHP syntax**: 1,245 files clean
 - **Code quality scan**: Full 4-area scan (admin PHP, site PHP, JS, modules/plugins) — zero critical issues
@@ -182,6 +196,7 @@ Settings modal is now driven by XML schema — adding a new per-element setting 
 - `cwm-player-chapters.es6.js` — Chapter list rendering and seek handling
 - `cwm-vtt-upload.es6.js` — VTT file upload handler
 - `cwm-youtube-tracks.es6.js` — YouTube chapter import and caption download
+- `cwm-transcript.es6.js` — Interactive transcript panel with VTT parsing, seek, search, and active cue sync
 
 ### Addon API
 - `supportsChapters()` / `supportsCaptions()` — Override in addon classes to enable platform-specific chapter/caption features
