@@ -75,11 +75,11 @@ For detailed 10.1.0 implementation notes, see [What's New v10.1](What's-New-v10.
 - ~~Implement audio waveform visualization~~ *(Low ROI — requires FFmpeg backend + waveform library; niche benefit for self-hosted audio only)*
 
 ### 3.2 Storage and Delivery
-- [ ] Add support for CDN integration
-- [ ] Implement cloud storage options (AWS S3, Google Cloud Storage)
-- [ ] Add adaptive bitrate streaming for video
-- [ ] Implement better caching mechanisms for media files
-- [ ] Add bandwidth management options
+- ~~Add support for CDN integration~~ *(Outside scope — Cloudflare/server-level proxies handle this; platform addons already use their own CDNs)*
+- ~~Implement cloud storage options (AWS S3, Google Cloud Storage)~~ *(Outside scope — churches should use platform addons (YouTube, Vimeo, SoundCloud) or hosting provider storage; S3 SDK adds heavy maintenance for niche benefit)*
+- ~~Add adaptive bitrate streaming for video~~ *(Outside scope — YouTube/Vimeo/Wistia handle this natively; self-hosted ABR requires FFmpeg transcoding infrastructure)*
+- [x] Implement better caching mechanisms for media files *(10.1/10.2 — multi-level caching: Cwmstats 15min TTL, dropdowns 1hr TTL, user-aware cache keys, query caching, YouTube quota file cache)*
+- ~~Add bandwidth management options~~ *(Outside scope — hosting/CDN concern, not controllable from a CMS component)*
 - [x] Optimize media file organization and structure *(10.1)*
 - [x] Implement media backup and recovery solutions *(10.1)*
 
