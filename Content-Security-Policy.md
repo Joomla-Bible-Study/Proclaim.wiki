@@ -211,12 +211,47 @@ Akeeba Admin Tools provides per-directive fields. Add the domains from the [Quic
 'self' data:
 ```
 
-### Important Akeeba Notes
+### Important: Akeeba Admin Tools + Joomla HTTP Headers Conflicts
 
-- **Don't use both**: If Akeeba Admin Tools manages CSP, disable Proclaim's built-in CSP (`Enable CSP = No`) to avoid duplicate/conflicting headers.
-- **Report-Only mode**: Akeeba supports `Content-Security-Policy-Report-Only` — use this first to test without blocking resources. Check the browser console for violations before enforcing.
-- **`.htaccess Maker`**: If you use Akeeba's `.htaccess Maker` feature, CSP headers set there may override the WAF settings. Use one method, not both.
-- **Admin panel**: Akeeba's CSP applies site-wide by default. Proclaim's admin panel (backend) also needs `connect-src` whitelisting for AI generation and platform API sync features. Make sure your Akeeba rules don't block admin-side API calls.
+If you're using **Joomla's built-in HTTP Headers plugin** (recommended for J5+) to manage CSP, you **must** disable the overlapping settings in Akeeba Admin Tools' `.htaccess Maker` to avoid duplicate headers.
+
+#### Confirmed Conflicts — Disable These in Admin Tools
+
+| Admin Tools `.htaccess Maker` Setting | Header It Sends | Action |
+|---|---|---|
+| **Protect against clickjacking** | `X-Frame-Options` | Set to **No** |
+| **Referrer Policy** | `Referrer-Policy` | Set to **"Do not set any policy"** |
+| **HSTS Header** | `Strict-Transport-Security` | Set to **None** (if Joomla plugin has HSTS on) |
+| **Custom .htaccess code sections** | Any manual `Header set` lines | **Audit** — remove any CSP lines |
+| **Disable client-side risky behavior** | `Content-Security-Policy` on static files | **Evaluate** — safe to disable during initial setup |
+
+**1. Protect Against Clickjacking** (`.htaccess Maker` → *System Configuration*)
+This appends an `X-Frame-Options` header. The Joomla HTTP Headers plugin already sends this (enabled by default), and the modern `frame-ancestors` CSP directive supersedes it. Set to **No** to avoid duplicates.
+
+**2. Referrer Policy** (`.htaccess Maker` → *Optimisation and Utility*)
+The Joomla HTTP Headers plugin sets `Referrer-Policy: strict-origin-when-cross-origin` by default. If Admin Tools also sets this, you get duplicate headers. Set to **"Do not set any policy"**.
+
+**3. HSTS Header** (`.htaccess Maker` → *Optimisation and Utility*)
+Admin Tools offers **None**, **Basic** (1 year), or **For HSTS Preload** (includes `includeSubDomains` and `preload` — irreversible for a year). The Joomla plugin also has an HSTS toggle. Pick **one source only**. If using Joomla's plugin, set Admin Tools to **None**.
+
+**4. Custom .htaccess Code Sections** (`.htaccess Maker` → *Custom rules at top/bottom*)
+Check for manually added `Header set Content-Security-Policy` lines. These are easy to forget and will conflict. Remove them and click **"Save and create .htaccess"**.
+
+**5. Disable Client-Side Risky Behavior** (`.htaccess Maker` → *System Configuration*)
+This adds `Content-Security-Policy: script-src 'none'` to **static media files** (under `/media`), not to Joomla page responses. It won't directly conflict with page-level CSP, but can break extensions that load inline JS from media files (like TinyMCE plugins). Set to **No** during initial CSP setup.
+
+#### After Making Changes
+
+1. Click **"Save and create .htaccess"** in Admin Tools to regenerate the file
+2. Open `Chrome DevTools → Network → [any page] → Response Headers`
+3. Confirm you see only **one** copy of each security header
+4. If Proclaim's built-in CSP is also enabled, disable it (`Enable CSP = No`) — use only one CSP source
+
+#### General Akeeba Notes
+
+- **Report-Only mode**: Test with `Content-Security-Policy-Report-Only` first to log violations without blocking resources
+- **Admin panel**: Akeeba's CSP applies site-wide. Proclaim's admin backend also needs `connect-src` whitelisting for AI generation and platform API sync. Make sure rules don't block admin-side API calls
+- **Pick one method**: Don't mix Akeeba WAF CSP, Akeeba `.htaccess Maker` CSP, Joomla HTTP Headers plugin, and Proclaim's built-in CSP. Use only one
 
 ---
 
