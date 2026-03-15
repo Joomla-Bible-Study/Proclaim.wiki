@@ -50,6 +50,7 @@ Fields below the Server dropdown change based on the selected addon:
 | **SoundCloud** | Audio track URL |
 | **Resi** | OAuth-authenticated stream or VOD |
 | **Direct Link** | Full URL to media resource, MIME type |
+| **Google Drive** | Google Drive file URL (Docs, Sheets, Slides, generic files) |
 | **Embed Code** | Raw HTML embed code |
 | **Article** | Joomla article reference |
 | **VirtueMart** | VirtueMart product reference |
@@ -72,6 +73,20 @@ Server-addon-specific display and player settings:
 | **Popup** | Open media in a popup window |
 | **Autostart** | Begin playing automatically |
 
+### Chapters & Tracks Tab *(10.2.0+)*
+
+| Field | Description |
+|-------|-------------|
+| **Chapters** | Repeatable subform for chapter markers. Each row has **Time** (H:MM:SS or MM:SS) and **Title**. Chapters render as a clickable list below the player on the frontend. |
+| **Subtitle Tracks** | Repeatable subform for VTT/SRT caption files. Each row has **Label**, **Language Code** (RFC 5646, e.g. "en"), **VTT File URL** (upload or external), and **Kind** (Captions or Subtitles). |
+| **Platform Import** | When the media file's server supports it, buttons appear to **Import Chapters** or **Download Captions** from the platform (e.g., YouTube). |
+
+**Frontend behavior:**
+- Chapters render as clickable buttons below the player; clicking seeks to that timestamp
+- Active chapter is highlighted during playback
+- Subtitle tracks are added as `<track>` elements on HTML5 video/audio for native browser captions
+- If a subtitle track is available, an **interactive transcript** panel renders below the player with click-to-seek, active cue highlighting, and search/filter
+
 ### Publishing Tab
 
 Created Date, Created By, Modified Date, Modified By.
@@ -87,6 +102,9 @@ Per-item access control for Delete, Edit, Edit State.
 - For Vimeo, paste the video URL and metadata is fetched automatically via oEmbed.
 - A single media file can belong to multiple podcasts via the multi-select field.
 - The Access level on a media file is separate from its parent message -- both must allow access.
+- **Chapters** use the `0:00 Label` format recognized by YouTube, Vimeo, and most platforms for automatic chapter markers.
+- **Subtitle tracks** support `.vtt` (WebVTT) and `.srt` formats. Upload via the Browse button or enter an external URL.
+- When a media file is deleted, locally stored VTT caption files are automatically cleaned up from disk.
 
 ## Related
 
