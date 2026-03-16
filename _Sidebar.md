@@ -17,6 +17,7 @@
 ### Development
 - [[Setting-up-your-development-environment]]
 - [[Standards and Conventions]]
+- [[Contributing-Workflow]]
 - [[Database-Schema]]
 - [[Location-API-Reference]]
 - [[Backward-Compatibility-Breaks-10.1]]

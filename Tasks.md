@@ -42,6 +42,7 @@ For detailed 10.1.0 implementation notes, see [What's New v10.1](What's-New-v10.
 - [x] Improve media file server selection UX *(10.1)*
 - [x] Improve media file creation UX *(10.1)*
 - [ ] Add guided New Message Wizard for step-by-step sermon creation (title → teacher → series → scripture → media → description)
+- [ ] Redesign landing page with 3 selectable styles (Card Grid, Hero Sections, Dashboard) and data/presentation separation *(10.3 — [#1156](https://github.com/Joomla-Bible-Study/Proclaim/issues/1156), branch: `feature/landing-page-styles`)*
 - [ ] Improve multiple teachers subform UX with search/autocomplete instead of dropdown-per-row
 - [x] Enhance form validation with clear error messages *(10.1)*
 - [x] Implement drag-and-drop functionality for template layout *(10.1)*
