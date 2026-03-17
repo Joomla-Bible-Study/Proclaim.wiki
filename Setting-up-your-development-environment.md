@@ -30,7 +30,18 @@ composer install --dev
 npm install
 ```
 
-This will automatically create `build.properties` from the template if it doesn't exist.
+This will automatically:
+- Create `build.properties` from the template if it doesn't exist
+- Clone [joomla-cms](https://github.com/joomla/joomla-cms) as a sibling directory (`--depth 1` shallow clone, ~500MB)
+- Install Composer dependencies inside the joomla-cms clone
+
+The joomla-cms clone provides real Joomla CMS classes for unit testing. Tests validate against actual Joomla signatures instead of stubs, catching compatibility issues between Joomla versions automatically.
+
+> **Disk space:** Total development environment is approximately 1.5GB (Proclaim ~930MB + joomla-cms ~530MB).
+> The joomla-cms clone is a one-time download.
+>
+> **Custom location:** If you already have a joomla-cms clone elsewhere, set `builder.joomla_dir` in
+> `build.properties` to its path before running `composer install`.
 
 ### 3. Run the Setup Wizard
 
