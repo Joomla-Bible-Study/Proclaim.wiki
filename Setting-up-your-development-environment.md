@@ -42,6 +42,12 @@ The joomla-cms clone provides real Joomla CMS classes for unit testing. Tests va
 >
 > **Custom location:** If you already have a joomla-cms clone elsewhere, set `builder.joomla_dir` in
 > `build.properties` to its path before running `composer install`.
+>
+> **About the shallow clone:** The joomla-cms repo is cloned with `--depth 1`, which downloads only
+> the latest commit (~50MB) instead of the full git history (~378MB). This is all we need — the clone
+> is only used for autoloading Joomla CMS classes during testing, not for Joomla development.
+> If you ever need full history (e.g., to bisect a Joomla issue), run `git fetch --unshallow` inside
+> the joomla-cms directory.
 
 ### 3. Run the Setup Wizard
 
