@@ -37,8 +37,8 @@ This will automatically:
 
 The joomla-cms clone provides real Joomla CMS classes for unit testing. Tests validate against actual Joomla signatures instead of stubs, catching compatibility issues between Joomla versions automatically.
 
-> **Disk space:** Total development environment is approximately 1.5GB (Proclaim ~930MB + joomla-cms ~530MB).
-> The joomla-cms clone is a one-time download.
+> **Disk space:** The joomla-cms clone is a one-time shallow download (~50MB) plus its Composer
+> dependencies (~96MB). Total development environment is approximately 1GB excluding git history.
 >
 > **Custom location:** If you already have a joomla-cms clone elsewhere, set `builder.joomla_dir` in
 > `build.properties` to its path before running `composer install`.
