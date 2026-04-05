@@ -128,6 +128,66 @@ The response includes pagination metadata and navigation links:
 }
 ```
 
+## Filtering
+
+List endpoints support query parameter filtering via `?filter[field]=value`. All filter values are sanitized server-side.
+
+### Sermons
+
+```
+?filter[search]=keyword          Search in title/alias
+?filter[teacher]=5               Sermons by teacher ID
+?filter[series]=3                Sermons in series ID
+?filter[messagetype]=1           Filter by message type ID
+?filter[location]=2              Filter by location ID
+?filter[year]=2026               Filter by study year
+?filter[language]=en-GB          Filter by language
+```
+
+### Teachers
+
+```
+?filter[search]=keyword          Search in name/alias
+?filter[language]=en-GB          Filter by language
+```
+
+### Series
+
+```
+?filter[search]=keyword          Search in title/alias
+?filter[location]=1              Filter by location ID
+?filter[language]=en-GB          Filter by language
+```
+
+### Podcasts
+
+```
+?filter[search]=keyword          Search in title/description
+?filter[location]=1              Filter by location ID
+?filter[language]=en-GB          Filter by language
+```
+
+### Media Files
+
+```
+?filter[search]=keyword          Search in study title
+?filter[study_id]=42             Media files for a specific sermon
+?filter[language]=en-GB          Filter by language
+```
+
+### Combining Filters
+
+Filters can be combined with pagination:
+
+```bash
+curl -H "Authorization: Bearer TOKEN" \
+     "https://example.com/api/index.php/v1/proclaim/sermons?filter[series]=3&filter[year]=2026&page[limit]=10"
+```
+
+## CORS
+
+Cross-Origin Resource Sharing is built into Joomla's API application. Enable it in **System > Global Configuration > API > CORS**. No Proclaim-specific configuration is needed.
+
 ## Response Format
 
 All responses follow the [JSON:API 1.0](https://jsonapi.org/format/) specification with content type `application/vnd.api+json`.
