@@ -1,6 +1,6 @@
 # REST API
 
-Proclaim includes a read-only REST API built on Joomla's Web Services framework. It serves content in [JSON:API](https://jsonapi.org/) format at `/api/index.php/v1/proclaim/`.
+Proclaim includes a REST API built on Joomla's Web Services framework. It serves content in [JSON:API](https://jsonapi.org/) format at `/api/index.php/v1/proclaim/`.
 
 ## Access Control
 
@@ -9,8 +9,10 @@ The API has three modes, configured in **Proclaim > Administration > REST API Se
 | Mode | Description |
 |------|-------------|
 | **Disabled** | No routes registered. API returns 404. |
-| **Public** | Read-only, no authentication required. |
-| **API Key Required** (default) | Requires a Joomla API token via `Authorization: Bearer {token}` header. |
+| **Public** | Read endpoints open, write endpoints still require API key. |
+| **API Key Required** (default) | All operations require a Joomla API token via `Authorization: Bearer {token}` header. |
+
+> **Note:** Write operations (POST, PATCH, DELETE) **always require an API key**, even when reads are set to Public.
 
 ### Generating an API Token
 
@@ -25,7 +27,7 @@ curl -H "Authorization: Bearer YOUR_TOKEN" \
 
 ## Endpoints
 
-All endpoints are **read-only** (GET). Only published and archived items are returned; unpublished and trashed items are excluded.
+All resources support full CRUD. GET requests return only published and archived items (unpublished and trashed are excluded). Write operations require an API key and appropriate ACL permissions.
 
 ### Sermons (Messages)
 
@@ -33,6 +35,9 @@ All endpoints are **read-only** (GET). Only published and archived items are ret
 |--------|-----|-------------|
 | GET | `/api/index.php/v1/proclaim/sermons` | List all sermons |
 | GET | `/api/index.php/v1/proclaim/sermons/{id}` | Get a single sermon |
+| POST | `/api/index.php/v1/proclaim/sermons` | Create a sermon |
+| PATCH | `/api/index.php/v1/proclaim/sermons/{id}` | Update a sermon |
+| DELETE | `/api/index.php/v1/proclaim/sermons/{id}` | Delete a sermon |
 
 **List fields:** `id`, `studytitle`, `alias`, `studydate`, `studyintro`, `series_id`, `access`, `published`, `hits`
 
@@ -44,6 +49,9 @@ All endpoints are **read-only** (GET). Only published and archived items are ret
 |--------|-----|-------------|
 | GET | `/api/index.php/v1/proclaim/teachers` | List all teachers |
 | GET | `/api/index.php/v1/proclaim/teachers/{id}` | Get a single teacher |
+| POST | `/api/index.php/v1/proclaim/teachers` | Create a teacher |
+| PATCH | `/api/index.php/v1/proclaim/teachers/{id}` | Update a teacher |
+| DELETE | `/api/index.php/v1/proclaim/teachers/{id}` | Delete a teacher |
 
 **List fields:** `id`, `teachername`, `alias`, `title`, `image`, `short`, `access`, `published`
 
@@ -55,6 +63,9 @@ All endpoints are **read-only** (GET). Only published and archived items are ret
 |--------|-----|-------------|
 | GET | `/api/index.php/v1/proclaim/series` | List all series |
 | GET | `/api/index.php/v1/proclaim/series/{id}` | Get a single series |
+| POST | `/api/index.php/v1/proclaim/series` | Create a series |
+| PATCH | `/api/index.php/v1/proclaim/series/{id}` | Update a series |
+| DELETE | `/api/index.php/v1/proclaim/series/{id}` | Delete a series |
 
 **List fields:** `id`, `series_text`, `alias`, `description`, `series_thumbnail`, `teacher_id`, `access`, `published`
 
@@ -66,6 +77,9 @@ All endpoints are **read-only** (GET). Only published and archived items are ret
 |--------|-----|-------------|
 | GET | `/api/index.php/v1/proclaim/podcasts` | List all podcasts |
 | GET | `/api/index.php/v1/proclaim/podcasts/{id}` | Get a single podcast |
+| POST | `/api/index.php/v1/proclaim/podcasts` | Create a podcast |
+| PATCH | `/api/index.php/v1/proclaim/podcasts/{id}` | Update a podcast |
+| DELETE | `/api/index.php/v1/proclaim/podcasts/{id}` | Delete a podcast |
 
 **List fields:** `id`, `title`, `alias`, `description`, `podcast_image`, `language`, `access`, `published`
 
@@ -77,6 +91,9 @@ All endpoints are **read-only** (GET). Only published and archived items are ret
 |--------|-----|-------------|
 | GET | `/api/index.php/v1/proclaim/media` | List all media files |
 | GET | `/api/index.php/v1/proclaim/media/{id}` | Get a single media file |
+| POST | `/api/index.php/v1/proclaim/media` | Create a media file |
+| PATCH | `/api/index.php/v1/proclaim/media/{id}` | Update a media file |
+| DELETE | `/api/index.php/v1/proclaim/media/{id}` | Delete a media file |
 
 **List fields:** `id`, `study_id`, `server_id`, `server_name`, `studytitle`, `createdate`, `plays`, `downloads`, `access`, `published`
 
@@ -174,9 +191,90 @@ All responses follow the [JSON:API 1.0](https://jsonapi.org/format/) specificati
 
 | Status | Meaning |
 |--------|---------|
-| 401 | Missing or invalid API token (when API Key mode is enabled) |
-| 403 | Authenticated but not authorized |
+| 201 | Resource created (POST) |
+| 204 | Resource deleted (DELETE) |
+| 401 | Missing or invalid API token |
+| 403 | Authenticated but not authorized (missing ACL permission) |
 | 404 | Resource not found, or API is disabled |
+
+## Writing Data
+
+Write operations send JSON in the request body. The `Content-Type` header must be `application/json`.
+
+### ACL Permissions
+
+Joomla ACL controls who can write:
+
+| Operation | Permission Required |
+|-----------|-------------------|
+| POST (create) | `core.create` on `com_proclaim` |
+| PATCH (update) | `core.edit` on `com_proclaim` |
+| DELETE | `core.delete` on `com_proclaim` |
+
+### Creating a Sermon
+
+```bash
+curl -X POST \
+     -H "Authorization: Bearer TOKEN" \
+     -H "Content-Type: application/json" \
+     -d '{
+       "studytitle": "The Sermon on the Mount",
+       "studydate": "2026-04-01 10:00:00",
+       "published": 1,
+       "studyintro": "<p>Introduction text</p>",
+       "studytext": "<p>Full sermon content</p>",
+       "series_id": 5,
+       "messagetype": 1,
+       "location_id": 2,
+       "scriptures": [
+         {"reference_text": "John 3:16", "bible_version": "ESV"},
+         {"reference_text": "Romans 8:28", "bible_version": "NIV"}
+       ],
+       "teachers": [
+         {"teacher_id": 3}
+       ]
+     }' \
+     https://example.com/api/index.php/v1/proclaim/sermons
+```
+
+**Required fields:** `studytitle`, `studydate`
+
+### Updating a Sermon (PATCH)
+
+Only send the fields you want to change:
+
+```bash
+curl -X PATCH \
+     -H "Authorization: Bearer TOKEN" \
+     -H "Content-Type: application/json" \
+     -d '{"studytitle": "Updated Title", "published": 2}' \
+     https://example.com/api/index.php/v1/proclaim/sermons/42
+```
+
+### Deleting a Resource
+
+```bash
+curl -X DELETE \
+     -H "Authorization: Bearer TOKEN" \
+     https://example.com/api/index.php/v1/proclaim/sermons/42
+```
+
+Returns HTTP 204 (No Content) on success.
+
+### Creating a Teacher
+
+```bash
+curl -X POST \
+     -H "Authorization: Bearer TOKEN" \
+     -H "Content-Type: application/json" \
+     -d '{
+       "teachername": "Pastor Smith",
+       "title": "Senior Pastor",
+       "short": "<p>Brief bio</p>",
+       "published": 1
+     }' \
+     https://example.com/api/index.php/v1/proclaim/teachers
+```
 
 ## Foreign Keys
 
