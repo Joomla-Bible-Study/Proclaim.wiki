@@ -18,6 +18,7 @@
 - [[Setting-up-your-development-environment]]
 - [[Standards and Conventions]]
 - [[Contributing-Workflow]]
+- [[REST API|REST-API]]
 - [[Database-Schema]]
 - [[Location-API-Reference]]
 - [[Backward-Compatibility-Breaks-10.1]]
