@@ -20,6 +20,7 @@ For detailed 10.1.0 implementation notes, see [What's New v10.1](What's-New-v10.
 - [x] Implement dependency injection where appropriate to improve testability *(10.1)*
 - [x] Reduce technical debt by eliminating redundant or duplicate code *(10.1)*
 - [x] Joomla 6 compatibility updates *(10.1/10.2 — all deprecated APIs removed, PSR-7 HTTP, DatabaseInterface, modern session/identity, SubscriberInterface plugin. Audited 10.2: no remaining J6 incompatibilities found)*
+- [x] Dependency maintenance — drop unused runtime deps (php-diff, phar-stream-wrapper), upgrade phan v6 and intl-tel-input v29, patch/minor composer bumps *(10.3.3 — PR #1258)*
 
 ### 1.2 Database Optimization
 - [x] Review and optimize database schema for performance *(10.1)*
