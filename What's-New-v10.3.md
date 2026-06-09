@@ -1,8 +1,61 @@
 # What's New in Proclaim 10.3
 
-**In Development** — Debug mode expansion, ordering fixes, error logging improvements.
+**Released May 1, 2026** — Schema.org structured data, Setup Wizard, REST API with full CRUD, multi-campus access controls, expanded debug mode, and a wave of save-path fixes.
+
+> **10.3.1** *(May 1, 2026)* — same-day hotfix. The standalone `com_proclaim-10.3.0.zip` left admins on a fatal *"Class CWM\Library\Scripture\Helper\ScriptureHelper not found"* when `lib_cwmscripture` wasn't pre-installed, and even installing via `pkg_proclaim-10.3.0.zip` hit the same error because the runtime PSR-4 autoloader was initialised before the just-installed library's namespace was registered. 10.3.1 fixes the autoloader race in `proclaim.script.php` preflight (manually registers the library namespace if its files are on disk) and falls back to a clear error message instead of a fatal when the library is genuinely missing. Also: `composer release` now ships `pkg_proclaim-VERSION.zip` alongside the standalone, and the release script no longer trips on `tag.gpgsign = true`. **Use `pkg_proclaim-10.3.1.zip`.**
 
 For the previous release, see [What's New v10.2](What's-New-v10.2).
+
+---
+
+## Highlights
+
+### Schema.org Structured Data *(PR #1171)*
+
+Sermons, teachers, and series now emit JSON-LD on the frontend so search engines and aggregators can index them as first-class entities. An admin Schema tab on each edit form auto-fills from item data, lets you customize per-record overrides, and falls back gracefully when fields are blank. A site-wide *Reset Schema* action regenerates the cached schema row from current data when teachers/series/etc. change.
+
+### Setup Wizard *(PR #1196, #1205)*
+
+A guided first-run experience replaces the cold-start "find every setting" problem. Pick a style (Simple Service, Full Media Ministry, or Multi-Campus), answer five short steps about your ministry, and the wizard applies a tailored configuration preset — frontend layout, podcast defaults, media options, and access rules.
+
+### REST API with Full CRUD *(PR #1204)*
+
+Sermons, teachers, series, media files, and podcasts are exposed via Joomla's webservices API with full GET/POST/PATCH/DELETE coverage. Three access tiers controlled in admin settings: disabled (403 everything), public read-only, or API-key required (Joomla user API tokens). Designed to enable custom church-management integrations without writing PHP.
+
+### Multi-Campus Access Controls *(extends 10.1)*
+
+Content can be filtered by campus location with a view-level security check, so members at one campus see their own content even when teachers, sermons, or series live in a shared catalog. Pairs with the Setup Wizard's Multi-Campus style preset.
+
+### Unlimited Social/Web Links per Teacher
+
+The legacy fixed link slots (Facebook, Twitter, blog, link1–3) gave way to a flexible subform supporting 42 platform types with FA6 brand icons — including church-specific platforms (Subsplash, Church Center, Faithlife) and audio/video destinations (Spotify, Apple Podcasts, Amazon Music). Auto-prepends `https://` where missing; preserves legacy data and stays backward-compatible on the frontend.
+
+### International Phone Input
+
+Teacher phone numbers now use the `intl-tel-input` library: country picker with flags, auto-formatting as you type, validation, and dark-mode skin matching Atum.
+
+### Layout Editor Lazy-Loading
+
+The Layout Editor tab on Template forms loads via AJAX after first paint instead of upfront, cutting initial template-edit page load substantially. Plays well with the existing schema-driven settings, multi-context support (messages/teachers/series/etc.), and dynamic options.
+
+### `pkg_proclaim` Package Installer *(PR #1192)*
+
+A single Joomla package now bundles `lib_cwmscripture` (the scripture library), `plg_content_scripturelinks`, and `com_proclaim`. Drop one zip into Joomla → Install Extensions and everything wires up in the right order.
+
+### AI Writing Voice & Bible Brain Provider *(PR #1200)*
+
+- AI writing voice options for study text generation.
+- Bible Brain (DBP4) provider for text and audio retrieval.
+- Study text generation improvements.
+
+### Asset Model Rework
+
+The `#__assets` row maintenance for Proclaim content has been rebuilt around the inherit-from-parent model. New behavior:
+
+- Stops creating empty-rules per-record asset rows on save (was accumulating thousands of empty rows that slowed `Access::preload('com_proclaim')`).
+- `stripEmptyAssetRow` is called after every Proclaim Table store and removes any default-rules row Joomla auto-created.
+- Component-level and per-record Proclaim ACL rules now back up and restore via the existing backup workflow.
+- The Assets admin tool was reworked for the new model and runs in batches.
 
 ---
 
@@ -32,6 +85,30 @@ PHPUnit tests could not find the Joomla CMS framework because the bootstrap only
 ### NPM Vulnerability Resolution
 
 Added `brace-expansion` override to resolve 20 moderate vulnerabilities in Jest's transitive dependencies (dev-only, never shipped to production).
+
+### Asset Cleanup Save Crash *(PR #1212)*
+
+Saving any Proclaim record (teacher, message, series, location, mediafile, server, podcast, template…) crashed with `Call to protected method Joomla\CMS\Table\Table::getDatabase()` *after* the row had already been written. `Cwmassets::stripEmptyAssetRow` was reaching into a method that became `protected` in Joomla 5+. Switched to `Factory::getContainer()->get(DatabaseInterface::class)`. The fatal masked downstream save logic (e.g. teacher social links appeared to drop rows because the response died before completing).
+
+### Teacher Biography Editors Not Loading *(PR #1212)*
+
+Editing a teacher showed the Biography tab with no TinyMCE editors visible. The lazy-load that fetched editor markup via AJAX never had a chance to initialize because Joomla only loads the `plg_editors_tinymce` JS and `plg_editor_tinymce` script options when an editor field renders server-side — and the initial page render had no editor at all. Reverted to direct render of the `short` and `information` fields.
+
+### Missing `social_links` Column on Upgraded Sites *(PR #1212)*
+
+The migration that added the `social_links` TEXT column on `#__bsms_teachers` was overwritten in March 2026 by a migration-cleanup commit. Sites whose schema bump ran after that commit never got the column, so saving multiple social links wrote nothing to the JSON column and only the first Facebook URL persisted via the legacy `facebooklink` mapping ("only one is saving"). Added `social_links` to the `requiredFixes` map in the install script — `ensureSchemaReady()` repairs the column on the next preflight.
+
+### Sermon Author Blank on First Save *(PR #1212)*
+
+Saving a new message left the schema's `author` field empty until the user clicked Reset Schema. Cause: the schemaorg system plugin fires `onContentAfterSave` *inside* `parent::save()`, but `CwmmessageModel::saveTeachers()` runs *after*, so the junction table was empty when the auto-schema queried it. Added `CwmschemaorgHelper::ensureSermonAuthor()` and call it after `saveTeachers()` writes the junction. Only fills `author` when missing, so a user-customized value entered on the Schema tab persists across saves.
+
+### Teacher `worksFor` Blank on First Save *(PR #1212)*
+
+The form-load auto-fill for a teacher's schema didn't include the `worksFor` (organization) block that the save-time builder and Reset-Schema path both have. With the field blank on load, the form posted back an empty `worksFor` subform, and the save-time preserve-complex-fields loop overrode the auto-derived value with the empty submission. Mirrored the worksFor block into `populateTeacher` so the field pre-fills from teacher `org_name` (with admin-setting and site-name fallbacks).
+
+### Release Script gpgsign Failure
+
+`composer release` died at step 5/7 (`fatal: no tag message?`) on systems with `tag.gpgsign = true`. The script used `git tag -f` (lightweight), which under signing policy is silently converted to annotated and prompts `$EDITOR` for a message — saving an empty buffer fails. Switched to `git tag -af "$TAG" -m "$TAG"` so signed tags work without an editor prompt.
 
 ---
 
@@ -67,6 +144,15 @@ The `JBSMDEBUG` debug system has been significantly expanded with a new centrali
 - AI writing voice options for study text generation
 - Bible Brain (DBP4) provider for text and audio retrieval
 - Study text improvements
+
+### Dependency Maintenance *(PR #1258, in development for 10.3.3)*
+
+Routine dependency housekeeping with no user-facing behavior change:
+
+- **`intl-tel-input` upgraded v28 → v29.** The international phone input library moved its distribution from `build/` to `dist/` and renamed several CSS classes and variables. Migrated `phone-input.es6.js` to the v29 API (including switching validation to `isValidNumberPrecise()` for the new semantics) and updated `phone-input.css` for the renamed selectors, the removed `--iti-dialcode-color` variable, and the dark-mode (`prefers-color-scheme`) fallback.
+- **Removed unused runtime dependencies** `php-diff` and `phar-stream-wrapper` — neither was referenced anywhere in the codebase.
+- **`phan` static analyzer upgraded v5 → v6** (dev-only).
+- **Patch/minor bumps** to `build-tools`, `php-cs-fixer`, `phpunit`, and `roave/security-advisories`.
 
 ---
 
