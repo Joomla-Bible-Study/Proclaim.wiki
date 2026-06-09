@@ -4,8 +4,8 @@
 
 | Branch | Version | Release Date | Joomla | PHP |
 |--------|---------|--------------|--------|-----|
-| Main | 10.2.0 | Mar 15, 2026 | 5.1+ / 6.0 | 8.3.0+ |
-| Development | 10.3.x | - | 5.1+ / 6.0 | 8.3.0+ |
+| Main | 10.3.2 | May 9, 2026 | 5.1+ / 6.0 | 8.3.0+ |
+| Development | 10.3.3 | - | 5.1+ / 6.0 | 8.3.0+ |
 
 ### Features
 
@@ -54,6 +54,7 @@ See [Development Setup](Setting-up-your-development-environment) for full detail
 
 | Document | Description |
 |----------|-------------|
+| [What's New v10.3](What's-New-v10.3) | Schema.org structured data, Setup Wizard, REST API, expanded debug mode, save-path fixes |
 | [What's New v10.2](What's-New-v10.2) | Chapters, subtitles, transcripts, YouTube OAuth, Google Drive addon |
 | [What's New v10.1](What's-New-v10.1) | Layout Editor, multi-campus, analytics, CSV import, scripture redesign |
 | [Upgrading from 9.x](Upgrading-From-9x) | Step-by-step guide for migrating from Proclaim 9.x to 10.x |
