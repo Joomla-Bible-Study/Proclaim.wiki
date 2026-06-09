@@ -190,6 +190,7 @@ For detailed 10.1.0 implementation notes, see [What's New v10.1](What's-New-v10.
 - [ ] Create example extensions
 - [x] Document database schema *(10.1)*
 - [ ] Provide API reference documentation
+- [x] Close release-process wiki gap — `cwm-release` never updated the wiki, so the Home.md version table drifted 3 releases behind. Added `composer release:wiki` (`build/sync-wiki-version.sh`) as the post-release step that syncs the version table from the latest tag + versions.json *(10.3.3 — PR #1260)*. Note: `What's-New-vX.md` doc creation is still manual.
 
 ## 9. Performance Optimization
 
