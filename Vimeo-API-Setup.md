@@ -66,7 +66,8 @@ returns zero playlists even with a valid token.
 |---------|--------------|
 | 0 playlists, no error | Free plan (no Showcases), missing `Private` scope, or showcases owned by a different account than the token |
 | `no access_token` error | The token field did not save — re-open the server and confirm it persisted |
-| `401 Unauthorized` | Token typo, revoked, or wrong account |
+| `401 Unauthorized`, error code `8003` ("didn't receive the user's credentials") | The token was generated as **Unauthenticated**. Regenerate it as **Authenticated** so it carries a user identity — every `/me/...` call requires one. |
+| `401 Unauthorized` (other) | Token typo, revoked, or wrong account |
 | `403` on `/me/albums` | Missing `Private` scope |
 
 ## See also
