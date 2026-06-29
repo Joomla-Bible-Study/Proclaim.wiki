@@ -42,6 +42,16 @@ The Layout Editor tab on Template forms loads via AJAX after first paint instead
 
 A single Joomla package now bundles `lib_cwmscripture` (the scripture library), `plg_content_scripturelinks`, and `com_proclaim`. Drop one zip into Joomla → Install Extensions and everything wires up in the right order.
 
+### YouTube & Vimeo Playlist Sync *(#1273 — in development for 10.3.3)*
+
+Playlists become first-class Proclaim entities that stay in sync with your video platform, so the sermons you already manage line up with the playlists viewers actually browse.
+
+- **Bulk import + reconcile.** One action pulls every playlist from a YouTube channel (or Vimeo Showcase) and creates a Proclaim Playlist for each. Their videos are matched against media you already have — by video ID extracted from the stored URL — so existing studies are linked instead of duplicated.
+- **Scheduled re-sync with a conflict gate.** A `proclaim.playlistsync` task refreshes already-imported playlists on a schedule (it never silently creates new ones). Neither side clobbers the other: a remote title change is applied only when you haven't edited the playlist locally since the last sync; if both diverged, your local value is kept and the divergence is reported.
+- **Browse Playlists picker.** A modal lists the channel's playlists and auto-fills the title when linking a playlist by hand (the edge case — import is the primary path).
+- **Platform-neutral.** A small three-method capability contract (`supportsPlaylists` + list/extract) means the engine never hardcodes "YouTube." **YouTube** and **Vimeo** (via Showcases / `/me/albums`) both opt in; new platforms join by implementing the contract.
+- **OAuth write-back (bidirectional).** When a playlist is opted in to write-back, Proclaim becomes authoritative: a title you edit locally is pushed back to the platform (completing the conflict gate instead of just logging it), and — if a **Series** is linked — every published video in that series is ensured a member of the playlist via the platform's write API (YouTube `playlistItems.insert`). This closes the common gap where an uploaded sermon never makes it into its default playlist. All write-back is **off by default**, OAuth-gated, quota-checked, and supports a dry-run "Preview" before any change is pushed.
+
 ### AI Writing Voice & Bible Brain Provider *(PR #1200)*
 
 - AI writing voice options for study text generation.

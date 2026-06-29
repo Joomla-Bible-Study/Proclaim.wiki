@@ -76,6 +76,7 @@ For detailed 10.1.0 implementation notes, see [What's New v10.1](What's-New-v10.
 - [x] Improve media metadata extraction and display *(10.1)*
 - [x] Implement video/audio chaptering functionality *(10.2 — PR #1142: chapter markers subform, clickable chapter list, HTML5+YouTube seek, import from YouTube descriptions)*
 - [x] Add support for subtitles and closed captions *(10.2 — PR #1142: subtitle tracks subform, native `<track>` elements, YouTube OAuth caption download as VTT)*
+- [x] Playlist sync + OAuth write-back — import channel playlists as first-class Proclaim entities, reconcile their videos against existing media (no duplicates), scheduled re-sync with a no-clobber conflict gate, a Browse Playlists picker, a platform-neutral capability contract (YouTube + Vimeo Showcases), and bidirectional OAuth write-back: locally-edited titles and series-driven membership pushed back to the platform *(10.3.3 — #1273, PRs [#1282](https://github.com/Joomla-Bible-Study/Proclaim/pull/1282)–[#1288](https://github.com/Joomla-Bible-Study/Proclaim/pull/1288), [#1290](https://github.com/Joomla-Bible-Study/Proclaim/pull/1290))*
 - ~~Implement audio waveform visualization~~ *(Low ROI — requires FFmpeg backend + waveform library; niche benefit for self-hosted audio only)*
 
 ### 3.2 Storage and Delivery
