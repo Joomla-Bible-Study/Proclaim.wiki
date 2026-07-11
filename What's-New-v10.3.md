@@ -122,6 +122,10 @@ The form-load auto-fill for a teacher's schema didn't include the `worksFor` (or
 
 `composer release` died at step 5/7 (`fatal: no tag message?`) on systems with `tag.gpgsign = true`. The script used `git tag -f` (lightweight), which under signing policy is silently converted to annotated and prompts `$EDITOR` for a message — saving an empty buffer fails. Switched to `git tag -af "$TAG" -m "$TAG"` so signed tags work without an editor prompt.
 
+### Playlist Migration Schema-Check False Positive *(PR #1296, in development for 10.3.3)*
+
+**Extensions → Manage → Database** perpetually reported the two playlist tables as *"Table `<prefix>_bsms_playlists(` does not exist"* — note the stray trailing `(` — and clicking **Fix** never cleared it. Joomla's schema checker strips newlines with no replacement space when parsing update SQL, so a `CREATE TABLE` with its opening `(` on the *next* line glued the table name to the paren, producing a check query that could never match. Moved the `(` onto the `CREATE TABLE` line (the convention every other update file follows) for `#__bsms_playlists` and `#__bsms_playlist_items`. Formatting-only — the DDL executes identically; only the schema-diff parser was affected.
+
 ---
 
 ## Enhancements
@@ -165,6 +169,16 @@ Routine dependency housekeeping with no user-facing behavior change:
 - **Removed unused runtime dependencies** `php-diff` and `phar-stream-wrapper` — neither was referenced anywhere in the codebase.
 - **`phan` static analyzer upgraded v5 → v6** (dev-only).
 - **Patch/minor bumps** to `build-tools`, `php-cs-fixer`, `phpunit`, and `roave/security-advisories`.
+
+### User Actions Log Integration *(PR #1294, #1295, in development for 10.3.3)*
+
+Proclaim now records admin activity in Joomla's core **User Actions Log** (`com_actionlogs`), giving multi-user ministries an audit trail of who changed what.
+
+- **Every content entity is covered** — sermons, teachers, series, topics, locations, comments, playlists, media files, message types, template codes, templates, servers, and podcasts.
+- **All the actions that matter** — item **added / updated** (save path), **deleted**, and **publish-state changes** (publish, unpublish, archive, trash).
+- **Only real changes are logged.** Each delete and state change is verified against the database *after* the action, so a blocked delete (permission or foreign-key), or re-publishing an item that was already published, writes nothing to the log.
+- **One click from the control panel.** A *User Actions Log* card on the Proclaim dashboard opens the log pre-filtered to Proclaim (shown only when `com_actionlogs` is enabled).
+- **No extra toggle.** Proclaim registers as a standard loggable extension, so enable/disable lives in the core User Actions Log options alongside every other component — nothing new to learn.
 
 ---
 
