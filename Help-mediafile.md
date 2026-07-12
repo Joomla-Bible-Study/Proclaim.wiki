@@ -34,6 +34,8 @@ The Media File edit screen creates or edits a media file record. Media files are
 | **Language** | Language assignment. |
 | **Comment** | Optional description shown near the media button on the frontend. |
 
+> **Podcast downloads:** When this media file belongs to a podcast that has *Track Downloads* enabled, each podcast-app download is counted (deduplicated per listener per 24 hours, bots excluded) and rolled into the **Podcast Downloads** total on the Analytics dashboard. See [Podcast → Track Downloads](Help-podcast).
+
 ### Server-Specific Fields
 
 Fields below the Server dropdown change based on the selected addon:

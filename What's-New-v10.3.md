@@ -184,7 +184,7 @@ Proclaim now records admin activity in Joomla's core **User Actions Log** (`com_
 
 Podcast directories (Apple, Spotify, etc.) expose no download-analytics API, and a feed's `<enclosure>` points straight at the media file — so podcast downloads were invisible to Proclaim. This adds the same **tracking-redirect** technique the major podcast hosts use.
 
-- **Counts real downloads.** Each episode's enclosure is routed through a Proclaim redirect that records the download — deduplicated per listener per 24 hours (IAB-style), with bots excluded — then sends the app on to the media file. It's counted regardless of which app or directory the listener uses.
+- **Counts real downloads.** Each episode's enclosure is routed through a Proclaim redirect that records the download — deduplicated per listener per 24 hours (IAB-style), with bots excluded — then sends the app on to the media file. It's counted regardless of which app or directory the listener uses, and the total shows on the **Analytics dashboard**.
 - **Works with external hosting.** The redirect sends the listener to wherever the media actually lives — this server *or* an external host/CDN (the common case given storage limits).
 - **On by default, and safe.** Enabled for every podcast out of the box. Episode identity is now pinned to a **permanent, frozen GUID** rather than the media URL, so routing through the redirect never changes an item's identity — existing subscribers are unaffected and nothing re-downloads. A per-podcast switch lets you opt out (e.g. if you already run a prefix like Podtrac or Blubrry).
 - **Never blocks playback.** Counting is best-effort; if it ever fails, the redirect still happens.
