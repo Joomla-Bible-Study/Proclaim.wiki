@@ -34,6 +34,7 @@ The Podcast edit screen configures an RSS podcast feed. Podcasts aggregate publi
 | **Editor Email** | Managing editor email. |
 | **Search Keywords** | Keywords for podcast discovery. |
 | **Podcast Language** | Language of the podcast content. |
+| **Track Downloads** | **On by default.** Routes each episode's enclosure through a Proclaim redirect that counts the download (deduplicated per listener per 24 hours, bots excluded) before sending the app to the media file. Works whether the media is on this server or an external host, and episode IDs (GUIDs) are unchanged so existing subscribers are not affected. Turn it off if you already use a tracking prefix such as Podtrac or Blubrry, or if you prefer apps to fetch the media directly. Counts appear on each media file's `Podcast Downloads` total. |
 | **Location** | Location assignment for multi-campus filtering. |
 | **Status** | Published, Unpublished, or Trashed. |
 | **Language** | Joomla language assignment. |
