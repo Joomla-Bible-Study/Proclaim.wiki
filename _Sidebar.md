@@ -23,6 +23,7 @@
 - [[Database-Schema]]
 - [[Location-API-Reference]]
 - [[Backward-Compatibility-Breaks-10.1]]
+- [[ARS Migration Plugin|ARS-Migration-Plugin]]
 - [[Proclaim-Code-Road-map]]
 - [[Tasks]]
 

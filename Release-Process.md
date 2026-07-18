@@ -42,3 +42,7 @@ Must be on `main` with a clean working tree. Add a changelog entry first if miss
 
 - Write / update `What's-New-vX.Y.md` (manual — the tooling doesn't create it).
 - Check off completed items in `Tasks.md`.
+
+## Delivering updates to component-only sites
+
+Sites that installed the old standalone `com_proclaim` **component** (rather than the `pkg_proclaim` **package**) don't match the package update and are stranded. The [[ARS Migration Plugin|ARS-Migration-Plugin]] runs on the download server and injects a component update entry into the stream‑1 feed so those sites are offered the package and auto-migrate. Keep it enabled until the fleet has migrated.
