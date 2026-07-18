@@ -4,6 +4,8 @@
 
 > **10.3.1** *(May 1, 2026)* — same-day hotfix. The standalone `com_proclaim-10.3.0.zip` left admins on a fatal *"Class CWM\Library\Scripture\Helper\ScriptureHelper not found"* when `lib_cwmscripture` wasn't pre-installed, and even installing via `pkg_proclaim-10.3.0.zip` hit the same error because the runtime PSR-4 autoloader was initialised before the just-installed library's namespace was registered. 10.3.1 fixes the autoloader race in `proclaim.script.php` preflight (manually registers the library namespace if its files are on disk) and falls back to a clear error message instead of a fatal when the library is genuinely missing. Also: `composer release` now ships `pkg_proclaim-VERSION.zip` alongside the standalone, and the release script no longer trips on `tag.gpgsign = true`. **Use `pkg_proclaim-10.3.1.zip`.**
 
+> **Stranded standalone installs now auto-update.** Churches still running the old standalone `com_proclaim` component (installed before the `pkg_proclaim` package existed) previously saw *"no updates"* in **Extensions → Update** and were stuck on an old version. Proclaim's download server now advertises the update to those installs too, so they upgrade to the current package with one click — no manual re-install or migration steps. Applying it moves the site onto the package and runs the usual schema migrations. See [ARS Migration Plugin](ARS-Migration-Plugin) for the details.
+
 For the previous release, see [What's New v10.2](What's-New-v10.2).
 
 ---
@@ -126,7 +128,7 @@ The form-load auto-fill for a teacher's schema didn't include the `worksFor` (or
 
 **Extensions → Manage → Database** perpetually reported the two playlist tables as *"Table `<prefix>_bsms_playlists(` does not exist"* — note the stray trailing `(` — and clicking **Fix** never cleared it. Joomla's schema checker strips newlines with no replacement space when parsing update SQL, so a `CREATE TABLE` with its opening `(` on the *next* line glued the table name to the paren, producing a check query that could never match. Moved the `(` onto the `CREATE TABLE` line (the convention every other update file follows) for `#__bsms_playlists` and `#__bsms_playlist_items`. Formatting-only — the DDL executes identically; only the schema-diff parser was affected.
 
-e### YouTube Video Titles Showing `&#39;` / `&quot;` *(PR #1303, in development for 10.3.3)*
+### YouTube Video Titles Showing `&#39;` / `&quot;` *(PR #1303, in development for 10.3.3)*
 
 YouTube video titles in the picker cards rendered with literal HTML entities — e.g. *The Investigative Judgment**&#39;**s Assurance* and *Present Truth Series - **&quot;**The Investigative Judgement…* — instead of the intended `'` and `"`. The YouTube Data API returns snippet titles and descriptions **already HTML-encoded**, and the picker JS escaped them a second time, so `&#39;` became `&amp;#39;` and displayed as raw text. Fixed by decoding entities once at the API boundary (a new `decodeApiText()` helper in `CWMAddonYoutube.php`) across all six snippet mappings — channel videos, search, playlists, playlist videos, live videos, and channel info. The JS escaping (the XSS guard) stays intact and now escapes exactly once. The same decode was applied to the **import-to-message** path, which had been storing the encoded title (`&#39;`) directly into the message title column in the database.
 
