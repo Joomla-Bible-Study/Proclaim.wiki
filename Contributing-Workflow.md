@@ -159,6 +159,10 @@ The board has these automations enabled:
 2. Reviewer checks code, tests, and style
 3. PR is merged -- board auto-moves to **Done**, linked issue auto-closes
 
+### Cutting a Release
+
+Releases go through the [Release Process](Release-Process) — and its **required validation gate** (`composer test:release`) must be green *before* `composer release`. That gate exists because the 10.3.0–10.3.2 line shipped with broken fresh installs that no CI check caught.
+
 ## Quick Reference
 
 **Reporting a bug:** Open a Discussion in Q&A or create an Issue directly with Type: Bug
