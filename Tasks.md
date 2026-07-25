@@ -113,13 +113,13 @@ For detailed 10.1.0 implementation notes, see [What's New v10.1](What's-New-v10.
 ## 5. Integration and Extensibility
 
 ### 5.1 API Development
-- [ ] Develop RESTful API for accessing study content
-- [ ] Implement OAuth2 for secure API authentication
+- [x] Develop RESTful API for accessing study content *(10.3.0 built it; 10.3.4 made it work — packaging defects meant every endpoint 404'd until then (#1309, #1310). Now 12 resources: sermons, teachers, series, podcasts, media, topics, locations, study types, plus read-only playlists, comments, servers, templates)*
+- [x] Document API thoroughly with examples *(10.3.4 — [REST API](REST-API): endpoints, field lists, filters, the two permissions that both default to Super Users, least-privilege setup, and what the API will never return)*
+- [x] Add versioning support for API endpoints *(routes are namespaced `v1/proclaim/*` from the outset)*
+- [ ] Implement OAuth2 for secure API authentication *(Joomla API tokens cover the current need; OAuth2 only matters for third-party apps acting on a user's behalf)*
 - [ ] Create webhooks for important events (new study published, etc.)
-- [ ] Document API thoroughly with examples
 - [ ] Create SDK for common programming languages
-- [ ] Implement rate limiting and throttling for API
-- [ ] Add versioning support for API endpoints
+- [ ] Implement rate limiting and throttling for API *(conventionally handled at the web server or WAF — Joomla provides none)*
 
 ### 5.2 Third-party Integrations
 - ~~Develop integration with common church management systems~~ *(Deferred — no standard API exists across ChMS platforms; REST API (scaffolded) will enable custom integrations)*

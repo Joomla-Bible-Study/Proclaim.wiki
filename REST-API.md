@@ -16,18 +16,88 @@ The API has three modes, configured in **Proclaim > Administration > REST API Se
 
 ### Generating an API Token
 
-1. Go to **Users > Manage > [your user] > API Token** tab
-2. Click **Generate** to create a token
-3. Copy the token and use it in the `Authorization` header
+Three steps, and **all three are required** — missing any one gives a `401` with no
+explanation of which:
+
+**1. Allow the user's group to hold a token**
+
+Go to **System > Plugins > User - Joomla API Token** and add the group to
+**Allowed User Groups**. This defaults to **Super Users** only.
+
+**2. Grant that group permission to log in to the API**
+
+Go to **System > Global Configuration > Permissions**, select the group, and set
+**API Access** (`core.login.api`) to *Allowed*. This also defaults to **Super
+Users** only, and it is a **separate setting from step 1** — adding the group to
+the plugin is not enough on its own.
+
+**3. Generate the token**
+
+Go to **Users > Manage > [your user] > API Token** tab and click **Generate**.
 
 ```bash
 curl -H "Authorization: Bearer YOUR_TOKEN" \
      https://example.com/api/index.php/v1/proclaim/sermons
 ```
 
+> **If a valid token still returns 401**, it is almost always step 2. Nothing in
+> the interface indicates that API Access is the setting refusing the request.
+
+> **Some servers strip the `Authorization` header** before PHP sees it (common
+> with Apache/CGI, including MAMP). Joomla also accepts `X-Joomla-Token`:
+> `curl -H "X-Joomla-Token: YOUR_TOKEN" ...`
+
+### Least-privilege integrations
+
+Because both gates default to Super Users, the simplest setup gives an
+integration **full administrative access**. To scope one properly:
+
+1. Create a dedicated user in its own group
+2. Complete steps 1 and 2 above for that group
+3. In **Proclaim > Options > Permissions**, grant only what the integration needs
+   — e.g. *Create* and *Edit* but not *Delete*
+
+Without step 3 the token can do anything a Super User can.
+
+### What the API will never return
+
+Two protections apply regardless of token or permissions:
+
+- **View levels are enforced on reads.** Every list is filtered to the access
+  levels the caller is entitled to, exactly as on the site. A public read never
+  returns content a visitor could not otherwise see.
+- **Sensitive columns are withheld.** Server credentials (`params` — API keys,
+  client secrets, access tokens) and commenter email addresses are never
+  rendered, even to a Super User token.
+
 ## Endpoints
 
-All resources support full CRUD. GET requests return only published and archived items (unpublished and trashed are excluded). Write operations require an API key and appropriate ACL permissions.
+Twelve resources. GET requests return published and archived items only
+(unpublished and trashed are excluded), filtered to the caller's view levels.
+
+**Not every resource accepts writes.** Four are read-only, and not merely
+unimplemented — each has a specific reason a write over HTTP would be unsafe:
+
+| Resource | Writes | Why read-only |
+|----------|--------|---------------|
+| `sermons` | ✅ | |
+| `teachers` | ✅ | |
+| `series` | ✅ | |
+| `podcasts` | ✅ | |
+| `media` | ✅ | |
+| `topics` | ✅ | |
+| `locations` | ✅ | |
+| `messagetypes` | ✅ | |
+| `servers` | ❌ | Holds media-server credentials; a write could overwrite or expose them |
+| `templates` | ❌ | Site markup — a write changes what every visitor sees |
+| `comments` | ❌ | Would bypass the front-end moderation gate |
+| `playlists` | ❌ | `sync`/`writeback` settings trigger real changes on a linked YouTube account |
+
+A write to a read-only resource returns **404** — the route does not exist.
+
+> **Template code** is deliberately not exposed. The `#__bsms_templatecode`
+> table has no access column, so it cannot honour view levels the way every
+> other entity does, and the field worth serving holds PHP source.
 
 ### Sermons (Messages)
 
@@ -98,6 +168,116 @@ All resources support full CRUD. GET requests return only published and archived
 **List fields:** `id`, `study_id`, `server_id`, `server_name`, `studytitle`, `createdate`, `plays`, `downloads`, `access`, `published`
 
 **Detail fields:** adds `params`, `language`
+
+### Topics
+
+| Method | URL | Description |
+|--------|-----|-------------|
+| GET | `/api/index.php/v1/proclaim/topics` | List all topics |
+| GET | `/api/index.php/v1/proclaim/topics/{id}` | Get a single topic |
+| POST | `/api/index.php/v1/proclaim/topics` | Create a topic |
+| PATCH | `/api/index.php/v1/proclaim/topics/{id}` | Update a topic |
+| DELETE | `/api/index.php/v1/proclaim/topics/{id}` | Delete a topic |
+
+**List fields:** `id`, `topic_text`, `published`
+
+**Detail fields:** adds `access`, `language`, `params`
+
+### Locations (Campuses)
+
+| Method | URL | Description |
+|--------|-----|-------------|
+| GET | `/api/index.php/v1/proclaim/locations` | List all locations |
+| GET | `/api/index.php/v1/proclaim/locations/{id}` | Get a single location |
+| POST | `/api/index.php/v1/proclaim/locations` | Create a location |
+| PATCH | `/api/index.php/v1/proclaim/locations/{id}` | Update a location |
+| DELETE | `/api/index.php/v1/proclaim/locations/{id}` | Delete a location |
+
+**List fields:** `id`, `location_text`, `published`, `access`
+
+**Detail fields:** adds `address`, `suburb`, `state`, `country`, `postcode`, `telephone`, `webpage`, `image`, `language`, `ordering`, `landing_show`
+
+Results also honour multi-campus visibility, so a caller only sees locations they
+are entitled to. `email_to`, `user_id` and `contact_id` cannot be set through the
+API — `email_to` is the site's notification target.
+
+### Study Types (Message Types)
+
+| Method | URL | Description |
+|--------|-----|-------------|
+| GET | `/api/index.php/v1/proclaim/messagetypes` | List all study types |
+| GET | `/api/index.php/v1/proclaim/messagetypes/{id}` | Get a single study type |
+| POST | `/api/index.php/v1/proclaim/messagetypes` | Create a study type |
+| PATCH | `/api/index.php/v1/proclaim/messagetypes/{id}` | Update a study type |
+| DELETE | `/api/index.php/v1/proclaim/messagetypes/{id}` | Delete a study type |
+
+**List fields:** `id`, `message_type`, `alias`, `published`, `access`, `ordering`
+
+**Detail fields:** adds `landing_show`
+
+### Playlists *(read-only)*
+
+| Method | URL | Description |
+|--------|-----|-------------|
+| GET | `/api/index.php/v1/proclaim/playlists` | List all playlists |
+| GET | `/api/index.php/v1/proclaim/playlists/{id}` | Get a single playlist |
+
+**List fields:** `id`, `title`, `remote_playlist_id`, `server_id`, `series_id`, `sync_enabled`, `last_sync`, `published`, `access`, `ordering`
+
+**Detail fields:** adds `alias`, `description`, `writeback_enabled`, `language`
+
+Sync configuration (`params`, `default_settings`) is withheld. Playlist settings
+are changed in the admin interface, never as a side effect of an API call —
+`sync_enabled` and `writeback_enabled` can push changes to a live YouTube account.
+
+### Comments *(read-only)*
+
+| Method | URL | Description |
+|--------|-----|-------------|
+| GET | `/api/index.php/v1/proclaim/comments` | List published comments |
+| GET | `/api/index.php/v1/proclaim/comments/{id}` | Get a single comment |
+
+**List fields:** `id`, `full_name`, `comment_date`, `comment_text`, `published`, `access`, `language`
+
+**Detail fields:** adds `study_id`
+
+Published comments only — an unpublished one is being withheld by a moderator.
+**Commenter email addresses and account IDs are never returned.** There is no
+create endpoint: comments are submitted through the site so moderation applies.
+
+### Servers *(read-only)*
+
+| Method | URL | Description |
+|--------|-----|-------------|
+| GET | `/api/index.php/v1/proclaim/servers` | List all media servers |
+| GET | `/api/index.php/v1/proclaim/servers/{id}` | Get a single server |
+
+**List fields:** `id`, `server_name`, `type`, `location_id`, `published`
+
+**Detail fields:** adds `media`, `stats_synced_at`, `access`
+
+**Credentials are never returned.** The `params` column holds each addon's API
+keys, client secrets and access tokens, and is withheld from both list and detail
+responses.
+
+Filters: `?filter[search]=`, `?filter[type]=`
+
+### Templates *(read-only)*
+
+| Method | URL | Description |
+|--------|-----|-------------|
+| GET | `/api/index.php/v1/proclaim/templates` | List all display templates |
+| GET | `/api/index.php/v1/proclaim/templates/{id}` | Get a single template |
+
+**List fields:** `id`, `title`, `published`
+
+**Detail fields:** adds `type`, `tmpl`, `location_id`, `access`
+
+The detail response includes the template markup. Sites that would rather not
+publish their markup should set the API to **API Key Required** rather than
+Public.
+
+Filters: `?filter[search]=`, `?filter[type]=`
 
 ## Pagination
 
@@ -270,6 +450,32 @@ Joomla ACL controls who can write:
 | POST (create) | `core.create` on `com_proclaim` |
 | PATCH (update) | `core.edit` on `com_proclaim` |
 | DELETE | `core.delete` on `com_proclaim` |
+
+Two further rules apply to the data itself:
+
+- **`published` requires `core.edit.state`.** Without it, created and updated
+  items are forced to unpublished, so an integration cannot publish content it is
+  not trusted to publish.
+- **`created_by` requires `core.admin`.** Otherwise it is ignored, so an
+  integration cannot attribute content to another user.
+
+> These checks only bite when the token belongs to a **non-Super-User**. Because
+> API access defaults to Super Users only, the default setup passes every check
+> above. See [Least-privilege integrations](#least-privilege-integrations).
+
+### Every change is recorded
+
+Creates, updates and deletes made through the API appear in **Users > Action
+Logs**, tagged with their origin:
+
+```
+User integration created topic Grace (via API)
+User admin created topic Grace (via admin)
+```
+
+One entry per change, using the same log messages as the admin interface — so an
+audit shows API and interface changes side by side rather than in separate places.
+Deletions record the item's title, not just its ID.
 
 ### Creating a Sermon
 

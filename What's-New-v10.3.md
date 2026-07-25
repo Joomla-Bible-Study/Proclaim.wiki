@@ -8,6 +8,8 @@
 
 > **Stranded standalone installs now auto-update.** Churches still running the old standalone `com_proclaim` component (installed before the `pkg_proclaim` package existed) previously saw *"no updates"* in **Extensions → Update** and were stuck on an old version. Proclaim's download server now advertises the update to those installs too, so they upgrade to the current package with one click — no manual re-install or migration steps. Applying it moves the site onto the package and runs the usual schema migrations. See [ARS Migration Plugin](ARS-Migration-Plugin) for the details.
 
+> 🔌 **10.3.4 — the REST API works for the first time.** Every Proclaim API endpoint returned **404 on every install** from 10.3.0 through 10.3.3, on every site. Two independent defects, either enough on its own: the webservices plugin was never registered during installation, and the API classes were never copied to the location Joomla loads them from. Neither showed up in testing because the development sites had the same gap. **10.3.4 fixes both** ([#1309](https://github.com/Joomla-Bible-Study/Proclaim/issues/1309), [#1310](https://github.com/Joomla-Bible-Study/Proclaim/issues/1310)) and expands the API from 5 resources to 12. Nothing to reconfigure — install 10.3.4 and the endpoints answer. See [REST API](REST-API).
+
 For the previous release, see [What's New v10.2](What's-New-v10.2).
 
 ---
@@ -25,6 +27,26 @@ A guided first-run experience replaces the cold-start "find every setting" probl
 ### REST API with Full CRUD *(PR #1204)*
 
 Sermons, teachers, series, media files, and podcasts are exposed via Joomla's webservices API with full GET/POST/PATCH/DELETE coverage. Three access tiers controlled in admin settings: disabled (403 everything), public read-only, or API-key required (Joomla user API tokens). Designed to enable custom church-management integrations without writing PHP.
+
+> ⚠️ **This did not actually work until 10.3.4.** Two packaging defects meant every endpoint returned 404 on every install — see the 10.3.4 note at the top of this page. If you tried the API on 10.3.0–10.3.3 and gave up, it was not your configuration.
+
+### REST API: 12 Resources, Audited and Access-Controlled *(#1309, #1310, PRs #1314–#1316 — 10.3.4)*
+
+With the API reachable for the first time, it grew from 5 resources to 12 — adding **topics, locations, study types, playlists, comments, servers and templates** alongside the original sermons, teachers, series, podcasts and media files.
+
+**Not everything accepts writes, deliberately.** Servers, templates, comments and playlists are read-only, each for a specific reason: server records hold media-platform credentials, templates are the markup your visitors see, comments would bypass moderation, and playlist sync settings can push changes to a live YouTube account. A write to one returns 404 — the route does not exist.
+
+**What the API will never hand out:**
+
+- **Server credentials.** API keys, client secrets and access tokens are withheld from every response, including to a Super User token.
+- **Commenter email addresses.** Never returned, along with the account ID that would link a comment to a site user.
+- **Anything above the caller's view level.** Every list is filtered to the access levels that caller is entitled to, exactly as on the site — a public read cannot surface restricted content. Two entities that had never needed this filter (locations and playlists) gained it before being exposed.
+
+**Every change is now recorded.** Creates, updates and deletes made through the API appear in **Users > Action Logs** tagged `(via API)`, using the same messages as the admin interface — so an audit shows both side by side rather than in separate places. Previously an API change left no trace while the identical edit through the interface did.
+
+**Template code is not exposed**, and is not planned to be. Its table has no access column, so it cannot honour view levels the way every other entity does, and the field worth serving holds PHP source.
+
+See [REST API](REST-API) for endpoints, field lists and setup — including the **two separate permissions** that both default to Super Users and are the usual reason a valid token still returns 401.
 
 ### Multi-Campus Access Controls *(extends 10.1)*
 
