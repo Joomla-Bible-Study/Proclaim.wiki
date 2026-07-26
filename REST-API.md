@@ -95,13 +95,6 @@ unimplemented — each has a specific reason a write over HTTP would be unsafe:
 
 A write to a read-only resource returns **404** — the route does not exist.
 
-> **Template code is deliberately not exposed, and will not be.** Saving a
-> template code record writes it to a real PHP file inside the site, which the
-> front end then executes — so a write endpoint would let an API caller run
-> arbitrary code on the server. Reads are separately unsafe: the field holds PHP
-> source, and that table has no access column, so it cannot honour view levels
-> the way every other entity does.
-
 ### Sermons (Messages)
 
 | Method | URL | Description |
