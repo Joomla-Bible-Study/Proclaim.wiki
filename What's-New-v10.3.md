@@ -44,7 +44,7 @@ With the API reachable for the first time, it grew from 5 resources to 12 — ad
 
 **Every change is now recorded.** Creates, updates and deletes made through the API appear in **Users > Action Logs** tagged `(via API)`, using the same messages as the admin interface — so an audit shows both side by side rather than in separate places. Previously an API change left no trace while the identical edit through the interface did.
 
-**Template code is not exposed**, and is not planned to be. Its table has no access column, so it cannot honour view levels the way every other entity does, and the field worth serving holds PHP source.
+**Template code is not exposed**, and will not be. Saving a template code record writes it to a real PHP file inside the site that the front end then executes, so an API write endpoint would let a caller run arbitrary code on the server. Reads are separately unsafe: the field holds PHP source, and that table has no access column, so it cannot honour view levels the way every other entity does.
 
 See [REST API](REST-API) for endpoints, field lists and setup — including the **two separate permissions** that both default to Super Users and are the usual reason a valid token still returns 401.
 
