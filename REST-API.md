@@ -2,17 +2,47 @@
 
 Proclaim includes a REST API built on Joomla's Web Services framework. It serves content in [JSON:API](https://jsonapi.org/) format at `/api/index.php/v1/proclaim/`.
 
-## Access Control
+> ⚠️ **Requires Proclaim 10.3.6 or later.** On every earlier release the API
+> returned 404 on every endpoint, on every site. Three separate faults had to be
+> fixed before any route could resolve: the webservices plugin was never
+> installed ([#1309](https://github.com/Joomla-Bible-Study/Proclaim/issues/1309)),
+> the API classes never reached the location Joomla loads them from
+> ([#1310](https://github.com/Joomla-Bible-Study/Proclaim/issues/1310)), and the
+> setting that switched it on could not be set
+> ([#1328](https://github.com/Joomla-Bible-Study/Proclaim/issues/1328)).
+>
+> If you tried the API on 10.3.0–10.3.5 and could not get a response, that was
+> why — not your configuration.
 
-The API has three modes, configured in **Proclaim > Administration > REST API Settings**:
+## Turning the API on
 
-| Mode | Description |
-|------|-------------|
-| **Disabled** | No routes registered. API returns 404. |
-| **Public** | Read endpoints open, write endpoints still require API key. |
-| **API Key Required** (default) | All operations require a Joomla API token via `Authorization: Bearer {token}` header. |
+The API is controlled by the **Web Services - Proclaim** plugin, in
+**System > Plugins**. There is no separate setting in Proclaim's own options.
 
-> **Note:** Write operations (POST, PATCH, DELETE) **always require an API key**, even when reads are set to Public.
+| To do this | Do this |
+|------------|---------|
+| Turn the API **on** | Enable the plugin |
+| Turn the API **off** | Disable the plugin. Every endpoint returns 404. |
+| Allow reads **without a token** | Enable the plugin's *Allow public reads* option |
+
+Out of the box the plugin is enabled with **public reads off**, so the API works
+immediately but every request needs a token.
+
+> **Writes always require a token** — POST, PATCH and DELETE — no matter how
+> *Allow public reads* is set.
+
+> **Public never means unfiltered.** Every response is limited to what the
+> caller is entitled to see. A request without a token gets exactly what a guest
+> would see on the site: restricted items are never returned. Server credentials
+> and commenter email addresses are withheld from every response regardless.
+
+What you should see:
+
+| Plugin | Allow public reads | `GET` without a token | `GET` with a token |
+|--------|--------------------|-----------------------|--------------------|
+| Enabled | No *(default)* | `401` | `200` |
+| Enabled | Yes | `200` | `200` |
+| Disabled | — | `404` | `404` |
 
 ### Generating an API Token
 
@@ -270,8 +300,8 @@ Filters: `?filter[search]=`, `?filter[type]=`
 **Detail fields:** adds `type`, `tmpl`, `location_id`, `access`
 
 The detail response includes the template markup. Sites that would rather not
-publish their markup should set the API to **API Key Required** rather than
-Public.
+publish their markup should leave the plugin's *Allow public reads* option off,
+so a token is required — which is the default.
 
 Filters: `?filter[search]=`, `?filter[type]=`
 

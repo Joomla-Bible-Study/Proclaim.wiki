@@ -8,7 +8,11 @@
 
 > **Stranded standalone installs now auto-update.** Churches still running the old standalone `com_proclaim` component (installed before the `pkg_proclaim` package existed) previously saw *"no updates"* in **Extensions → Update** and were stuck on an old version. Proclaim's download server now advertises the update to those installs too, so they upgrade to the current package with one click — no manual re-install or migration steps. Applying it moves the site onto the package and runs the usual schema migrations. See [ARS Migration Plugin](ARS-Migration-Plugin) for the details.
 
-> 🔌 **10.3.4 — the REST API works for the first time.** Every Proclaim API endpoint returned **404 on every install** from 10.3.0 through 10.3.3, on every site. Two independent defects, either enough on its own: the webservices plugin was never registered during installation, and the API classes were never copied to the location Joomla loads them from. Neither showed up in testing because the development sites had the same gap. **10.3.4 fixes both** ([#1309](https://github.com/Joomla-Bible-Study/Proclaim/issues/1309), [#1310](https://github.com/Joomla-Bible-Study/Proclaim/issues/1310)) and expands the API from 5 resources to 12. Nothing to reconfigure — install 10.3.4 and the endpoints answer. See [REST API](REST-API).
+> 🔌 **The REST API works from 10.3.6 — not 10.3.4, as originally stated here.** Every Proclaim API endpoint returned **404 on every install** from 10.3.0 onwards. **Three** faults had to be fixed, and 10.3.4 only fixed two of them: the webservices plugin was never registered during installation ([#1309](https://github.com/Joomla-Bible-Study/Proclaim/issues/1309)) and the API classes never reached the location Joomla loads them from ([#1310](https://github.com/Joomla-Bible-Study/Proclaim/issues/1310)). The third went unnoticed — the `api_access` setting that switched the API on **had no interface and could not be set** ([#1328](https://github.com/Joomla-Bible-Study/Proclaim/issues/1328)), so the API stayed off with no supported way to enable it. It was missed because testing set that value directly in the database instead of through the admin screens.
+>
+> **10.3.6 resolves it** by removing that setting entirely: the API is switched on and off by enabling or disabling the **Web Services - Proclaim** plugin, where a Joomla administrator would look first. A single plugin option controls whether reads need a token, and it defaults to requiring one. See [REST API](REST-API).
+>
+> If you tried the API on 10.3.4 or 10.3.5 and got nothing but 404s, that was why.
 
 For the previous release, see [What's New v10.2](What's-New-v10.2).
 
@@ -43,6 +47,8 @@ With the API reachable for the first time, it grew from 5 resources to 12 — ad
 - **Anything above the caller's view level.** Every list is filtered to the access levels that caller is entitled to, exactly as on the site — a public read cannot surface restricted content. Two entities that had never needed this filter (locations and playlists) gained it before being exposed.
 
 **Every change is now recorded.** Creates, updates and deletes made through the API appear in **Users > Action Logs** tagged `(via API)`, using the same messages as the admin interface — so an audit shows both side by side rather than in separate places. Previously an API change left no trace while the identical edit through the interface did.
+
+**Switching it on** (10.3.6): enable the **Web Services - Proclaim** plugin. There is no separate Proclaim setting — the earlier `api_access` option is gone, since its off state simply duplicated the plugin's own.
 
 See [REST API](REST-API) for endpoints, field lists and setup — including the **two separate permissions** that both default to Super Users and are the usual reason a valid token still returns 401.
 
