@@ -54,6 +54,7 @@ See [Development Setup](Setting-up-your-development-environment) for full detail
 
 | Document | Description |
 |----------|-------------|
+| [What's New v10.4](What's-New-v10.4) | YouTube live broadcasts, WCAG 2.2 AA accessibility, non-drag reordering, REST API acceptance gate |
 | [What's New v10.3](What's-New-v10.3) | Schema.org structured data, Setup Wizard, REST API, expanded debug mode, save-path fixes |
 | [What's New v10.2](What's-New-v10.2) | Chapters, subtitles, transcripts, YouTube OAuth, Google Drive addon |
 | [What's New v10.1](What's-New-v10.1) | Layout Editor, multi-campus, analytics, CSV import, scripture redesign |
