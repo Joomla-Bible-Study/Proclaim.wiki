@@ -223,7 +223,7 @@ For detailed 10.1.0 implementation notes, see [What's New v10.1](What's-New-v10.
 
 ### 10.2 Migration Bridge Package
 - [x] Create a lightweight install package that unpublishes all Proclaim 9.x plugins/modules *(10.1)*
-- [ ] `pkg_proclaim` unified installer — **still needs clean-install e2e testing** (bundles `lib_cwmscripture` + `plg_content_scripturelinks` + `com_proclaim`; `ensureTables()` done, plugin auto-enable + fresh-Joomla install verification pending) *(PR #1192, 10.3 — partial)*
+- [x] `pkg_proclaim` unified installer (bundles `lib_cwmscripture` + `plg_content_scripturelinks` + `com_proclaim`) *(PR #1192, 10.3; clean-install verification closed by PR #1365 — `verify-scripture-install.php` asserts tables, seed data and plugin auto-enable inside `composer test:install`, and CI runs the same against a from-nothing Joomla nightly. Full `composer test:release` — clean install, upgrade and e2e — passed end to end for the first time at 10.5.6)*
 
 ### 10.3 Database Migration
 - [x] Support restoring 9.x backup files with full migration to 10.x schema *(10.1)*
