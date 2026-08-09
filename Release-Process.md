@@ -40,9 +40,29 @@ Must be on `main` with a clean working tree. Add a changelog entry first if miss
 
 ## Step 3 — Post-release
 
+**Verify the published stream first — everything in Step 1 runs *before* publish and cannot see what ARS actually serves.**
+
+```bash
+composer verify:update-stream     # after ARS has the new item
+```
+
+It asserts three things, each of which fails silently — valid XML, clean release, and a whole population of sites is simply never offered an update:
+
+1. a `pkg_proclaim` entry exists at the released version;
+2. a `com_proclaim` entry exists at that version **and sorts before it** — see [[Delivering updates to component-only sites|Release-Process#delivering-updates-to-component-only-sites]] below;
+3. `php_minimum` and `targetplatform` are populated (null ARS environments mis-shipped 10.3.4–10.4.0: published fine, offered to nobody).
+
+Then confirm the update is genuinely **offered**: on a role=test site at the previous release, force a check in Extensions → Update and confirm a row appears. ARS accepting a publish is not the same as Joomla offering the update.
+
 - Write / update `What's-New-vX.Y.md` (manual — the tooling doesn't create it).
 - Check off completed items in `Tasks.md`.
 
 ## Delivering updates to component-only sites
 
 Sites that installed the old standalone `com_proclaim` **component** (rather than the `pkg_proclaim` **package**) don't match the package update and are stranded. The [[ARS Migration Plugin|ARS-Migration-Plugin]] runs on the download server and injects a component update entry into the stream‑1 feed so those sites are offered the package and auto-migrate. Keep it enabled until the fleet has migrated.
+
+Because the plugin clones the newest `pkg_proclaim` block on every request, the injected entry can't go stale and can't be reordered by hand — it is always at the current version and always first. **What can happen is that it stops appearing at all**: the plugin gets disabled during maintenance, its configured stream id drifts, or an ARS upgrade breaks the `onAfterRender` hook. Nothing on the release side would notice — the feed stays valid and the package entry is still served — so component-only sites would quietly go back to seeing *"no updates"*.
+
+`composer verify:update-stream` (Step 3) is the check for exactly that: it fetches the published feed and fails if the component entry is missing or no longer first. Run it after every release while the plugin is still needed.
+
+The check carries a sunset date (`COMPONENT_ENTRY_SUNSET`, currently **2027-08-09**) after which it stops requiring the entry, so retiring the plugin is a deliberate decision rather than a warning that gets ignored. The window covers one update check per stranded site — taking a single update installs the package and converts the site permanently.
