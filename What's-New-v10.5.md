@@ -1,5 +1,90 @@
 # What's New in Proclaim 10.5
 
+## 10.5.7
+
+*Released 2026-08-10*
+
+A tidying-up release. Most of it is about uninstalling Proclaim cleanly —
+something that had been quietly wrong since 10.3.0 — plus two display fixes
+that some sites will have seen and others never will.
+
+### Removing Proclaim no longer takes other extensions with it
+
+Uninstalling Proclaim used to remove the scripture library, the Scripture
+Links plugin and every Bible translation you had downloaded. Those are
+**shared**: Scripture Links and Living Word use the same library, so removing
+Proclaim was taking pieces out from under extensions that were still running,
+along with translation data that can run to hundreds of megabytes.
+
+They are now left in place. A message after the uninstall names what remains,
+so you can remove it yourself if nothing else needs it.
+
+### Removing Proclaim now removes Proclaim
+
+The opposite problem, in the same place. Nine extensions — Proclaim's four
+modules and its finder, Schema.org, system, task and web services plugins —
+stayed registered after every uninstall, along with any module positions you
+had set. Reinstalling then inherited them. That has been true since 10.3.0.
+
+Two smaller pieces of the same fix: the uninstaller no longer reinstalls parts
+of Proclaim on its way out, and it no longer shows the "installation complete"
+page when you are removing it.
+
+> **Your own data is untouched.** Proclaim's tables are still kept on
+> uninstall unless you set **Drop Tables on Uninstall** to Yes, which remains
+> the default. Four uninstall changes in one release invites the assumption
+> that data handling changed too. It did not.
+
+### Sites that installed before 10.4.0 were checking for updates twice
+
+Those sites carried a leftover update address, so Joomla polled for Proclaim
+updates twice on every check. Some of them carried an address that only ever
+served 9.2.x and could never have offered them anything. The leftover is now
+removed and the duplicate entry disappears.
+
+> **Expect to still see "Component".** Extensions → Update lists Proclaim as a
+> Component rather than a Package. That is deliberate and is not a sign the
+> update failed: the component entry is what reaches sites installed before
+> 10.3.0, which have no package to match against. It is the same update either
+> way.
+
+### The Books section on a landing page
+
+On MySQL, the Books section failed with a database error and showed nothing
+where the list of Bible books should be. Sites on MariaDB were unaffected —
+which is why the same setup could work on one host and not another.
+
+### Podcast episode titles showing an internal code
+
+Episodes using the **Book Chapter** title format showed `JBS_BBK_JOHN 3`
+instead of `John 3`. Only that one title format was affected and the episodes
+themselves were fine; the titles correct themselves the next time the feed is
+built.
+
+The underlying cause is worth knowing if you run Scripture Links or Living
+Word **without** Proclaim: the Bible book names lived in Proclaim's language
+file, so anything else using the scripture library had nothing to read them
+from. The names now ship with the library itself.
+
+### Playlist syncs that overlapped
+
+A scheduled playlist sync running while you started one by hand — or an
+impatient second click — could stop partway through with a database error, or
+quietly drop the rest of a media file's playlist assignments on a save. Each
+video is now recorded in a single step, so two runs agree instead of
+colliding.
+
+### Under the hood
+
+- Proclaim now bundles the CWM Scripture package as a whole rather than
+  installing its pieces individually, so the scripture extensions are managed
+  and updated as one unit whether you install them with Proclaim or on their
+  own.
+- That package now brings the Scripture **task** and **system** plugins
+  alongside the library. You will see two extensions you did not have before.
+  The task plugin downloads Bible translations in the background instead of
+  adding around forty seconds to every install.
+
 ## 10.5.6
 
 *Released 2026-08-08*
