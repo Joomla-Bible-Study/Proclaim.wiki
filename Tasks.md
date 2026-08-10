@@ -42,8 +42,8 @@ For detailed 10.1.0 implementation notes, see [What's New v10.1](What's-New-v10.
 - [x] Improve media management interface *(10.1)*
 - [x] Improve media file server selection UX *(10.1)*
 - [x] Improve media file creation UX *(10.1)*
-- [ ] Add guided New Message Wizard for step-by-step sermon creation (title → teacher → series → scripture → media → description)
-- [ ] Redesign landing page with 3 selectable styles (Card Grid, Hero Sections, Dashboard) and data/presentation separation *(10.3 — [#1156](https://github.com/Joomla-Bible-Study/Proclaim/issues/1156), branch: `feature/landing-page-styles`)*
+- [x] Add guided New Message Wizard for step-by-step sermon creation (title → teacher → series → scripture → media → description) *(shipped — `admin/tmpl/cwmmessage/wizard.php`, six steps, reached from the **Quick Create** toolbar button on the Sermons list and from the setup wizard)*
+- [x] Redesign landing page with 3 selectable styles (Card Grid, Hero Sections, Dashboard) and data/presentation separation *(10.3 — [#1156](https://github.com/Joomla-Bible-Study/Proclaim/issues/1156)). All three ship as `site/layouts/landing/{cards,dashboard,hero}`, selected by the `landing_style` template field, which defaults to `hero`*
 - [ ] Improve multiple teachers subform UX with search/autocomplete instead of dropdown-per-row
 - [x] Enhance form validation with clear error messages *(10.1)*
 - [x] Implement drag-and-drop functionality for template layout *(10.1)*
@@ -162,6 +162,7 @@ For detailed 10.1.0 implementation notes, see [What's New v10.1](What's-New-v10.
 - [x] Add code coverage reporting *(10.1)*
 - [x] Implement static code analysis *(10.1)*
 - [x] Create performance benchmarking tests *(10.2 — database query audit with LIMIT optimizations; Joomla debug plugin provides per-page query profiling)*
+- [x] Check that a released build actually renders, not only that it installs *(10.5.8 — [#1701](https://github.com/Joomla-Bible-Study/Proclaim/issues/1701)). The release gate stopped at the install boundary, so 10.5.7's two render-path bugs — a landing page whose Books section died on MySQL, and podcast titles printing a raw language key — would both have passed it, since both returned HTTP 200. `composer test:install` now seeds site menu items and fetches them back, asserting no error markers, no unresolved language keys, and that the Books section names the book the seeded study cites*
 
 ### 7.2 Manual Testing Procedures
 - [x] Develop comprehensive test plans *(10.1/10.2 — 523 PHPUnit + 246 Jest tests, Playwright E2E suite across J5/J6)*
@@ -190,7 +191,7 @@ For detailed 10.1.0 implementation notes, see [What's New v10.1](What's-New-v10.
 - [x] Develop contribution guidelines *(10.1)*
 - [ ] Create example extensions
 - [x] Document database schema *(10.1)*
-- [ ] Provide API reference documentation
+- [x] Provide API reference documentation *(the [REST API](REST-API) page documents endpoints, pagination, filtering, CORS, response format, writes and foreign keys; [Location API Reference](Location-API-Reference) covers the multi-campus calls)*
 - [x] Close release-process wiki gap — `cwm-release` never updated the wiki, so the Home.md version table drifted 3 releases behind. Added `composer release:wiki` (`build/sync-wiki-version.sh`) as the post-release step that syncs the version table from the latest tag + versions.json *(10.3.3 — PR #1260)*. Note: `What's-New-vX.md` doc creation is still manual.
 
 ## 9. Performance Optimization
