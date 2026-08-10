@@ -97,7 +97,7 @@ For detailed 10.1.0 implementation notes, see [What's New v10.1](What's-New-v10.
 - [x] Implement CSRF protection on all forms *(10.1)*
 - [x] Review and enhance SQL query security *(10.1)*
 - [x] Implement content security policy (CSP) *(10.1)*
-- [x] Add rate limiting for form submissions *(10.1)*
+- [x] Protect public forms against automated submission *(the comment form runs Joomla's captcha plugins — `site/src/View/Cwmsermon/HtmlView.php` resolves the site's configured captcha and the template honours it. Rewritten 2026-08-10: this was recorded as "rate limiting for form submissions", and no rate limiting exists. Captcha is a different control, and true rate limiting is the web-server/WAF concern described in 5.1)*
 
 ### 4.2 Access Control
 - [x] Implement role-based access control for admin functions *(10.1)*
@@ -165,7 +165,7 @@ For detailed 10.1.0 implementation notes, see [What's New v10.1](What's-New-v10.
 - [x] Check that a released build actually renders, not only that it installs *(10.5.8 — [#1701](https://github.com/Joomla-Bible-Study/Proclaim/issues/1701)). The release gate stopped at the install boundary, so 10.5.7's two render-path bugs — a landing page whose Books section died on MySQL, and podcast titles printing a raw language key — would both have passed it, since both returned HTTP 200. `composer test:install` now seeds site menu items and fetches them back, asserting no error markers, no unresolved language keys, and that the Books section names the book the seeded study cites*
 
 ### 7.2 Manual Testing Procedures
-- [x] Develop comprehensive test plans *(10.1/10.2 — 523 PHPUnit + 246 Jest tests, Playwright E2E suite across J5/J6)*
+- [x] Develop comprehensive test plans *(10.1/10.2 — PHPUnit unit + integration suites, Jest with jsdom, and a Playwright E2E suite across J5/J6 including an @a11y scan of every view. Counted 2026-08-10: 1,110 PHPUnit test methods across 177 files plus 157 data-provider cases, and 180 Jest cases across 17 suites. The previous figures — 523 PHPUnit, 246 Jest — were wrong in both directions and are the reason this note now carries the date it was counted)*
 - [x] Create user acceptance testing protocols *(10.1 — Playwright E2E smoke tests cover critical user journeys)*
 - [x] Implement regression testing procedures *(10.1/10.2 — full test suite runs before every merge; lint + syntax + unit + integration)*
 - [x] Add cross-browser compatibility testing *(10.1)*
