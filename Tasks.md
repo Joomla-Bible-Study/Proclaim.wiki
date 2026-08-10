@@ -44,7 +44,7 @@ For detailed 10.1.0 implementation notes, see [What's New v10.1](What's-New-v10.
 - [x] Improve media file creation UX *(10.1)*
 - [x] Add guided New Message Wizard for step-by-step sermon creation (title → teacher → series → scripture → media → description) *(shipped — `admin/tmpl/cwmmessage/wizard.php`, six steps, reached from the **Quick Create** toolbar button on the Sermons list and from the setup wizard)*
 - [x] Redesign landing page with 3 selectable styles (Card Grid, Hero Sections, Dashboard) and data/presentation separation *(10.3 — [#1156](https://github.com/Joomla-Bible-Study/Proclaim/issues/1156)). All three ship as `site/layouts/landing/{cards,dashboard,hero}`, selected by the `landing_style` template field, which defaults to `hero`*
-- [ ] Improve multiple teachers subform UX with search/autocomplete instead of dropdown-per-row
+- [x] Improve multiple teachers subform UX with search/autocomplete instead of dropdown-per-row *(10.3 — `TeacherListField::setup()` honours `searchable="true"` by switching to the `joomla.form.field.list-fancy-select` layout, so each row is a Choices.js type-to-filter select rather than a native dropdown. `teacher_row.xml` and `playlist.xml` both request it. Rows added at runtime pick it up on their own — the fancy select is a custom element, and it upgrades when `joomla-field-subform` inserts the new row)*
 - [x] Enhance form validation with clear error messages *(10.1)*
 - [x] Implement drag-and-drop functionality for template layout *(10.1)*
 - [x] Add keyboard shortcuts for common actions *(10.1)*
