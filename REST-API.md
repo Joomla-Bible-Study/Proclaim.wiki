@@ -151,7 +151,12 @@ A write to a read-only resource returns **404** — the route does not exist.
 
 **List fields:** `id`, `teachername`, `alias`, `title`, `image`, `short`, `access`, `published`
 
-**Detail fields:** adds `description`, `website`, `email`, `phone`, `params`
+**Detail fields:** adds `information`, `website`, `email`, `phone`
+
+`short` is the teaser bio shown in listings; `information` is the full one. The
+detail route was documented as returning `description` until 10.5.8, but
+`#__bsms_teachers` has no such column, so that field never appeared in a
+response.
 
 ### Series
 
@@ -163,9 +168,9 @@ A write to a read-only resource returns **404** — the route does not exist.
 | PATCH | `/api/index.php/v1/proclaim/series/{id}` | Update a series |
 | DELETE | `/api/index.php/v1/proclaim/series/{id}` | Delete a series |
 
-**List fields:** `id`, `series_text`, `alias`, `description`, `series_thumbnail`, `teacher_id`, `access`, `published`
+**List fields:** `id`, `series_text`, `alias`, `description`, `series_thumbnail`, `teacher`, `access`, `published`
 
-**Detail fields:** adds `params`
+**Detail fields:** the same set.
 
 ### Podcasts
 
@@ -177,9 +182,9 @@ A write to a read-only resource returns **404** — the route does not exist.
 | PATCH | `/api/index.php/v1/proclaim/podcasts/{id}` | Update a podcast |
 | DELETE | `/api/index.php/v1/proclaim/podcasts/{id}` | Delete a podcast |
 
-**List fields:** `id`, `title`, `alias`, `description`, `podcast_image`, `language`, `access`, `published`
+**List fields:** `id`, `title`, `description`, `podcastimage`, `language`, `access`, `published`
 
-**Detail fields:** adds `params`
+**Detail fields:** the same set.
 
 ### Media Files
 
@@ -575,7 +580,7 @@ Use these fields to link related resources:
 | Field | On | References |
 |-------|----|-----------|
 | `series_id` | Sermons | `/proclaim/series/{id}` |
-| `teacher_id` | Series | `/proclaim/teachers/{id}` |
+| `teacher` | Series | `/proclaim/teachers/{id}` |
 | `study_id` | Media | `/proclaim/sermons/{id}` |
 | `server_id` | Media | Server type (internal) |
 
