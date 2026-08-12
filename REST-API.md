@@ -386,6 +386,38 @@ List endpoints support query parameter filtering via `?filter[field]=value`. All
 ?filter[language]=en-GB          Filter by language
 ```
 
+### Comments
+
+```
+?filter[search]=keyword          Search in comment text
+?filter[study_id]=42             Comments on a specific sermon
+```
+
+### Playlists
+
+```
+?filter[search]=keyword          Search in title
+?filter[server_id]=1             Playlists on a specific server
+?filter[series_id]=3             Playlists linked to a series
+```
+
+### Servers
+
+```
+?filter[search]=keyword          Search in server name
+?filter[type]=youtube            Filter by server type
+```
+
+### Topics
+
+```
+?filter[search]=keyword          Search in topic text
+?filter[language]=en-GB          Filter by language
+```
+
+> These four were accepted but silently ignored before 10.5.8 — the request
+> succeeded and returned the whole unfiltered set. Fixed in #1753.
+
 ### Combining Filters
 
 Filters can be combined with pagination:
