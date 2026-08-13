@@ -77,6 +77,36 @@ For most multi-campus deployments, set **Access Level = Public** (or a suitable 
 
 ---
 
+## What Location Does Not Cover: Images
+
+**Location scopes records. It does not scope image files.**
+
+Location filtering applies to rows in Proclaim's tables — messages, series, teachers, locations. It has no effect on the images those records point at. Proclaim's image pickers open Joomla's Media Manager (`com_media`), and any user who can use a picker can browse the **entire** media tree: every campus's artwork, plus images belonging to unrelated extensions.
+
+This is a deliberate decision, not an oversight:
+
+- `com_media` has **no folder-level permissions**. Its access rules are component-wide — there is no per-group, per-directory setting to configure, in Proclaim or in Joomla.
+- Backend media management scoped to multiple sites on one Joomla install is **not something Joomla supports today**. Building it inside one extension would mean maintaining a fork of behaviour core does not provide.
+- Proclaim treats images as a shared library. Campus isolation is about *who can edit which records*, not *who can see which files*.
+
+### Reducing the risk of accidents
+
+Deny **Delete** on **Media** for your campus-manager groups:
+
+**Users → Groups → (your campus group) → Permissions → Media → Delete = Denied**
+
+Joomla enforces that independently, so those users keep working pickers and can still upload, but cannot delete media. Leave **Manage** granted — denying it silently breaks every image picker in Proclaim.
+
+> ⚠️ **This reduces accidents; it is not a boundary.** A user who can upload can still overwrite another campus's image by uploading a file with the same name. If artwork must be genuinely protected from other campus staff, Proclaim cannot provide that today — use separate Joomla installs.
+
+A practical convention that costs nothing: give each campus its own folder under `images/biblestudy/` and agree that staff work in theirs. Everyone can still see and reach every folder, so this is tidiness and habit, not enforcement.
+
+### Media *servers* are scoped
+
+One media-related thing **is** campus-aware: media hosting servers, covered in the next section. Those are records, so Location applies to them normally.
+
+---
+
 ## Server Location Support
 
 Servers (media hosting providers) can also be assigned a location:
