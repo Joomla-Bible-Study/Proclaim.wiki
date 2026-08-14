@@ -1,5 +1,35 @@
 # What's New in Proclaim 10.5
 
+## 10.5.9
+
+*In development — not yet released*
+
+### The download button now matches the setting that describes it
+
+If you never chose a **Button Type** for media downloads, Proclaim drew an
+outline button — a style that setting does not actually offer. Picking one of
+the six styles it does offer left you no way back, because the original was not
+in the list.
+
+The default is now **Primary**, which is one of the listed choices.
+
+**What you will see:** on a site that never picked a style, the download button
+changes from an outline to a solid button. Everything else about it — the text,
+the icon, the colour you may have set — is unchanged, and any site that did pick
+a style keeps it.
+
+That combination was also hard to read. With the button colour left at its
+default, the label sat at about 3.3:1 against its own background, below the
+4.5:1 that normal text needs to be legible. It now measures 21:1.
+
+### Under the hood
+
+- An old landing-page layout, `administrator/components/com_proclaim/layouts/landing/showhide.php`,
+  has been removed. Nothing had used it since the show/hide control moved to the
+  site side, but **if you copied that file into a template override, the override
+  no longer has anything to override** — the current control lives at
+  `components/com_proclaim/layouts/landing/showhide.php`.
+
 ## 10.5.7
 
 *Released 2026-08-10*
