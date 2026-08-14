@@ -63,9 +63,31 @@ Proclaim does **not** load external stylesheets or fonts. All CSS and icon fonts
 
 ### Notes on `'unsafe-inline'`
 
-Both `script-src` and `style-src` require `'unsafe-inline'`:
-- **script-src**: Joomla's core and Proclaim use inline `<script>` blocks for configuration data (`Joomla.optionsStorage`)
-- **style-src**: Joomla's core UI and Proclaim's dynamic styles require inline CSS
+**style-src** requires `'unsafe-inline'`: Joomla's core UI and Proclaim's dynamic styles use inline CSS.
+
+**script-src** is more nuanced, and the answer changed in 10.5.8/10.5.9.
+
+*Proclaim's own controls no longer need it.* Every `javascript:` link and inline
+`onclick` handler has been removed from both the site and the administrator.
+Behaviour is bound from external script files instead, which a strict policy allows.
+
+*Joomla core still emits inline script*, in two forms:
+
+- **Inline `<script>` blocks** carrying configuration (`Joomla.optionsStorage`).
+  These need either `'unsafe-inline'` or a **nonce** — the HTTP Headers plugin
+  can generate one for you (see below), which is the better option.
+- **Inline `onclick` attributes**, which a nonce does *not* cover. Joomla's own
+  `HTMLHelper::_('grid.checkall')` renders the select-all checkbox in every
+  admin list this way.
+
+⚠️ So on a policy without `'unsafe-inline'`, **Proclaim's admin controls work
+and the core select-all checkbox silently does not.** Verified on Joomla 6.1.2
+with `script-src 'self' 'unsafe-eval'`: Proclaim's comment moderation buttons
+changed state correctly on the same page where core's select-all did nothing.
+
+A blocked inline handler produces no visible error — the control simply does not
+respond. If you are tightening `script-src`, test the admin screens you use
+rather than assuming a clean page load means everything works.
 
 ---
 

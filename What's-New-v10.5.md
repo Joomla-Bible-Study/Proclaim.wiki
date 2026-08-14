@@ -22,6 +22,28 @@ That combination was also hard to read. With the button colour left at its
 default, the label sat at about 3.3:1 against its own background, below the
 4.5:1 that normal text needs to be legible. It now measures 21:1.
 
+### Comment moderation respects the permission it was already showing
+
+On the Comments screen, the **Approved** / **Pending Approval** / **Trashed**
+badge is a button you click to change the state. For an administrator without
+**Edit State** permission it was drawn greyed out — and clicking it worked
+anyway.
+
+It is now a real disabled control.
+
+**What you will see:** no change if you hold that permission. If you do not, the
+badge no longer responds, which is what it always looked like it was doing.
+
+### Two selection pop-ups have been removed
+
+The **message type** and **location** selection pop-ups are gone. Neither was
+reachable from anywhere in Proclaim — no field opened either of them, and the
+message type one had been broken since Joomla 4 in any case, pointing at a view
+that does not exist.
+
+**What you will see:** nothing. Message types and locations are chosen from
+their drop-down lists exactly as before.
+
 ### Under the hood
 
 - An old landing-page layout, `administrator/components/com_proclaim/layouts/landing/showhide.php`,
@@ -29,6 +51,105 @@ default, the label sat at about 3.3:1 against its own background, below the
   site side, but **if you copied that file into a template override, the override
   no longer has anything to override** — the current control lives at
   `components/com_proclaim/layouts/landing/showhide.php`.
+- Proclaim's admin controls no longer use `javascript:` links or inline
+  `onclick` handlers. This matters if you run a Content Security Policy — see
+  [Content Security Policy](Content-Security-Policy).
+- Comments in the source no longer cite issue numbers, and a CI check keeps them
+  out. This is invisible in use; it is noted because it touched a large number
+  of files.
+
+## 10.5.8
+
+*Released 2026-08-14*
+
+The largest 10.5 release. Three things stand out: permissions can now be set per
+area rather than for the whole component, media files can be genuinely protected
+rather than merely hidden, and a study's scripture references are all treated as
+real references instead of only the first two.
+
+### Permissions per area
+
+Until now, "Edit" meant edit *everything* in Proclaim. You can now grant it for
+messages but not servers, or teachers but not podcasts, from a **Section
+Permissions** screen alongside the usual Options.
+
+**What you will see:** nothing changes on upgrade. Every section is created
+empty, which means it inherits from the component exactly as before — on a
+development database, 1190 permission cells were compared before and after and
+none of them moved. The new screen is there when you want it.
+
+⚠️ If you have more than a handful of user groups, check your PHP
+`max_input_vars`. The permissions grid can submit well over a thousand form
+fields, and PHP's default of 1000 silently truncates the rest — including the
+`task` field, so the save appears to work and does nothing.
+
+### Media files can be protected, not just hidden
+
+Setting a media file's access level has always controlled who sees the *link*.
+It never stopped anyone who had the URL from downloading the file.
+
+- A media file now **inherits the access of its message and series**, so
+  restricting a sermon restricts its media without setting it twice.
+- Downloads are served through Proclaim rather than linked directly, with proper
+  support for seeking and resuming.
+- The **podcast feed no longer lists items the reader cannot see**.
+- Self-hosted files can be moved into a **protected directory**, and Proclaim
+  **checks whether your server actually refuses to serve it** rather than
+  assuming. If your host ignores the protection, Proclaim tells you so instead
+  of implying a boundary that is not there.
+
+**What you will see:** an administrator panel reporting what this server
+actually does, per server type.
+
+### Every scripture reference counts
+
+A study could always carry more than two scripture references, but only the
+first two were stored in a way the rest of Proclaim could use. Book filters,
+landing-page book lists, search relevance and the schema.org output all saw only
+those.
+
+They now read from the reference table, so a study filed under five books
+appears under all five.
+
+**What you will see:** studies appearing in book filters and landing-page book
+lists where they did not before. Nothing is removed — this only adds the
+references that were already recorded but not being read.
+
+### Custom CSS
+
+Proclaim now accepts your own CSS site-wide, per template, and per landing-page
+section, without editing a template file that an update will overwrite.
+
+### Working under templates other than Cassiopeia
+
+Several fixes for sites using a template with its own colour scheme — Gantry,
+Helium and similar. Buttons whose label matched their own background, an
+unreadable landing page, and outline buttons that vanished against a coloured
+header are all corrected.
+
+### Also fixed
+
+- The media pop-out window works again, and every embedded player frame carries
+  a title, which screen readers need.
+- A series podcast page for a series that does not exist now returns a proper
+  404 instead of an empty page that search engines would index.
+- Requesting Proclaim with no view now serves the landing page instead of an
+  error.
+- Comment moderation state is decided on the server rather than in the browser.
+- **API:** six fields that the API said it returned but never did are now
+  returned, and five list filters that were accepted and then ignored now
+  filter. If you built anything against those, it will start behaving as
+  documented.
+- Teachers moved to the same reference-table treatment as scripture, so a study
+  with several teachers is handled properly throughout. Batch → Teacher now
+  **adds** a teacher rather than replacing the existing ones.
+
+### Under the hood
+
+- `#__bsms_books` is retired; the scripture library already held those names.
+- Seven unused columns on `#__bsms_studies` were dropped, along with the flat
+  scripture columns and `teacher_id` once their data had been moved.
+- Media controls no longer render as `javascript:` URLs.
 
 ## 10.5.7
 

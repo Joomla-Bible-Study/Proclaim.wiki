@@ -2,6 +2,19 @@
 
 This guide covers the full migration path from Proclaim 9.x (running on Joomla 3) to Proclaim 10.x (Joomla 5+).
 
+> ### ⚠️ Planned for 11.0.0: install 10.5.x first
+>
+> **The Upgrade Wizard is being removed in Proclaim 11.0.0.** A 9.x database will
+> not be migratable by 11.0.0 directly.
+>
+> This does not affect you today — every released version still carries the
+> wizard — but if you are planning a 9.x migration, **do it on 10.5.8 or later**
+> and let that installation complete the migration before you move to 11.0.0.
+>
+> 9.2.8 was released 2021-06-02 as a Joomla 3 extension. Installing 11.0.0 onto a
+> database that still has 9.x tables will warn you and tell you to install 10.5.x
+> first rather than failing silently.
+
 ---
 
 ## Overview
