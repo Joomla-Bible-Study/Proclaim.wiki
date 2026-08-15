@@ -44,6 +44,48 @@ that does not exist.
 **What you will see:** nothing. Message types and locations are chosen from
 their drop-down lists exactly as before.
 
+### Updates no longer redo work they finished years ago
+
+Proclaim carried eight data migrations from 10.0 and 10.1 — moving image paths,
+converting podcast fields, matching podcast links to menu items. Nothing recorded
+that they had run, and nothing checked which version you were coming from, so
+**every update ran all of them again**, each reading whole tables to discover
+there was nothing to do.
+
+They now run only for sites old enough to need them.
+
+**What you will see:** the "N podcast link(s) could not be matched to a menu item"
+notice stops appearing. It was a 10.3.0 migration re-reporting on records it had
+already declined to match, once per update, ever since.
+
+⚠️ **This will not make your update dramatically faster.** Measured on a site with
+838 studies and 1,645 media files, all eight together accounted for about
+30 milliseconds. They should not have been running, and now they are not — but if
+your updates feel slow, the cause is elsewhere, which is what the next two
+changes are for.
+
+### The update now tells you what it did
+
+Where an update used to finish in silence, it now reports which migrations ran,
+which were skipped and why, and how long each took:
+
+> **Proclaim migrations** — 2 ran, 7 skipped in 2.1s, upgrading from 10.5.8.
+
+An update with genuinely nothing to do stays quiet rather than announcing it.
+
+### And it keeps a record you can go back to
+
+Every install and update now writes to **com_proclaim.install.php** in your site's
+log folder. It records the version you came from, each migration step, and — the
+useful part — **how long Joomla itself spent unpacking and copying files before
+Proclaim's own code ran at all**.
+
+If an update feels slow, that number is what tells you where the time went. It is
+often not the database.
+
+⚠️ It does not include downloading the package, which Joomla fetches before any
+Proclaim code exists.
+
 ### Under the hood
 
 - An old landing-page layout, `administrator/components/com_proclaim/layouts/landing/showhide.php`,
@@ -57,6 +99,13 @@ their drop-down lists exactly as before.
 - Comments in the source no longer cite issue numbers, and a CI check keeps them
   out. This is invisible in use; it is noted because it touched a large number
   of files.
+- The bundled scripture library moves to **1.1.18**. Its translations panel no
+  longer assumes which extension serves its requests, and now says so plainly if
+  the Content — CWM Scripture Links plugin is disabled, instead of showing a
+  spinner that never resolves.
+- A test now checks that everything Proclaim calls in the scripture library still
+  exists at the version it is pinned to, so a library update cannot quietly
+  remove something Proclaim depends on.
 
 ## 10.5.8
 
