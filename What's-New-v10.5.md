@@ -2,7 +2,7 @@
 
 ## 10.5.9
 
-*In development — not yet released*
+*Released 2026-08-14*
 
 ### The download button now matches the setting that describes it
 
@@ -67,11 +67,24 @@ changes are for.
 ### The update now tells you what it did
 
 Where an update used to finish in silence, it now reports which migrations ran,
-which were skipped and why, and how long each took:
+which were skipped and why, and how long each took. From a real site updating
+10.5.7 → 10.5.9:
 
-> **Proclaim migrations** — 2 ran, 7 skipped in 2.1s, upgrading from 10.5.8.
+```
+Proclaim migrations
+1 ran, 7 skipped in 0.0s, upgrading from 10.5.7.
+ – Media file paths         not needed past 10.1.0
+ – Study images             not needed past 10.1.0
+ – Template columns         not needed past 10.3.2
+ – Orphaned tables          not needed past 10.1.0
+ – Podcast alternate links  not needed past 10.1.0
+ – Podcast images           not needed past 10.1.0
+ – Podcast menu links       not needed past 10.3.0
+ ✓ Scripture settings       0.00s
+```
 
-An update with genuinely nothing to do stays quiet rather than announcing it.
+The one that ran shipped in 10.5.8, and that site was coming from 10.5.7 — so it
+was genuinely needed. The other seven were not.
 
 ### And it keeps a record you can go back to
 
@@ -86,6 +99,11 @@ often not the database.
 ⚠️ It does not include downloading the package, which Joomla fetches before any
 Proclaim code exists.
 
+The first log from a live site put the whole 10.5.7 → 10.5.9 update at **9.6
+seconds** — 2.7s for Joomla to unpack and copy files and replay the schema, and
+the rest inside Proclaim's own finishing work. The eight migrations, the thing
+everyone assumed was the cost, came to **0.002s** of it.
+
 ### Under the hood
 
 - An old landing-page layout, `administrator/components/com_proclaim/layouts/landing/showhide.php`,
@@ -99,7 +117,7 @@ Proclaim code exists.
 - Comments in the source no longer cite issue numbers, and a CI check keeps them
   out. This is invisible in use; it is noted because it touched a large number
   of files.
-- The bundled scripture library moves to **1.1.18**. Its translations panel no
+- The bundled scripture stack moves to **library 1.1.18 / package 1.2.10**. Its translations panel no
   longer assumes which extension serves its requests, and now says so plainly if
   the Content — CWM Scripture Links plugin is disabled, instead of showing a
   spinner that never resolves.
