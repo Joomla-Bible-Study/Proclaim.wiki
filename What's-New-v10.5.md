@@ -46,9 +46,11 @@ touched and the site keeps its working channel; and the next install puts the
 package back on the current channel and clears the stale entry, so a site repairs
 itself.
 
-⚠️ **The repair runs from the package installer.** Updating the component on its
-own stops a bad entry being written again, but entries already recorded are
-retired when you install or update **pkg_proclaim**.
+⚠️ **Which update repairs what.** Updating Proclaim clears the component's own
+entries and writes a correct one only where the site actually needs it — so a
+component-only site repairs itself. Entries left registered against the component
+on a site that *has* the package are retired by the package's own installer, so if
+a site is still checking twice, updating **pkg_proclaim** is what settles it.
 
 ### An update no longer undoes itself because a finishing step stumbled
 
