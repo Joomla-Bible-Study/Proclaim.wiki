@@ -1,5 +1,125 @@
 # What's New in Proclaim 10.5
 
+## 10.5.10
+
+*In development — not yet released*
+
+Everything in this release is about the update itself — how it is delivered, what
+it tells you, and what happens when part of it goes wrong.
+
+### Sites were being subscribed to an update channel that ends at 9.2.8
+
+Proclaim's installer finished by deleting the component's update-site entries and
+writing a replacement that pointed at the release channel for 9.x. That channel
+stops at **9.2.8** by design — 9.x to 10.x is a migration, not an in-place update
+— so a site that ran the installer came out subscribed to a channel that can
+never offer it a 10.x release.
+
+The address it wrote was also HTML-escaped, which in a web address turns `&` into
+a parameter of its own. Two values never arrived, and the channel returned nothing
+at all — even for the 9.x site it was aimed at. The step ran on essentially every
+pass, including the one taken when there was nothing to change.
+
+Updates belong to the **Proclaim package**, which declares its own channel and has
+it registered at install. Where the package is present the component now keeps no
+update-site entry of its own; a site running the component without the package
+still gets one, pointing at the channel that carries current releases.
+
+**What you will see:** if your site had been checking for updates twice, or
+reporting Proclaim as a *component* update rather than a package one, that stops.
+
+### The cleanup could delete the channel that was working
+
+The package also retires leftover entries registered against the component. It
+decided it was safe to do that whenever the package had an entry of its own — and
+an entry on the dead 9.x channel satisfied that while announcing nothing. So the
+entries actually delivering updates could be deleted on the strength of one that
+could not deliver anything.
+
+It now requires the package's own entry to be on the channel carrying current
+releases. Addresses are stored both plain and HTML-escaped, and both forms are
+recognised — the escaped one is what a site written by the old installer carries.
+
+Verified against a built package in all three states: with the package on the
+current channel the stale entry is removed; with it on the 9.x channel nothing is
+touched and the site keeps its working channel; and the next install puts the
+package back on the current channel and clears the stale entry, so a site repairs
+itself.
+
+⚠️ **The repair runs from the package installer.** Updating the component on its
+own stops a bad entry being written again, but entries already recorded are
+retired when you install or update **pkg_proclaim**.
+
+### An update no longer undoes itself because a finishing step stumbled
+
+Joomla treats an error escaping the final stage of an install as grounds to abort
+and roll back — *after* the files have been copied and the database updated. So an
+unexpected failure in Proclaim's housekeeping could undo an update that had
+otherwise succeeded, and only one kind of error was being caught at all; anything
+else escaped as a fatal.
+
+None of those fourteen finishing steps was ever written to abort an install. Eight
+of the eleven that could fail already handled it themselves; the three that did not
+were unprotected by oversight rather than by decision. All of them now behave the
+same way.
+
+Non-fatal does not mean unnoticed: a failure is reported to the administrator,
+written to the install log, and checked for by the release gate.
+
+**What you will see:** nothing, when nothing fails. If a finishing step does fail,
+you get a message naming it and your update stands, where before it could be rolled
+back.
+
+### The update report now covers all of the finishing work
+
+Gating the migrations in 10.5.9 took them off the clock entirely — on a production
+update they came to **0.002s of a 6.89s** finishing stage. That left the report
+attributing 72% of the update to a stage whose real cost nobody was measuring:
+roughly 6.9 seconds passed before the first migration line was even reached.
+
+Fourteen points are now timed and named — installing the bundled extensions,
+copying language files, clearing the cache, building the permission assets, the
+scripture work, and the rest. On a clean install they account for the whole of the
+stage, so nothing is left unattributed.
+
+**What you will see:** the summary line now carries a task count alongside the
+migration count, and the install log names where the time actually went.
+
+### A repeated update no longer stops on work it had already done
+
+Update SQL runs one statement at a time, and a statement that fails aborts the
+whole update and rolls it back. Statements that add a column or an index can be
+marked as allowed to fail, for the case where the thing they add is already
+there — but only **8 of 140** carried that mark.
+
+Every one of the other 132 adds something a fresh install also creates. So on any
+site whose recorded schema version reads older than its real schema — which is any
+site where that record has gone missing, since Proclaim then replays its entire
+history — the update collided on the first one and stopped. This is not
+hypothetical: the 10.5.3 update file records exactly this abort on a real
+10.5.2 → 10.5.3 upgrade.
+
+All 140 now carry the mark, so a replay skips what is already in place instead of
+aborting.
+
+**What you will see:** nothing on a healthy site. On a site that has lost its
+schema record — after some restores, or a database repaired by hand — an update
+that used to fail now completes.
+
+### Under the hood
+
+- The 140 statements are held in place by a test, so a new migration that adds a
+  column or an index without the mark fails the build rather than a customer's
+  update.
+- The mark is invisible to Joomla's own **System → Maintenance → Database** check,
+  which strips comments before reading each statement, so the check it derives is
+  unchanged.
+- ⚠️ Marking a *unique* index as allowed to fail also suppresses a duplicate-entry
+  error. If the de-duplication that runs immediately before it were ever to fail,
+  the constraint would be silently absent rather than aborting the update. That
+  trade was taken deliberately — an aborted update is the worse outcome — but it
+  is the thing to check first if a uniqueness bug is ever traced back here.
+
 ## 10.5.9
 
 *Released 2026-08-14*
