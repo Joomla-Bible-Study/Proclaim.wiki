@@ -1,62 +1,47 @@
-# Help Screenshots Plan
+# Help Screenshots
 
-Screenshots to capture for wiki help pages once the dev site is sanitized.
+Screenshots for the help pages are **generated, not collected**. They live in
+`images/` in this wiki repository and are produced by a script in the Proclaim
+repository.
 
-## Prerequisites
+## Regenerating them
 
-1. Running Joomla dev site with Proclaim installed
-2. Sample data: a few messages, teachers, series, media files, servers, topics, locations
-3. Sanitized content (no personal data, real emails, or API keys visible)
-4. Browser automation (`claude-in-chrome`) or manual capture
+```bash
+# in the Proclaim repo
+php build/seed-dev-data.php --site=j62-dev --demo
+node build/capture-help-screenshots.js
+php build/seed-dev-data.php --site=j62-dev --remove
+```
 
-## Priority 1 — Complex Screens (High Value)
+Then commit the changed PNGs in this wiki repository.
 
-These screens benefit most from screenshots because they have non-obvious UI elements:
+To redo only some screens:
 
-| Help Page | Screenshot(s) Needed |
-|-----------|----------------------|
-| Help-template | Layout Editor with drag-drop elements, context tabs, element properties panel |
-| Help-admin | Admin Center showing all tabs (Database, Backup, Archive, Assets, Analytics, CSV Import, YouTube Status) |
-| Help-message | Message edit form showing: teachers subform, scripture subform, AI Assist button |
-| Help-mediafile | Server picker modal + dynamic form after selecting YouTube vs Local |
-| Help-server | Server type modal picker showing available addon types |
-| Help-templatecode | CodeMirror editor with snippet panel sidebar |
+```bash
+node build/capture-help-screenshots.js --only=messages,message
+```
 
-## Priority 2 — List Views (Medium Value)
+## Conventions
 
-One representative list screenshot showing toolbar, columns, filters, and batch modal:
+- **Naming** — `help-<helpkey>.png` for a whole screen, `help-<helpkey>-<tab>.png`
+  for one tab of an edit form. The help key is the string passed to
+  `ToolbarHelper::help()`, which is also the wiki page name after `Help-`.
+- **Density** — follows Joomla core's own help screens: one image per screen,
+  plus one per tab on edit forms.
+- **Referencing** — `![Alt text](images/help-messages.png)`. Relative paths work:
+  GitHub emits the `src` verbatim and `/wiki/images/…` redirects to
+  `raw.githubusercontent.com`.
 
-| Help Page | Screenshot(s) Needed |
-|-----------|----------------------|
-| Help-messages | Full list view with filters expanded + batch modal open |
-| Help-mediafiles | List view showing Stats column and server type indicators |
+## ⚠️ Never capture from a site with real data
 
-## Priority 3 — Entity Forms (Lower Value)
+Capture from a site seeded with `seed-dev-data.php --demo`, which creates
+fictional teachers and sermons.
 
-These forms are fairly standard Joomla — screenshots are helpful but not critical:
+`j5-dev` and `j6-dev` are copies of a real church's site — real people's names,
+real contact details, real server credentials. These images are published on a
+public wiki.
 
-| Help Page | Screenshot(s) Needed |
-|-----------|----------------------|
-| Help-teacher | Social links subform with 42+ platform options |
-| Help-podcast | iTunes settings section + image requirements callout |
-| Help-location | Form with access level field highlighted (multi-campus context) |
-| Help-cwmbackup | Export/import interface |
-| Help-cwmarchive | Three-step archive interface |
+## Related Information
 
-## Image Guidelines
-
-- **Format**: PNG, 1200px wide max (GitHub wiki renders well at this size)
-- **Naming**: `help-{keyref}-{description}.png` (e.g., `help-template-layout-editor.png`)
-- **Storage**: Upload to wiki `images/` folder or drag-drop in GitHub wiki editor
-- **Markdown**: `![Layout Editor showing message list context](images/help-template-layout-editor.png)`
-- **Annotations**: Use browser dev tools or a screenshot tool to add red arrows/boxes for callouts if needed
-- **No personal data**: Ensure sample content uses generic names, no real emails/phones/API keys
-
-## Capture Process
-
-When ready:
-1. Navigate to the admin screen
-2. Expand relevant sections (filters, batch modals, subforms)
-3. Capture at 1200px width
-4. Crop to remove browser chrome (URL bar, bookmarks)
-5. Add to wiki repo and update the corresponding Help-*.md page
+- [[Template-Customization-Guide]]
+- [[Contributing-Workflow]]
