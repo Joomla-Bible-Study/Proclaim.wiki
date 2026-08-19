@@ -1,6 +1,6 @@
 ---
 
-**Need help with your site?** [Proclaim Support](https://www.christianwebministries.org/support/support.html) — the place to start for anything to do with your own install · [Community forum](https://www.christianwebministries.org/forum) · [Ask on GitHub](https://github.com/Joomla-Bible-Study/Proclaim/discussions)
+**Need help with your site?** [Proclaim Support](https://www.christianwebministries.org/support/support.html) — the place to start for anything to do with your own install · [Ask on GitHub](https://github.com/Joomla-Bible-Study/Proclaim/discussions)
 
 **Something wrong with Proclaim itself?** [Report it on GitHub](https://github.com/Joomla-Bible-Study/Proclaim/issues) — bugs and code issues are tracked there, in the open.
 
