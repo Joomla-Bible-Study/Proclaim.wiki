@@ -65,7 +65,9 @@ topic, message type, location or year.
 </details>
 
 <details>
-<summary><b>General tab</b></summary>
+<summary><b>General Items tab</b></summary>
+
+![The General Items tab](images/help-template-general-items.png)
 
 The General tab contains the template settings, terms & conditions, and filter configuration all in one view.
 
