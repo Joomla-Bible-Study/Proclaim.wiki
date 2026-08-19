@@ -382,6 +382,80 @@ After creating a template, assign it to menu items:
 2. In the **Template** dropdown, select your custom template
 3. Save the menu item
 
+## Custom CSS
+
+Proclaim has a built-in place to put your own CSS. Use it rather than editing
+Proclaim's shipped stylesheets in `media/com_proclaim/css/`, which are replaced
+on every update, and rather than putting `<style>` tags inside a template code
+file.
+
+### Three levels
+
+| Level | Where you edit it | Applies to |
+|---|---|---|
+| Site-wide | **Administration → Custom CSS** tab | Every Proclaim page on the site |
+| Per template | Template edit screen → **Template Overrides** | Only pages using that template |
+| Per landing section | Layout Editor → landing section gear → **Section Custom CSS** | Only that one section |
+
+They load site-wide first, then the template's, so a template refines the
+site-wide sheet rather than replacing it. You do not need `!important` to
+override Proclaim's own styles — all three load after them.
+
+Per-template CSS is what you want on a multi-campus site: each campus runs its
+own template, so each can be styled independently without touching the others.
+
+### It survives updates and backups
+
+All three are stored in Proclaim's own database settings, not in a file. That
+means:
+
+- An update never touches them.
+- They are included in a Proclaim backup, and come back with a restore.
+- No writable directory is required.
+
+This is the main reason to use Custom CSS instead of the older advice about
+putting CSS into a template code override — a template code file is a real file,
+and files in Proclaim's media directory are pruned on update.
+
+### Section CSS is scoped for you
+
+CSS you enter for a landing section is automatically wrapped in that section's
+own selector, so you write plain rules as though the section were the whole
+page and they cannot leak out into the rest of it:
+
+```css
+/* Entered against the Teachers section */
+h3 { font-variant: small-caps; }
+.card { border: 0; }
+```
+
+> **Browser support.** Section scoping uses native CSS nesting, supported in all
+> browsers from 2023 onward. On an older browser the section's rules are ignored
+> entirely rather than applied to the wrong part of the page. If you must support
+> pre-2023 browsers, write the rules at the template level with your own
+> `[data-section="teachers"]` prefix instead.
+
+Only sections that are enabled get their CSS emitted.
+
+### What is and is not filtered
+
+A closing `</style>` tag in your CSS is neutralised, so a stray one cannot break
+out of the stylesheet and turn into markup.
+
+Nothing else is stripped. In particular `url()` works normally — web fonts,
+background images and other remote resources all load as you would expect.
+
+Editing Custom CSS requires edit permission on Proclaim templates, so it grants
+nothing to anyone who could not already change how Proclaim renders.
+
+### A note on size
+
+Custom CSS is written directly into the page rather than served as a separate
+cacheable file. That is fine for the few dozen rules most sites need, but a very
+large stylesheet is re-sent on every page view. If you find yourself writing
+hundreds of rules, consider putting the bulk of them in your site template's
+stylesheet and keeping Custom CSS for Proclaim-specific adjustments.
+
 ## Best Practices
 
 ### Maintaining Customizations
@@ -390,9 +464,11 @@ After creating a template, assign it to menu items:
 - Built-in templates may be updated with component upgrades
 - Custom template code files you create are never overwritten
 - Layout Editor settings are stored in the database and preserved
+- Custom CSS at all three levels is stored in the database and preserved
 
 **Version Control:**
-- Export templates before major component updates
+- Take a Proclaim backup before major component updates — it covers templates,
+  Layout Editor settings and Custom CSS
 - Keep backups of custom template code
 - Document any custom modifications
 
