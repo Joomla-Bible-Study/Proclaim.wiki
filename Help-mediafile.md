@@ -173,6 +173,7 @@ Per-item access control for Delete, Edit, Edit State.
 
 ## Related Information
 
+- [[Server-Addons]] — the fields each server type adds to this form
 - [[Help-mediafiles]] — Media files list view
 - [[Help-messages]] — Messages that media files attach to
 - [[Help-server]] — Server configuration

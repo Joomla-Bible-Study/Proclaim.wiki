@@ -72,26 +72,26 @@ Full detail: [[Guide-Add-Audio-and-Video]]
 <details>
 <summary><b>Server-Specific Fields</b></summary>
 
-The form displays additional fields based on the selected server type. Each of the 16 addon types provides its own configuration:
+The form displays additional fields based on the selected server type. Each of the sixteen addon types provides its own configuration. Each has its own page — see [[Server-Addons]] for the comparison:
 
 | Server Type | Key Configuration |
 |-------------|-------------------|
-| **Local** | File path settings for locally-hosted media |
-| **YouTube** | API key, quota tracking, video ID detection |
-| **Vimeo** | oEmbed metadata auto-detection from video URL |
-| **Facebook** | Page videos, Watch URLs, fb.watch short links, Reels |
-| **Wistia** | oEmbed metadata auto-detection |
-| **SoundCloud** | Audio embed settings |
-| **Resi** | OAuth authentication configuration |
-| **Rumble** | Rumble video embed settings |
-| **Dailymotion** | Dailymotion video embed settings |
-| **Google Drive** | Drive files, Docs, Sheets, and Slides embedding (no API key needed) |
-| **Direct Link** | URL to media resource, MIME type |
-| **Embed Code** | Raw HTML embed code |
-| **Legacy** | Path-based file references (older installations) |
-| **Article** | Links to Joomla articles |
-| **VirtueMart** | VirtueMart product integration |
-| **DOCman** | DOCman document integration |
+| [Local](Server-Addon-Local) | File path settings for locally-hosted media |
+| [YouTube](Server-Addon-YouTube) | API key, quota tracking, video ID detection |
+| [Vimeo](Server-Addon-Vimeo) | Access token and user ID, to browse your library. Embedding works without |
+| [Facebook](Server-Addon-Facebook) | Page videos, Watch URLs, fb.watch short links, Reels |
+| [Wistia](Server-Addon-Wistia) | API token and project ID, to browse your library. Embedding works without |
+| [SoundCloud](Server-Addon-SoundCloud) | Audio embed settings |
+| [Resi](Server-Addon-Resi) | OAuth authentication configuration |
+| [Rumble](Server-Addon-Rumble) | Rumble video embed settings |
+| [Dailymotion](Server-Addon-Dailymotion) | Dailymotion video embed settings |
+| [Google Drive](Server-Addon-Google-Drive) | Drive files, Docs, Sheets, and Slides embedding (no API key needed) |
+| [Direct Link](Server-Addon-Direct-Link) | URL to media resource, MIME type |
+| [Embed Code](Server-Addon-Embed-Code) | Raw HTML embed code |
+| [Legacy](Server-Addon-Legacy) | Path-based file references (older installations) |
+| [Article](Server-Addon-Article) | Links to Joomla articles |
+| [VirtueMart](Server-Addon-VirtueMart) | VirtueMart product integration |
+| [DOCman](Server-Addon-DOCman) | DOCman document integration |
 
 Each addon also provides its own embed options that control how media files render on the frontend (player type, dimensions, autostart, popup behavior).
 
@@ -141,6 +141,7 @@ Playback settings for media hosted on this server.
 
 ## Related Information
 
+- [[Server-Addons]] — all sixteen addons compared
 - [[Help-servers]] — Servers list view
 - [[Help-mediafile]] — Media file entry (links to a server)
 - [[Help-admin]] — Admin Center (YouTube Status tab)
