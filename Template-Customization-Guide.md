@@ -398,8 +398,13 @@ file.
 | Per landing section | Layout Editor → landing section gear → **Section Custom CSS** | Only that one section |
 
 They load site-wide first, then the template's, so a template refines the
-site-wide sheet rather than replacing it. You do not need `!important` to
-override Proclaim's own styles — all three load after them.
+site-wide sheet rather than replacing it.
+
+All three are written into the page after Proclaim's own stylesheets, so a rule
+of the same specificity wins without needing `!important`. A more specific
+selector in Proclaim's CSS still beats a less specific one of yours — if a rule
+does not take effect, match the specificity of the rule you are trying to
+override before reaching for `!important`.
 
 Per-template CSS is what you want on a multi-campus site: each campus runs its
 own template, so each can be styled independently without touching the others.
