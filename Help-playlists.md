@@ -1,15 +1,22 @@
 # Playlists
 
+## Description
+
 Keep a YouTube playlist and a Proclaim series in step with each other, so new
 videos become messages on your site without anyone retyping them.
 
+## How to Access
+
+**Components → Proclaim → Playlists**
+
 > [!NOTE]
-> **Where to find it:** Components → Proclaim → Playlists.
 > You need a YouTube server set up first — see [[Help-servers]].
 
----
+## Screenshot
 
-## What you can do here
+![The Playlists list](images/help-playlists.png)
+
+## What You Can Do Here
 
 | I want to… | Go to |
 |---|---|
@@ -18,9 +25,8 @@ videos become messages on your site without anyone retyping them.
 | Send changes I made here back up to YouTube | [Push changes to YouTube](#push-changes-to-youtube) |
 | Understand a column or a field | [Screen reference](#screen-reference) |
 
----
 
-## How it fits together
+## How It Fits Together
 
 ```mermaid
 flowchart LR
@@ -34,7 +40,6 @@ Import brings the playlist across once. Sync keeps bringing new videos in.
 Push is the only step that sends anything back to YouTube, and it is off unless
 you turn it on.
 
----
 
 ## Import your playlists
 
@@ -51,7 +56,6 @@ Do this once, to get started.
 > "Not yet in the library" is normal on a first import. Those videos become
 > messages the first time a sync runs.
 
----
 
 ## Turn on scheduled sync
 
@@ -72,7 +76,6 @@ This is what makes new videos appear as messages on their own.
 The **Sync** column on the list shows which playlists are enabled, and
 **Last Synced** shows when each one last ran.
 
----
 
 ## Push changes to YouTube
 
@@ -91,9 +94,8 @@ where playlist titles and membership are decided.
    playlist is responsible before going further.
 4. When the preview looks right, select **Push to YouTube**.
 
----
 
-## Screen reference
+## Screen Reference
 
 <details>
 <summary><b>Toolbar buttons</b></summary>
@@ -147,9 +149,17 @@ Import and push buttons appear only when a server that supports playlists exists
 
 </details>
 
----
 
-## If something goes wrong
+## Quick Tips
+
+- Run **Preview Push** before every push. It is the only way to see what would
+  change without changing it.
+- A playlist with **Scheduled Sync** disabled still imports and still shows its
+  videos — it just never brings in new ones on its own.
+- Set **Default Status** to *Unpublished* while you are setting things up, then
+  switch it once you trust the results.
+
+## If Something Goes Wrong
 
 | What you see | What it usually means |
 |---|---|
@@ -158,9 +168,8 @@ Import and push buttons appear only when a server that supports playlists exists
 | *No playlists found on this server's channel* | The channel has no playlists, or the server's credentials cannot see them |
 | Import or push fails with a message | Usually the YouTube API quota or credentials. Check **Administration → YouTube Status** |
 
----
 
-## Next steps
+## Related Information
 
 - [[Help-playlist]] — the playlist form, field by field
 - [[Help-servers]] — setting up the YouTube server this depends on
