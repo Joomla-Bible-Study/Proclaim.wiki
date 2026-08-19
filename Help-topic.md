@@ -1,14 +1,25 @@
 # Topic (Edit)
 
-## Overview
+## Description
 
 The Topic edit screen creates or edits a topic tag. Topics are a tag-based classification system for organizing messages by subject matter, enabling visitors to find related content through filtering.
 
 ## How to Access
 
-**Components -> Proclaim -> Topics**, then click **New** or click an existing topic name.
+**Components → Proclaim → Topics**, then click **New** or click an existing topic name.
 
-## Toolbar
+## Screenshot
+
+![The topic screen](images/help-topic.png)
+
+## AI-Suggested Topics
+
+When an AI provider is configured in Component Options (Claude, ChatGPT, or Gemini), topic suggestions can be generated automatically based on message content during message editing. The AI analyzes the sermon text and recommends relevant topics from existing ones or suggests new ones.
+
+## Screen Reference
+
+<details>
+<summary><b>Toolbar</b></summary>
 
 | Button | Action |
 |--------|--------|
@@ -18,7 +29,7 @@ The Topic edit screen creates or edits a topic tag. Topics are a tag-based class
 | **Cancel** | Discards changes and returns to the list |
 | **Help** | Opens this help page |
 
-## Fields
+</details>
 
 | Field | Description |
 |-------|-------------|
@@ -26,25 +37,31 @@ The Topic edit screen creates or edits a topic tag. Topics are a tag-based class
 | **Status** | Published, Unpublished, or Trashed. |
 | **Language** | Language assignment for multilingual sites. |
 
-### Publishing Tab
+<details>
+<summary><b>Publishing tab</b></summary>
+
+![The Publishing tab](images/help-topic-publishing.png)
 
 Created Date, Created By, Modified Date, Modified By.
 
-### Permissions Tab
+</details>
+
+<details>
+<summary><b>Access Control tab</b></summary>
+
+![The Access Control tab](images/help-topic-access-control.png)
 
 Per-item access control for Delete, Edit, Edit State.
 
-## AI-Suggested Topics
+</details>
 
-When an AI provider is configured in Component Options (Claude, ChatGPT, or Gemini), topic suggestions can be generated automatically based on message content during message editing. The AI analyzes the sermon text and recommends relevant topics from existing ones or suggests new ones.
+## Quick Tips
 
-## Tips
-
-- Create a consistent, focused set of topics. Avoid too many similar topics -- use broad categories that help visitors find related content.
+- Create a consistent, focused set of topics. Avoid too many similar topics — use broad categories that help visitors find related content.
 - Topics work best alongside Series and Message Types for comprehensive content organization.
 - Only published topics appear as options when editing messages.
 
-## Related
+## Related Information
 
-- [[Help-topics]] -- Topics list view
-- [[Help-message]] -- Message edit form (assign topics)
+- [[Help-topics]] — Topics list view
+- [[Help-message]] — Message edit form (assign topics)

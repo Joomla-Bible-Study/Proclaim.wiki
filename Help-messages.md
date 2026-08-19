@@ -1,14 +1,21 @@
 # Messages
 
-## Overview
+## Description
 
 The Messages list view displays all sermons, Bible studies, and teaching messages in Proclaim. From this screen you can create, edit, publish, archive, and batch-process messages.
 
 ## How to Access
 
-**Components -> Proclaim -> Messages**
+**Components → Proclaim → Messages**
 
-## Toolbar
+## Screenshot
+
+![The messages screen](images/help-messages.png)
+
+## Screen Reference
+
+<details>
+<summary><b>Toolbar</b></summary>
 
 | Button | Action |
 |--------|--------|
@@ -16,7 +23,10 @@ The Messages list view displays all sermons, Bible studies, and teaching message
 | **Actions** | Dropdown: Publish, Unpublish, Archive, Check In, Trash, Batch |
 | **Help** | Opens this help page |
 
-## Columns
+</details>
+
+<details>
+<summary><b>Columns</b></summary>
 
 | Column | Description |
 |--------|-------------|
@@ -30,7 +40,10 @@ The Messages list view displays all sermons, Bible studies, and teaching message
 | **Access** | Joomla view access level |
 | **ID** | Unique database identifier |
 
-## Filters
+</details>
+
+<details>
+<summary><b>Filters</b></summary>
 
 | Filter | Description |
 |--------|-------------|
@@ -44,9 +57,12 @@ The Messages list view displays all sermons, Bible studies, and teaching message
 | **Access** | Filter by view access level |
 | **Language** | Filter by language |
 
-## Batch Operations
+</details>
 
-Select one or more messages, then click **Actions -> Batch**:
+<details>
+<summary><b>Batch Operations</b></summary>
+
+Select one or more messages, then click **Actions → Batch**:
 
 | Option | Description |
 |--------|-------------|
@@ -57,15 +73,17 @@ Select one or more messages, then click **Actions -> Batch**:
 | **Message Type** | Change the message classification |
 | **Location** | Assign to a different location |
 
-## Tips
+</details>
+
+## Quick Tips
 
 - Use the `id:123` search syntax to quickly find a message by its database ID.
 - Click column headers to sort by that column.
 - In multi-campus deployments, non-super-admin users only see messages matching their authorized view levels.
 
-## Related
+## Related Information
 
-- [[Help-message]] -- Message edit form
-- [[Help-mediafiles]] -- Media files list
-- [[Help-teachers]] -- Teachers list
-- [[Help-series]] -- Series list
+- [[Help-message]] — Message edit form
+- [[Help-mediafiles]] — Media files list
+- [[Help-teachers]] — Teachers list
+- [[Help-series]] — Series list

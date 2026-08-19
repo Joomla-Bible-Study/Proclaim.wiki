@@ -1,14 +1,21 @@
 # Teachers
 
-## Overview
+## Description
 
 The Teachers list view displays all teacher/speaker profiles in Proclaim. From this screen you can create, edit, publish, and batch-process teacher records.
 
 ## How to Access
 
-**Components -> Proclaim -> Teachers**
+**Components → Proclaim → Teachers**
 
-## Toolbar
+## Screenshot
+
+![The teachers screen](images/help-teachers.png)
+
+## Screen Reference
+
+<details>
+<summary><b>Toolbar</b></summary>
 
 | Button | Action |
 |--------|--------|
@@ -16,7 +23,10 @@ The Teachers list view displays all teacher/speaker profiles in Proclaim. From t
 | **Actions** | Dropdown: Publish, Unpublish, Archive, Check In, Trash, Batch |
 | **Help** | Opens this help page |
 
-## Columns
+</details>
+
+<details>
+<summary><b>Columns</b></summary>
 
 | Column | Description |
 |--------|-------------|
@@ -28,7 +38,10 @@ The Teachers list view displays all teacher/speaker profiles in Proclaim. From t
 | **Language** | Language assignment |
 | **ID** | Unique database identifier |
 
-## Filters
+</details>
+
+<details>
+<summary><b>Filters</b></summary>
 
 | Filter | Description |
 |--------|-------------|
@@ -37,19 +50,24 @@ The Teachers list view displays all teacher/speaker profiles in Proclaim. From t
 | **Access** | Filter by view access level |
 | **Language** | Filter by language |
 
-## Batch Operations
+</details>
+
+<details>
+<summary><b>Batch Operations</b></summary>
 
 | Option | Description |
 |--------|-------------|
 | **Language** | Change language assignment |
 | **Access Level** | Change view access level |
 
-## Tips
+</details>
+
+## Quick Tips
 
 - Click column headers to sort the list.
 - In multi-campus deployments, non-super-admin users only see teachers matching their authorized view levels.
 
-## Related
+## Related Information
 
-- [[Help-teacher]] -- Teacher edit form
-- [[Help-messages]] -- Messages list (teachers appear as a column and filter)
+- [[Help-teacher]] — Teacher edit form
+- [[Help-messages]] — Messages list (teachers appear as a column and filter)

@@ -1,23 +1,16 @@
 # Message (Edit)
 
-## Overview
+## Description
 
 The Message edit screen is where you create or edit a sermon, Bible study, or teaching message. Messages are the core content entity in Proclaim, bringing together teachers, scripture references, media files, series, topics, and more.
 
 ## How to Access
 
-**Components -> Proclaim -> Messages**, then click **New** or click an existing message title.
+**Components → Proclaim → Messages**, then click **New** or click an existing message title.
 
-## Toolbar
+## Screenshot
 
-| Button | Action |
-|--------|--------|
-| **Save** | Saves and stays on the edit screen |
-| **Save & Close** | Saves and returns to the messages list |
-| **Save & New** | Saves and opens a blank form |
-| **Cancel** | Discards changes and returns to the list |
-| **Reset Hits** | Resets the hit counter for this message (existing messages only, requires edit permission). Displays a confirmation dialog since this cannot be undone. |
-| **Help** | Opens this help page |
+![The message screen](images/help-message.png)
 
 ## Media Files Card
 
@@ -29,9 +22,49 @@ At the top of the edit screen, a collapsible card displays all media files attac
 | **YouTube Sync** | Syncs metadata from YouTube (appears only when a YouTube media file is attached). |
 | **Media Table** | Shows each attached file with columns: Name, Server (color-coded badge), Status, Duration, Create Date, ID. Click a name to edit that media file. |
 
-## Tabs
+## Special Features
 
-### Details Tab
+### AI Assist
+
+When an AI provider is configured in Component Options (Claude, ChatGPT, or Gemini), the **AI Assist** button appears at the top of the Details tab. It opens a modal that generates:
+
+- **Topic suggestions** — AI-recommended topics based on the message title, scripture, and content
+- **Study Introduction** — A generated summary you can review and apply
+- **Study Text** — Generated study notes you can review and apply
+- **YouTube Chapters** — Timestamp-based chapter markers (when YouTube media is attached)
+
+Three checkboxes next to the button control which content types are generated: Topics, Introduction, and Study Text.
+
+### YouTube Sync
+
+When a media file linked to this message uses a YouTube server, the **YouTube Sync** button appears. It opens a modal that can:
+
+- Import YouTube video tags as topics (matched to existing topics or created as new ones)
+- Import the video description into the Study Introduction
+- Import YouTube chapter markers
+
+### Simple Mode
+
+When Simple Mode is enabled in Component Options, the message form is streamlined: the Item Information tab is hidden, AI Assist controls are hidden, and only essential fields are shown.
+
+## Screen Reference
+
+<details>
+<summary><b>Toolbar</b></summary>
+
+| Button | Action |
+|--------|--------|
+| **Save** | Saves and stays on the edit screen |
+| **Save & Close** | Saves and returns to the messages list |
+| **Save & New** | Saves and opens a blank form |
+| **Cancel** | Discards changes and returns to the list |
+| **Reset Hits** | Resets the hit counter for this message (existing messages only, requires edit permission). Displays a confirmation dialog since this cannot be undone. |
+| **Help** | Opens this help page |
+
+</details>
+
+<details>
+<summary><b>Details tab</b></summary>
 
 The Details tab is the primary editing area, split into a left content column and a right sidebar column.
 
@@ -88,7 +121,10 @@ The Teachers field is a repeatable table supporting up to 10 teachers per messag
 - The **first teacher** in the list is considered the primary speaker and is displayed prominently on the frontend.
 - A message can have zero teachers (e.g., panel discussions) or up to 10.
 
-### Item Information Tab
+</details>
+
+<details>
+<summary><b>Item Information tab</b></summary>
 
 The Item Information tab contains classification, filtering, and metadata fields. This tab is hidden in Simple Mode.
 
@@ -104,52 +140,39 @@ The Item Information tab contains classification, filtering, and metadata fields
 | **Message Type** | Classification by format (e.g., Sunday Sermon, Wednesday Study, Devotional). |
 | **Thumbnail** | Legacy thumbnail field (hidden, maintained for backward compatibility). |
 
-### Publishing Tab
+</details>
+
+<details>
+<summary><b>Publishing tab</b></summary>
+
+![The Publishing tab](images/help-message-publishing.png)
 
 Standard Joomla publishing fields: Created Date, Created By, Created By Alias, Modified Date, Modified By, Publish Up/Down dates, Meta Keywords, Meta Description.
 
-### Permissions Tab
+</details>
+
+<details>
+<summary><b>Access Control tab</b></summary>
+
+![The Access Control tab](images/help-message-access-control.png)
 
 Per-item access control for Delete, Edit, and Edit State permissions. Only visible to users with `core.admin` permission.
 
-## Special Features
+</details>
 
-### AI Assist
+## Quick Tips
 
-When an AI provider is configured in Component Options (Claude, ChatGPT, or Gemini), the **AI Assist** button appears at the top of the Details tab. It opens a modal that generates:
-
-- **Topic suggestions** -- AI-recommended topics based on the message title, scripture, and content
-- **Study Introduction** -- A generated summary you can review and apply
-- **Study Text** -- Generated study notes you can review and apply
-- **YouTube Chapters** -- Timestamp-based chapter markers (when YouTube media is attached)
-
-Three checkboxes next to the button control which content types are generated: Topics, Introduction, and Study Text.
-
-### YouTube Sync
-
-When a media file linked to this message uses a YouTube server, the **YouTube Sync** button appears. It opens a modal that can:
-
-- Import YouTube video tags as topics (matched to existing topics or created as new ones)
-- Import the video description into the Study Introduction
-- Import YouTube chapter markers
-
-### Simple Mode
-
-When Simple Mode is enabled in Component Options, the message form is streamlined: the Item Information tab is hidden, AI Assist controls are hidden, and only essential fields are shown.
-
-## Tips
-
-- **Save the message first** before adding media files -- the Add Media File button only appears after saving.
-- Assign multiple teachers using the subform rows -- the first teacher is considered the primary speaker.
+- **Save the message first** before adding media files — the Add Media File button only appears after saving.
+- Assign multiple teachers using the subform rows — the first teacher is considered the primary speaker.
 - Use Topics liberally to help visitors find related content through filtering.
 - The Study Introduction appears in list views; the full Study Text appears on the detail page.
-- Scripture references support multiple entries via the repeatable subform -- add as many as needed (up to 20).
+- Scripture references support multiple entries via the repeatable subform — add as many as needed (up to 20).
 - Use the **Suggest Topics** button on the Item Information tab for AI-powered topic recommendations.
 
-## Related
+## Related Information
 
-- [[Help-messages]] -- Messages list view
-- [[Help-mediafile]] -- Media file entry (attach media to messages)
-- [[Help-teacher]] -- Teacher entry
-- [[Help-serie]] -- Series entry
-- [[Help-topic]] -- Topic entry
+- [[Help-messages]] — Messages list view
+- [[Help-mediafile]] — Media file entry (attach media to messages)
+- [[Help-teacher]] — Teacher entry
+- [[Help-serie]] — Series entry
+- [[Help-topic]] — Topic entry

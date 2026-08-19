@@ -1,14 +1,21 @@
 # Topics
 
-## Overview
+## Description
 
 The Topics list view displays all topic tags configured in Proclaim. Topics provide a tag-based classification system for organizing messages by subject matter.
 
 ## How to Access
 
-**Components -> Proclaim -> Topics**
+**Components → Proclaim → Topics**
 
-## Toolbar
+## Screenshot
+
+![The topics screen](images/help-topics.png)
+
+## Screen Reference
+
+<details>
+<summary><b>Toolbar</b></summary>
 
 | Button | Action |
 |--------|--------|
@@ -16,7 +23,10 @@ The Topics list view displays all topic tags configured in Proclaim. Topics prov
 | **Actions** | Dropdown: Publish, Unpublish, Archive, Check In, Trash |
 | **Help** | Opens this help page |
 
-## Columns
+</details>
+
+<details>
+<summary><b>Columns</b></summary>
 
 | Column | Description |
 |--------|-------------|
@@ -26,14 +36,19 @@ The Topics list view displays all topic tags configured in Proclaim. Topics prov
 | **Language** | Language assignment |
 | **ID** | Unique database identifier |
 
-## Filters
+</details>
+
+<details>
+<summary><b>Filters</b></summary>
 
 | Filter | Description |
 |--------|-------------|
 | **Search** | Free-text search by topic name |
 | **Status** | Published, Unpublished, Archived, Trashed, or All |
 
-## Related
+</details>
 
-- [[Help-topic]] -- Topic edit form
-- [[Help-messages]] -- Messages list (topics appear as a filter)
+## Related Information
+
+- [[Help-topic]] — Topic edit form
+- [[Help-messages]] — Messages list (topics appear as a filter)

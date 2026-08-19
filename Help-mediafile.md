@@ -1,14 +1,21 @@
 # Media File (Edit)
 
-## Overview
+## Description
 
 The Media File edit screen creates or edits a media file record. Media files are the content resources (audio, video, documents) attached to messages. The form dynamically adapts based on the selected server type, showing different fields for each hosting platform.
 
 ## How to Access
 
-**Components -> Proclaim -> Media Files**, then click **New** or click an existing resource name.
+**Components → Proclaim → Media Files**, then click **New** or click an existing resource name.
 
-## Toolbar
+## Screenshot
+
+![The mediafile screen](images/help-mediafile.png)
+
+## Screen Reference
+
+<details>
+<summary><b>Toolbar</b></summary>
 
 | Button | Action |
 |--------|--------|
@@ -18,9 +25,10 @@ The Media File edit screen creates or edits a media file record. Media files are
 | **Cancel** | Discards changes and returns to the list |
 | **Help** | Opens this help page |
 
-## Fields
+</details>
 
-### General Tab
+<details>
+<summary><b>General</b></summary>
 
 | Field | Description |
 |-------|-------------|
@@ -36,7 +44,10 @@ The Media File edit screen creates or edits a media file record. Media files are
 
 > **Podcast downloads:** When this media file belongs to a podcast that has *Track Downloads* enabled, each podcast-app download is counted (deduplicated per listener per 24 hours, bots excluded) and rolled into the **Podcast Downloads** total on the Analytics dashboard. See [Podcast → Track Downloads](Help-podcast).
 
-### Server-Specific Fields
+</details>
+
+<details>
+<summary><b>Server-Specific Fields</b></summary>
 
 Fields below the Server dropdown change based on the selected addon:
 
@@ -59,7 +70,10 @@ Fields below the Server dropdown change based on the selected addon:
 | **DOCman** | DOCman document reference |
 | **Legacy** | Path-based file reference (older installations) |
 
-### Media Options Tab
+</details>
+
+<details>
+<summary><b>Media Options</b></summary>
 
 Server-addon-specific display and player settings:
 
@@ -75,7 +89,10 @@ Server-addon-specific display and player settings:
 | **Popup** | Open media in a popup window |
 | **Autostart** | Begin playing automatically |
 
-### Chapters & Tracks Tab *(10.2.0+)*
+</details>
+
+<details>
+<summary><b>Chapters & Tracks Tab *(10.2.0+)*</b></summary>
 
 | Field | Description |
 |-------|-------------|
@@ -89,27 +106,39 @@ Server-addon-specific display and player settings:
 - Subtitle tracks are added as `<track>` elements on HTML5 video/audio for native browser captions
 - If a subtitle track is available, an **interactive transcript** panel renders below the player with click-to-seek, active cue highlighting, and search/filter
 
-### Publishing Tab
+</details>
+
+<details>
+<summary><b>Publishing tab</b></summary>
+
+![The Publishing tab](images/help-mediafile-publishing.png)
 
 Created Date, Created By, Modified Date, Modified By.
 
-### Permissions Tab
+</details>
+
+<details>
+<summary><b>Access Control tab</b></summary>
+
+![The Access Control tab](images/help-mediafile-access-control.png)
 
 Per-item access control for Delete, Edit, Edit State.
 
-## Tips
+</details>
 
-- **Select the server first** -- the form fields change entirely based on server type.
+## Quick Tips
+
+- **Select the server first** — the form fields change entirely based on server type.
 - For YouTube, entering a valid video ID enables auto-detection of duration and metadata.
 - For Vimeo, paste the video URL and metadata is fetched automatically via oEmbed.
 - A single media file can belong to multiple podcasts via the multi-select field.
-- The Access level on a media file is separate from its parent message -- both must allow access.
+- The Access level on a media file is separate from its parent message — both must allow access.
 - **Chapters** use the `0:00 Label` format recognized by YouTube, Vimeo, and most platforms for automatic chapter markers.
 - **Subtitle tracks** support `.vtt` (WebVTT) and `.srt` formats. Upload via the Browse button or enter an external URL.
 - When a media file is deleted, locally stored VTT caption files are automatically cleaned up from disk.
 
-## Related
+## Related Information
 
-- [[Help-mediafiles]] -- Media files list view
-- [[Help-messages]] -- Messages that media files attach to
-- [[Help-server]] -- Server configuration
+- [[Help-mediafiles]] — Media files list view
+- [[Help-messages]] — Messages that media files attach to
+- [[Help-server]] — Server configuration

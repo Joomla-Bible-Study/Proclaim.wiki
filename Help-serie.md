@@ -1,14 +1,21 @@
 # Series (Edit)
 
-## Overview
+## Description
 
 The Series edit screen creates or edits a sermon series. Series group related messages together, such as a multi-week study through a book of the Bible or a topical teaching series.
 
 ## How to Access
 
-**Components -> Proclaim -> Series**, then click **New** or click an existing series title.
+**Components → Proclaim → Series**, then click **New** or click an existing series title.
 
-## Toolbar
+## Screenshot
+
+![The serie screen](images/help-serie.png)
+
+## Screen Reference
+
+<details>
+<summary><b>Toolbar</b></summary>
 
 | Button | Action |
 |--------|--------|
@@ -18,7 +25,7 @@ The Series edit screen creates or edits a sermon series. Series group related me
 | **Cancel** | Discards changes and returns to the list |
 | **Help** | Opens this help page |
 
-## Fields
+</details>
 
 | Field | Description |
 |-------|-------------|
@@ -33,22 +40,32 @@ The Series edit screen creates or edits a sermon series. Series group related me
 | **Language** | Language assignment. |
 | **Image** | Series image via Joomla media picker. Recommended: 800x450 pixels (16:9 ratio). |
 
-### Publishing Tab
+<details>
+<summary><b>Publishing tab</b></summary>
+
+![The Publishing tab](images/help-serie-publishing.png)
 
 Created Date, Created By, Publish Up/Down dates, Modified Date, Modified By.
 
-### Permissions Tab
+</details>
+
+<details>
+<summary><b>Access Control tab</b></summary>
+
+![The Access Control tab](images/help-serie-access-control.png)
 
 Per-item access control for Delete, Edit, Edit State.
 
-## Tips
+</details>
+
+## Quick Tips
 
 - Use series to organize messages by topic, book of the Bible, seasonal themes, or speaker series.
-- The default teacher is a convenience -- individual messages can override it.
+- The default teacher is a convenience — individual messages can override it.
 - Images at 16:9 aspect ratio (800x450) display best in series card layouts.
 
-## Related
+## Related Information
 
-- [[Help-series]] -- Series list view
-- [[Help-message]] -- Message edit form (assign to series)
-- [[Help-teacher]] -- Teacher entry
+- [[Help-series]] — Series list view
+- [[Help-message]] — Message edit form (assign to series)
+- [[Help-teacher]] — Teacher entry

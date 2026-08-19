@@ -1,14 +1,21 @@
 # Message Types
 
-## Overview
+## Description
 
 The Message Types list view displays all message classifications in Proclaim. Message types categorize sermons by format or occasion.
 
 ## How to Access
 
-**Components -> Proclaim -> Message Types**
+**Components → Proclaim → Message Types**
 
-## Toolbar
+## Screenshot
+
+![The messagetypes screen](images/help-messagetypes.png)
+
+## Screen Reference
+
+<details>
+<summary><b>Toolbar</b></summary>
 
 | Button | Action |
 |--------|--------|
@@ -16,7 +23,10 @@ The Message Types list view displays all message classifications in Proclaim. Me
 | **Actions** | Dropdown: Publish, Unpublish, Archive, Check In, Trash, Batch |
 | **Help** | Opens this help page |
 
-## Columns
+</details>
+
+<details>
+<summary><b>Columns</b></summary>
 
 | Column | Description |
 |--------|-------------|
@@ -26,7 +36,10 @@ The Message Types list view displays all message classifications in Proclaim. Me
 | **Access** | Joomla view access level |
 | **ID** | Unique database identifier |
 
-## Filters
+</details>
+
+<details>
+<summary><b>Filters</b></summary>
 
 | Filter | Description |
 |--------|-------------|
@@ -35,14 +48,19 @@ The Message Types list view displays all message classifications in Proclaim. Me
 | **Access** | Filter by view access level |
 | **Language** | Filter by language |
 
-## Batch Operations
+</details>
+
+<details>
+<summary><b>Batch Operations</b></summary>
 
 | Option | Description |
 |--------|-------------|
 | **Access Level** | Change the view access level |
 
-## Related
+</details>
 
-- [[Help-messagetype]] -- Message Type edit form
-- [[Help-messages]] -- Messages list (type appears as a filter)
-- [[Help-topics]] -- Topics (another classification system)
+## Related Information
+
+- [[Help-messagetype]] — Message Type edit form
+- [[Help-messages]] — Messages list (type appears as a filter)
+- [[Help-topics]] — Topics (another classification system)

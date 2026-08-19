@@ -1,14 +1,21 @@
 # Podcasts
 
-## Overview
+## Description
 
 The Podcasts list view displays all podcast feed configurations in Proclaim. Each podcast generates an RSS feed that can be submitted to Apple Podcasts, Spotify, and other directories.
 
 ## How to Access
 
-**Components -> Proclaim -> Podcasts**
+**Components → Proclaim → Podcasts**
 
-## Toolbar
+## Screenshot
+
+![The podcasts screen](images/help-podcasts.png)
+
+## Screen Reference
+
+<details>
+<summary><b>Toolbar</b></summary>
 
 | Button | Action |
 |--------|--------|
@@ -16,7 +23,10 @@ The Podcasts list view displays all podcast feed configurations in Proclaim. Eac
 | **Actions** | Dropdown: Publish, Unpublish, Archive, Check In, Trash, Batch |
 | **Help** | Opens this help page |
 
-## Columns
+</details>
+
+<details>
+<summary><b>Columns</b></summary>
 
 | Column | Description |
 |--------|-------------|
@@ -27,7 +37,10 @@ The Podcasts list view displays all podcast feed configurations in Proclaim. Eac
 | **Language** | Language assignment |
 | **ID** | Unique database identifier |
 
-## Filters
+</details>
+
+<details>
+<summary><b>Filters</b></summary>
 
 | Filter | Description |
 |--------|-------------|
@@ -37,7 +50,10 @@ The Podcasts list view displays all podcast feed configurations in Proclaim. Eac
 | **Location** | Filter by location (multi-campus) |
 | **Language** | Filter by language |
 
-## Batch Operations
+</details>
+
+<details>
+<summary><b>Batch Operations</b></summary>
 
 | Option | Description |
 |--------|-------------|
@@ -45,12 +61,14 @@ The Podcasts list view displays all podcast feed configurations in Proclaim. Eac
 | **Access Level** | Change view access level |
 | **Location** | Assign to a different location |
 
-## Tips
+</details>
+
+## Quick Tips
 
 - Create separate podcasts for different topics, speakers, or media types.
 - Media files are assigned to podcasts via the Media File edit screen, not from here.
 
-## Related
+## Related Information
 
-- [[Help-podcast]] -- Podcast edit form
-- [[Help-mediafiles]] -- Media files (assign to podcasts)
+- [[Help-podcast]] — Podcast edit form
+- [[Help-mediafiles]] — Media files (assign to podcasts)

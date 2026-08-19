@@ -1,12 +1,16 @@
 # Backup & Restore
 
-## Overview
+## Description
 
 The Backup & Restore utility exports and imports Proclaim database content. Use it for regular backups, disaster recovery, and migrating content between Joomla installations.
 
 ## How to Access
 
-**Components -> Proclaim -> Administration**, then select the **Backup** tab.
+**Components → Proclaim → Administration**, then select the **Backup** tab.
+
+## Screenshot
+
+![The cwmbackup screen](images/help-cwmbackup.png)
 
 ## Export (Backup)
 
@@ -47,7 +51,13 @@ Images, audio files, video files, thumbnails, and all files in `/media/com_procl
 
 Backups from version 9.x and later are supported. The database schema is automatically upgraded during import if the backup is from an older version.
 
-## Troubleshooting
+## Quick Tips
+
+- Schedule regular backups — at minimum, before upgrades and after bulk content changes.
+- Keep both the SQL backup and a copy of `/media/com_proclaim/` for complete disaster recovery.
+- The Advanced (tmp folder) method bypasses PHP upload limits, making it ideal for large databases.
+
+## If Something Goes Wrong
 
 | Issue | Solution |
 |-------|----------|
@@ -55,13 +65,7 @@ Backups from version 9.x and later are supported. The database schema is automat
 | **Upload file too large** | Check `upload_max_filesize` and `post_max_size` in PHP. Use the Advanced (tmp folder) method for large backups. |
 | **Missing media after restore** | Copy `/media/com_proclaim/` from the source site via FTP |
 
-## Tips
+## Related Information
 
-- Schedule regular backups -- at minimum, before upgrades and after bulk content changes.
-- Keep both the SQL backup and a copy of `/media/com_proclaim/` for complete disaster recovery.
-- The Advanced (tmp folder) method bypasses PHP upload limits, making it ideal for large databases.
-
-## Related
-
-- [[Help-cwmarchive]] -- Archive utility
-- [[Help-admin]] -- Admin Center
+- [[Help-cwmarchive]] — Archive utility
+- [[Help-admin]] — Admin Center

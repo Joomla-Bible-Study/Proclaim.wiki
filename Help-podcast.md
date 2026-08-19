@@ -1,14 +1,21 @@
 # Podcast (Edit)
 
-## Overview
+## Description
 
 The Podcast edit screen configures an RSS podcast feed. Podcasts aggregate published media files into an RSS feed suitable for submission to Apple Podcasts, Spotify, and other podcast directories.
 
 ## How to Access
 
-**Components -> Proclaim -> Podcasts**, then click **New** or click an existing podcast title.
+**Components → Proclaim → Podcasts**, then click **New** or click an existing podcast title.
 
-## Toolbar
+## Screenshot
+
+![The podcast screen](images/help-podcast.png)
+
+## Screen Reference
+
+<details>
+<summary><b>Toolbar</b></summary>
 
 | Button | Action |
 |--------|--------|
@@ -18,9 +25,10 @@ The Podcast edit screen configures an RSS podcast feed. Podcasts aggregate publi
 | **Cancel** | Discards changes and returns to the list |
 | **Help** | Opens this help page |
 
-## Tabs
+</details>
 
-### Details Tab
+<details>
+<summary><b>Details tab</b></summary>
 
 | Field | Description |
 |-------|-------------|
@@ -39,7 +47,10 @@ The Podcast edit screen configures an RSS podcast feed. Podcasts aggregate publi
 | **Status** | Published, Unpublished, or Trashed. |
 | **Language** | Joomla language assignment. |
 
-### iTunes/Apple Podcasts Settings
+</details>
+
+<details>
+<summary><b>iTunes/Apple Podcasts Settings tab</b></summary>
 
 | Field | Description |
 |-------|-------------|
@@ -50,7 +61,10 @@ The Podcast edit screen configures an RSS podcast feed. Podcasts aggregate publi
 | **Owner Email** | Account owner email. |
 | **Explicit Content** | Whether the podcast contains explicit content. |
 
-### Image Tab
+</details>
+
+<details>
+<summary><b>Image tab</b></summary>
 
 | Field | Description |
 |-------|-------------|
@@ -59,7 +73,10 @@ The Podcast edit screen configures an RSS podcast feed. Podcasts aggregate publi
 | **Subscribe Button Image** | Image for the subscribe button on the frontend. |
 | **Alternate Subscription Image** | Alternative subscription image. |
 
-### Feed Settings
+</details>
+
+<details>
+<summary><b>Feed Settings tab</b></summary>
 
 | Field | Description |
 |-------|-------------|
@@ -69,7 +86,10 @@ The Podcast edit screen configures an RSS podcast feed. Podcasts aggregate publi
 | **Episode Subtitle** | Format for episode subtitles (8 options + custom). |
 | **Link Type** | How episode links work: episode page, direct media, or media player. |
 
-### Subscription Settings
+</details>
+
+<details>
+<summary><b>Subscription Settings tab</b></summary>
 
 | Field | Description |
 |-------|-------------|
@@ -77,19 +97,26 @@ The Podcast edit screen configures an RSS podcast feed. Podcasts aggregate publi
 | **Show Subscribe** | Display options: No, Main, Alternate, or Both. |
 | **Alternate Link** | URL for alternate subscription service. |
 
-### Permissions Tab
+</details>
+
+<details>
+<summary><b>Access Control tab</b></summary>
+
+![The Access Control tab](images/help-podcast-access-control.png)
 
 Per-item access control.
 
-## Tips
+</details>
 
-- Assign media files to podcasts from the Media Files edit screen -- select this podcast in the Podcast(s) field.
+## Quick Tips
+
+- Assign media files to podcasts from the Media Files edit screen — select this podcast in the Podcast(s) field.
 - Only published media files appear in the RSS feed.
 - Apple Podcasts artwork must be square, between 1400x1400 and 3000x3000 pixels, in JPEG or PNG format.
 - Create separate podcasts for different audiences, topics, or media types. Each generates its own RSS feed.
 - The Feed URL (displayed on the form) is what you submit to podcast directories.
 
-## Related
+## Related Information
 
-- [[Help-podcasts]] -- Podcasts list view
-- [[Help-mediafile]] -- Media file entry (assign to podcasts)
+- [[Help-podcasts]] — Podcasts list view
+- [[Help-mediafile]] — Media file entry (assign to podcasts)

@@ -1,16 +1,35 @@
 # Location (Edit)
 
-## Overview
+## Description
 
 The Location edit screen creates or edits a campus/venue location. Locations support multi-campus deployments by linking content to specific campuses and using Joomla's access level system to control visibility.
 
 ## How to Access
 
-**Components -> Proclaim -> Locations**, then click **New** or click an existing location name.
+**Components → Proclaim → Locations**, then click **New** or click an existing location name.
 
-Alternatively, use the **Location Wizard** for guided setup: **Components -> Proclaim -> Location Wizard**.
+Alternatively, use the **Location Wizard** for guided setup: **Components → Proclaim → Location Wizard**.
 
-## Toolbar
+## Screenshot
+
+![The location screen](images/help-location.png)
+
+## Multi-Campus System
+
+The Location system enables content isolation across multiple campuses:
+
+1. Create a Joomla view access level for each campus (e.g., "Campus A", "Campus B").
+2. Assign each location the matching access level.
+3. Assign users to the appropriate view access level for their campus.
+4. Enable location filtering in **Component Options → Location Management**.
+5. Non-super-admin users will only see content from their authorized locations.
+
+Locations can be assigned to Messages, Series, Podcasts, and Servers.
+
+## Screen Reference
+
+<details>
+<summary><b>Toolbar</b></summary>
 
 | Button | Action |
 |--------|--------|
@@ -20,7 +39,7 @@ Alternatively, use the **Location Wizard** for guided setup: **Components -> Pro
 | **Cancel** | Discards changes and returns to the list |
 | **Help** | Opens this help page |
 
-## Fields
+</details>
 
 | Field | Description |
 |-------|-------------|
@@ -30,35 +49,33 @@ Alternatively, use the **Location Wizard** for guided setup: **Components -> Pro
 | **Landing Page** | Controls visibility on the Proclaim landing page. |
 | **Language** | Language assignment. |
 
-### Publishing Tab
+<details>
+<summary><b>Publishing tab</b></summary>
+
+![The Publishing tab](images/help-location-publishing.png)
 
 Created Date, Created By, Modified Date, Modified By.
 
-### Permissions Tab
+</details>
+
+<details>
+<summary><b>Access Control tab</b></summary>
+
+![The Access Control tab](images/help-location-access-control.png)
 
 Per-item access control for Delete, Edit, Edit State.
 
-## Multi-Campus System
+</details>
 
-The Location system enables content isolation across multiple campuses:
-
-1. Create a Joomla view access level for each campus (e.g., "Campus A", "Campus B").
-2. Assign each location the matching access level.
-3. Assign users to the appropriate view access level for their campus.
-4. Enable location filtering in **Component Options -> Location Management**.
-5. Non-super-admin users will only see content from their authorized locations.
-
-Locations can be assigned to Messages, Series, Podcasts, and Servers.
-
-## Tips
+## Quick Tips
 
 - For multi-campus churches, create a location per campus and assign matching Joomla view access levels.
-- Super administrators bypass location filtering -- they can see all content across all campuses.
+- Super administrators bypass location filtering — they can see all content across all campuses.
 - Use the Location Wizard for a guided walkthrough of the initial setup.
 
-## Related
+## Related Information
 
-- [[Help-locations]] -- Locations list view
-- [[Help-messages]] -- Messages list (location filter)
-- [[Multi-Campus-Admin-Guide]] -- Full multi-campus configuration guide
-- [[Multi-Campus-User-Guide]] -- End-user guide for multi-campus setups
+- [[Help-locations]] — Locations list view
+- [[Help-messages]] — Messages list (location filter)
+- [[Multi-Campus-Admin-Guide]] — Full multi-campus configuration guide
+- [[Multi-Campus-User-Guide]] — End-user guide for multi-campus setups

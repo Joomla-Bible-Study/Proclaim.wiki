@@ -1,14 +1,21 @@
 # Series
 
-## Overview
+## Description
 
 The Series list view displays all sermon series in Proclaim. Series group related messages together for organized browsing.
 
 ## How to Access
 
-**Components -> Proclaim -> Series**
+**Components → Proclaim → Series**
 
-## Toolbar
+## Screenshot
+
+![The series screen](images/help-series.png)
+
+## Screen Reference
+
+<details>
+<summary><b>Toolbar</b></summary>
 
 | Button | Action |
 |--------|--------|
@@ -16,7 +23,10 @@ The Series list view displays all sermon series in Proclaim. Series group relate
 | **Actions** | Dropdown: Publish, Unpublish, Archive, Check In, Trash, Batch |
 | **Help** | Opens this help page |
 
-## Columns
+</details>
+
+<details>
+<summary><b>Columns</b></summary>
 
 | Column | Description |
 |--------|-------------|
@@ -29,7 +39,10 @@ The Series list view displays all sermon series in Proclaim. Series group relate
 | **Language** | Language assignment |
 | **ID** | Unique database identifier |
 
-## Filters
+</details>
+
+<details>
+<summary><b>Filters</b></summary>
 
 | Filter | Description |
 |--------|-------------|
@@ -39,7 +52,10 @@ The Series list view displays all sermon series in Proclaim. Series group relate
 | **Location** | Filter by location (multi-campus) |
 | **Language** | Filter by language |
 
-## Batch Operations
+</details>
+
+<details>
+<summary><b>Batch Operations</b></summary>
 
 | Option | Description |
 |--------|-------------|
@@ -47,7 +63,9 @@ The Series list view displays all sermon series in Proclaim. Series group relate
 | **Access Level** | Change view access level |
 | **Location** | Assign to a different location |
 
-## Related
+</details>
 
-- [[Help-serie]] -- Series edit form
-- [[Help-messages]] -- Messages list (series appears as a filter)
+## Related Information
+
+- [[Help-serie]] — Series edit form
+- [[Help-messages]] — Messages list (series appears as a filter)

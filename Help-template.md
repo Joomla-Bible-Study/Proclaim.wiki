@@ -1,14 +1,21 @@
 # Template (Edit)
 
-## Overview
+## Description
 
 The Template edit screen uses a visual Layout Editor to configure how Proclaim content displays on the frontend. Each template manages 7 view contexts, allowing you to arrange elements, set link behaviors, and control display options through drag-and-drop.
 
 ## How to Access
 
-**Components -> Proclaim -> Templates**, then click **New** or click an existing template title.
+**Components → Proclaim → Templates**, then click **New** or click an existing template title.
 
-## Toolbar
+## Screenshot
+
+![The template screen](images/help-template.png)
+
+## Screen Reference
+
+<details>
+<summary><b>Toolbar</b></summary>
 
 | Button | Action |
 |--------|--------|
@@ -18,9 +25,10 @@ The Template edit screen uses a visual Layout Editor to configure how Proclaim c
 | **Cancel** | Discards changes and returns to the list |
 | **Help** | Opens this help page |
 
-## Tabs
+</details>
 
-### General Tab
+<details>
+<summary><b>General tab</b></summary>
 
 The General tab contains the template settings, terms & conditions, and filter configuration all in one view.
 
@@ -50,7 +58,12 @@ A section within the General tab for configuring terms displayed on the frontend
 
 Configure which search and filter tools appear on frontend list views. Located at the bottom of the General tab.
 
-### Layout Editor Tab
+</details>
+
+<details>
+<summary><b>Layout Editor tab</b></summary>
+
+![The Layout Editor tab](images/help-template-layout-editor.png)
 
 The Layout Editor provides 7 context tabs, one for each view type:
 
@@ -84,7 +97,12 @@ Each context contains a list of display elements that can be:
 
 Each context has a gear icon for additional view-level settings including filter display, pagination, and verse rendering options.
 
-### Media Tab
+</details>
+
+<details>
+<summary><b>Media tab</b></summary>
+
+![The Media tab](images/help-template-media.png)
 
 Configure media button appearance for this template:
 
@@ -96,25 +114,37 @@ Configure media button appearance for this template:
 | **Button Size** | Button dimensions |
 | **Player Settings** | Default player width, height, popup behavior |
 
-### Display Defaults Tab
+</details>
+
+<details>
+<summary><b>Display Defaults tab</b></summary>
+
+![The Display Defaults tab](images/help-template-display-defaults.png)
 
 Configure default verse and scripture display settings for this template.
 
-### Permissions Tab
+</details>
+
+<details>
+<summary><b>Access Control tab</b></summary>
+
+![The Access Control tab](images/help-template-access-control.png)
 
 Per-item access control for Delete, Edit, and Edit State. Only visible to users with `core.admin` permission.
 
-## Tips
+</details>
+
+## Quick Tips
 
 - **Template ID 1** is the default and cannot be unpublished. It serves as the fallback template.
-- Drag elements to reorder them -- the editor order matches the render order on the frontend.
+- Drag elements to reorder them — the editor order matches the render order on the frontend.
 - Use the **Landing Page** context to control which sections (Teachers, Series, Topics, Locations) appear and in what order.
 - For pixel-perfect control, use custom Template Codes (see [[Help-templatecode]]).
 - In multi-campus deployments, create separate templates per campus and assign via menu items.
-- The Layout Editor loads on demand -- switch to the tab and wait briefly for it to initialize.
+- The Layout Editor loads on demand — switch to the tab and wait briefly for it to initialize.
 
-## Related
+## Related Information
 
-- [[Help-templates]] -- Templates list view
-- [[Help-templatecode]] -- Template code editing
-- [[Help-templatecodes]] -- Template codes list
+- [[Help-templates]] — Templates list view
+- [[Help-templatecode]] — Template code editing
+- [[Help-templatecodes]] — Template codes list

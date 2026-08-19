@@ -1,43 +1,16 @@
 # Template Code (Edit)
 
-## Overview
+## Description
 
 The Template Code edit screen allows advanced users to create and edit custom PHP template files that control exactly how Proclaim content renders on the frontend. Template codes provide full control over HTML markup and PHP logic, going beyond the visual Layout Editor.
 
 ## How to Access
 
-**Components -> Proclaim -> Template Codes**, then click **New** or click an existing filename.
+**Components → Proclaim → Template Codes**, then click **New** or click an existing filename.
 
-## Toolbar
+## Screenshot
 
-| Button | Action |
-|--------|--------|
-| **Save** | Saves and stays on the edit screen |
-| **Save & Close** | Saves and returns to the template codes list |
-| **Save & New** | Saves and opens a blank form |
-| **Cancel** | Discards changes and returns to the list |
-| **Help** | Opens this help page |
-
-## Fields
-
-| Field | Description |
-|-------|-------------|
-| **Filename** | A descriptive name for this template code. |
-| **Type** | The template type (determines available code snippets). Cannot be changed after creation. |
-| **Template Code** | PHP/HTML code editor (CodeMirror) with syntax highlighting. |
-| **Status** | Published, Unpublished, or Trashed. |
-
-## Template Types
-
-| Type | Description |
-|------|-------------|
-| **Sermon List** | Controls the list view displaying multiple messages |
-| **Sermon** | Controls the detail view for a single message |
-| **Teachers List** | Controls the list view displaying teachers |
-| **Teacher** | Controls the detail view for a single teacher |
-| **Series List** | Controls the list view displaying series |
-| **Series Display** | Controls the detail view for a single series |
-| **Module** | Controls the output of the Proclaim module |
+![The templatecode screen](images/help-templatecode.png)
 
 ## Code Snippet Panel
 
@@ -91,17 +64,59 @@ The right sidebar contains clickable insertion buttons organized by category. Cl
 | Description | `$series->description` |
 | Image | `$series->image` |
 
-## Tips
+## Screen Reference
+
+<details>
+<summary><b>Toolbar</b></summary>
+
+| Button | Action |
+|--------|--------|
+| **Save** | Saves and stays on the edit screen |
+| **Save & Close** | Saves and returns to the template codes list |
+| **Save & New** | Saves and opens a blank form |
+| **Cancel** | Discards changes and returns to the list |
+| **Help** | Opens this help page |
+
+</details>
+
+<details>
+<summary><b>Fields</b></summary>
+
+| Field | Description |
+|-------|-------------|
+| **Filename** | A descriptive name for this template code. |
+| **Type** | The template type (determines available code snippets). Cannot be changed after creation. |
+| **Template Code** | PHP/HTML code editor (CodeMirror) with syntax highlighting. |
+| **Status** | Published, Unpublished, or Trashed. |
+
+</details>
+
+<details>
+<summary><b>Template Types</b></summary>
+
+| Type | Description |
+|------|-------------|
+| **Sermon List** | Controls the list view displaying multiple messages |
+| **Sermon** | Controls the detail view for a single message |
+| **Teachers List** | Controls the list view displaying teachers |
+| **Teacher** | Controls the detail view for a single teacher |
+| **Series List** | Controls the list view displaying series |
+| **Series Display** | Controls the detail view for a single series |
+| **Module** | Controls the output of the Proclaim module |
+
+</details>
+
+## Quick Tips
 
 - **Always back up** your template code before making changes.
 - **Test in development** before deploying to production.
 - The **Type** is locked after creation because changing it would invalidate existing code variables.
 - Use the snippet panel instead of typing variable names manually.
-- Do not modify default template codes -- create copies and customize those instead.
+- Do not modify default template codes — create copies and customize those instead.
 - Template codes must be linked to a template via the Template edit screen to take effect.
 
-## Related
+## Related Information
 
-- [[Help-templatecodes]] -- Template codes list view
-- [[Help-template]] -- Template edit (where codes are assigned)
-- [[Help-templates]] -- Templates list view
+- [[Help-templatecodes]] — Template codes list view
+- [[Help-template]] — Template edit (where codes are assigned)
+- [[Help-templates]] — Templates list view

@@ -1,14 +1,21 @@
 # Comments
 
-## Overview
+## Description
 
 The Comments list view serves as the moderation interface for all comments on messages in Proclaim. Review, approve, reject, and batch-manage comments from this screen.
 
 ## How to Access
 
-**Components -> Proclaim -> Comments**
+**Components → Proclaim → Comments**
 
-## Toolbar
+## Screenshot
+
+![The comments screen](images/help-comments.png)
+
+## Screen Reference
+
+<details>
+<summary><b>Toolbar</b></summary>
 
 | Button | Action |
 |--------|--------|
@@ -16,7 +23,10 @@ The Comments list view serves as the moderation interface for all comments on me
 | **Actions** | Dropdown: Publish, Unpublish, Archive, Check In, Trash, Batch |
 | **Help** | Opens this help page |
 
-## Columns
+</details>
+
+<details>
+<summary><b>Columns</b></summary>
 
 | Column | Description |
 |--------|-------------|
@@ -30,7 +40,10 @@ The Comments list view serves as the moderation interface for all comments on me
 | **Language** | Language assignment |
 | **ID** | Unique database identifier |
 
-## Filters
+</details>
+
+<details>
+<summary><b>Filters</b></summary>
 
 | Filter | Description |
 |--------|-------------|
@@ -40,20 +53,25 @@ The Comments list view serves as the moderation interface for all comments on me
 | **Location** | Filter by location (multi-campus) |
 | **Language** | Filter by language |
 
-## Batch Operations
+</details>
+
+<details>
+<summary><b>Batch Operations</b></summary>
 
 | Option | Description |
 |--------|-------------|
 | **Language** | Change language assignment |
 | **Access Level** | Change view access level |
 
-## Tips
+</details>
+
+## Quick Tips
 
 - Filter by **Unpublished** to quickly find comments awaiting moderation.
 - Published = approved and visible on the frontend. Unpublished = hidden.
 - Use Check In to release comments locked by another user's expired session.
 
-## Related
+## Related Information
 
-- [[Help-comment]] -- Comment edit form
-- [[Help-messages]] -- Messages list
+- [[Help-comment]] — Comment edit form
+- [[Help-messages]] — Messages list

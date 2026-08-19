@@ -1,14 +1,21 @@
 # Server (Edit)
 
-## Overview
+## Description
 
 The Server edit screen configures a media hosting platform. Servers define where and how media files are stored, embedded, and played. The form dynamically changes based on the selected server type, showing fields specific to each platform.
 
 ## How to Access
 
-**Components -> Proclaim -> Servers**, then click **New** or click an existing server name.
+**Components → Proclaim → Servers**, then click **New** or click an existing server name.
 
-## Toolbar
+## Screenshot
+
+![The server screen](images/help-server.png)
+
+## Screen Reference
+
+<details>
+<summary><b>Toolbar</b></summary>
 
 | Button | Action |
 |--------|--------|
@@ -18,9 +25,12 @@ The Server edit screen configures a media hosting platform. Servers define where
 | **Cancel** | Discards changes and returns to the list |
 | **Help** | Opens this help page |
 
-## Fields
+</details>
 
-### Details Tab
+<details>
+<summary><b>Details tab</b></summary>
+
+![The Details tab](images/help-server-details.png)
 
 | Field | Description |
 |-------|-------------|
@@ -29,7 +39,10 @@ The Server edit screen configures a media hosting platform. Servers define where
 | **Status** | Published, Unpublished, or Trashed. |
 | **Location** | Optional location assignment for multi-campus filtering. |
 
-### Server-Specific Fields
+</details>
+
+<details>
+<summary><b>Server-Specific Fields</b></summary>
 
 The form displays additional fields based on the selected server type. Each of the 16 addon types provides its own configuration:
 
@@ -54,24 +67,34 @@ The form displays additional fields based on the selected server type. Each of t
 
 Each addon also provides its own embed options that control how media files render on the frontend (player type, dimensions, autostart, popup behavior).
 
-### Publishing Tab
+</details>
+
+<details>
+<summary><b>Publishing</b></summary>
 
 Standard audit fields: Created Date, Created By, Modified Date, Modified By.
 
-### Permissions Tab
+</details>
+
+<details>
+<summary><b>Access Control tab</b></summary>
+
+![The Access Control tab](images/help-server-access-control.png)
 
 Per-item access control for Delete, Edit, and Edit State.
 
-## Tips
+</details>
+
+## Quick Tips
 
 - Create one server per hosting platform you use. Multiple media files can share the same server.
-- The YouTube server includes API quota tracking -- monitor usage in the Admin Center's YouTube Status tab.
+- The YouTube server includes API quota tracking — monitor usage in the Admin Center's YouTube Status tab.
 - For Vimeo and Wistia servers, metadata (title, duration, thumbnail) is automatically detected when creating media files.
 - The Google Drive server embeds documents, spreadsheets, and presentations directly in the page. Files must have link sharing enabled ("Anyone with the link can view").
 - In multi-campus setups, assign servers to locations if different campuses use different media hosting.
 
-## Related
+## Related Information
 
-- [[Help-servers]] -- Servers list view
-- [[Help-mediafile]] -- Media file entry (links to a server)
-- [[Help-admin]] -- Admin Center (YouTube Status tab)
+- [[Help-servers]] — Servers list view
+- [[Help-mediafile]] — Media file entry (links to a server)
+- [[Help-admin]] — Admin Center (YouTube Status tab)

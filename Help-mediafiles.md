@@ -1,14 +1,21 @@
 # Media Files
 
-## Overview
+## Description
 
 The Media Files list view displays all media file records in Proclaim. Media files represent audio, video, and document resources attached to messages, hosted across various server platforms.
 
 ## How to Access
 
-**Components -> Proclaim -> Media Files**
+**Components → Proclaim → Media Files**
 
-## Toolbar
+## Screenshot
+
+![The mediafiles screen](images/help-mediafiles.png)
+
+## Screen Reference
+
+<details>
+<summary><b>Toolbar</b></summary>
 
 | Button | Action |
 |--------|--------|
@@ -17,7 +24,10 @@ The Media Files list view displays all media file records in Proclaim. Media fil
 | **Empty Trash** | Permanently deletes trashed items (shown when viewing trash) |
 | **Help** | Opens this help page |
 
-## Columns
+</details>
+
+<details>
+<summary><b>Columns</b></summary>
 
 | Column | Description |
 |--------|-------------|
@@ -32,7 +42,10 @@ The Media Files list view displays all media file records in Proclaim. Media fil
 | **Stats** | Play count and download count |
 | **ID** | Unique database identifier |
 
-## Filters
+</details>
+
+<details>
+<summary><b>Filters</b></summary>
 
 | Filter | Description |
 |--------|-------------|
@@ -42,7 +55,10 @@ The Media Files list view displays all media file records in Proclaim. Media fil
 | **Access** | Filter by view access level |
 | **Language** | Filter by language |
 
-## Batch Operations
+</details>
+
+<details>
+<summary><b>Batch Operations</b></summary>
 
 | Option | Description |
 |--------|-------------|
@@ -53,15 +69,17 @@ The Media Files list view displays all media file records in Proclaim. Media fil
 | **Media Type** | Change the media type classification |
 | **Link Type** | Change the link behavior |
 
-## Tips
+</details>
+
+## Quick Tips
 
 - Use `id:123` in the search box to quickly find a media file by its database ID.
-- The Stats column shows play and download counts -- useful for identifying popular content.
+- The Stats column shows play and download counts — useful for identifying popular content.
 - A lock icon on a row indicates the item is checked out by another user. Use **Check In** to release it.
 - Sortable columns: Ordering, Status, Study Title, Create Date, Access, ID.
 
-## Related
+## Related Information
 
-- [[Help-mediafile]] -- Media file edit form
-- [[Help-messages]] -- Messages that media files attach to
-- [[Help-servers]] -- Servers list (hosting platforms)
+- [[Help-mediafile]] — Media file edit form
+- [[Help-messages]] — Messages that media files attach to
+- [[Help-servers]] — Servers list (hosting platforms)

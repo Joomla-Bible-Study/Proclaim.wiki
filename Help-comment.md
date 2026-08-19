@@ -1,14 +1,21 @@
 # Comment (Edit)
 
-## Overview
+## Description
 
 The Comment form creates or edits a comment associated with a specific message. Comments provide feedback and discussion on individual sermons. This form also serves as the moderation interface for reviewing submitted comments.
 
 ## How to Access
 
-**Components -> Proclaim -> Comments**, then click **New** or click an existing comment.
+**Components → Proclaim → Comments**, then click **New** or click an existing comment.
 
-## Toolbar
+## Screenshot
+
+![The comment screen](images/help-comment.png)
+
+## Screen Reference
+
+<details>
+<summary><b>Toolbar</b></summary>
 
 | Button | Action |
 |--------|--------|
@@ -17,7 +24,10 @@ The Comment form creates or edits a comment associated with a specific message. 
 | **Cancel** | Discards changes and returns to the list |
 | **Help** | Opens this help page |
 
-## Fields
+</details>
+
+<details>
+<summary><b>Fields</b></summary>
 
 | Field | Description |
 |-------|-------------|
@@ -29,13 +39,15 @@ The Comment form creates or edits a comment associated with a specific message. 
 | **Status** | Published (approved) or Unpublished (pending/rejected). |
 | **Language** | Language assignment. |
 
-## Tips
+</details>
+
+## Quick Tips
 
 - Use **Status** to moderate comments: Published = visible, Unpublished = hidden.
 - Setting a comment to Unpublished hides it without deleting it, allowing you to reconsider moderation decisions.
 - Review pending comments regularly to keep discussions active.
 
-## Related
+## Related Information
 
-- [[Help-comments]] -- Comments list (moderation interface)
-- [[Help-message]] -- Message edit form
+- [[Help-comments]] — Comments list (moderation interface)
+- [[Help-message]] — Message edit form
