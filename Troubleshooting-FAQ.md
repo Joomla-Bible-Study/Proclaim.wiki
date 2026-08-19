@@ -472,10 +472,11 @@ After installing Proclaim for the first time:
 
 If you can't find a solution here:
 
-1. **Documentation** - [https://github.com/Joomla-Bible-Study/Proclaim/wiki](https://github.com/Joomla-Bible-Study/Proclaim/wiki)
-2. **Community Forum** - [https://www.christianwebministries.org/forum.html](https://www.christianwebministries.org/forum.html)
-3. **GitHub Issues** - [https://github.com/Joomla-Bible-Study/Proclaim/issues](https://github.com/Joomla-Bible-Study/Proclaim/issues)
-4. **Email Support** - info@christianwebministries.org
+1. **Ask a question** — [GitHub Discussions](https://github.com/Joomla-Bible-Study/Proclaim/discussions). This is where the community conversation happens.
+2. **Help with your own site** — [Proclaim Support](https://www.christianwebministries.org/support/support.html), for private or account-related help.
+3. **Report a bug** — [GitHub Issues](https://github.com/Joomla-Bible-Study/Proclaim/issues). Code issues are tracked there, in the open.
+4. **Documentation** — [this wiki](https://github.com/Joomla-Bible-Study/Proclaim/wiki) and [christianwebministries.org](https://www.christianwebministries.org/documentation/proclaim.html).
+5. **Security problems** — privately to info@christianwebministries.org, never a public tracker.
 
 When reporting issues, please include:
 - Proclaim version (check **Components → Proclaim → Control Panel**)
