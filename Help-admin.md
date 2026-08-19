@@ -1,8 +1,10 @@
-# Admin Center
+# Administration
 
 ## Description
 
-The Admin Center is the central administration hub for Proclaim. It provides tools for database maintenance, backup and restore, content archiving, asset verification, analytics, CSV import, and YouTube API health monitoring.
+Proclaim's control room. Everything that is not day-to-day content editing lives
+here: maintenance tools, global settings, import and migration, styling, and
+your visitor numbers.
 
 ## How to Access
 
@@ -10,67 +12,136 @@ The Admin Center is the central administration hub for Proclaim. It provides too
 
 ## Screenshot
 
-![The admin screen](images/help-admin.png)
+![The Administration screen](images/help-admin.png)
+
+## What You Can Do Here
+
+| I want to… | Go to |
+|---|---|
+| Fix something that looks broken | [Administrations Tools](#administrations-tools) → **DataBase Fix** |
+| Back up my content | [Administrations Tools](#administrations-tools) → **Backup / Restore** |
+| Change how Proclaim behaves everywhere | [Administrative Parameters](#administrative-parameters) and [System Defaults](#system-defaults) |
+| Style Proclaim to match my site | [Custom CSS](#custom-css) |
+| Bring in a spreadsheet of old sermons | [CSV Import](#csv-import) |
+| See how many people are watching | [Analytics](#analytics) |
+| Find out why YouTube stopped working | [YouTube Status](#youtube-status) |
+
+## The Tabs
+
+There are thirteen. Most sites use three or four of them and never touch the
+rest.
+
+### Administrations Tools
+
+The maintenance buttons. This is the tab you want when something is wrong.
+
+| Button | What it does |
+|---|---|
+| **DataBase Fix** | Checks Proclaim's tables and repairs structural problems. Run after every update |
+| **Backup / Restore** | Exports Proclaim's data, and restores it. See [[Help-cwmbackup]] |
+| **Archive** | Moves old messages out of everyday lists without deleting them. See [[Help-cwmarchive]] |
+| **Check Assets** | Reports and tidies permission records. See [[Help-cwmassets]] |
+| **Alias Entries** | Regenerates URL aliases |
+| **Location Wizard** | Guided setup for multi-campus locations |
+| **Scheduled Tasks** | Proclaim's scheduled jobs, such as playlist sync |
+| **Schema.org Sync** | Refreshes structured data used by search engines |
+
+> [!TIP]
+> If a page misbehaves after an update, **DataBase Fix** is the first thing to
+> try. It is quick and never deletes content.
+
+### Administrative Parameters
+
+Global behaviour for the component — how Proclaim treats uploads, defaults and
+integrations. Includes the AI provider settings used for topic suggestions.
+
+### System Defaults
+
+The starting values new records get, so you are not setting the same things on
+every message.
+
+### System Player Tools
+
+Bulk changes to media players and popups across existing records — useful after
+switching how you host media.
+
+### Proclaim! Conversion
+
+Converts data from a Proclaim or Biblestudy install. See
+[[Guide-Import-and-Migrate]].
+
+### 9.x Upgrade
+
+Appears only when there is a 9.x install to bring forward. See
+[[Upgrading-From-9x]].
+
+### Image Tools
+
+Bulk image work — regenerating thumbnails and tidying up image records.
+
+### Custom CSS
+
+Your own CSS for every Proclaim page on the site. It is stored in Proclaim's
+settings rather than a file, so an update leaves it alone and a backup includes
+it. See [[Guide-Control-How-Proclaim-Looks]].
+
+### Scripture
+
+Settings for scripture lookup and the Bible versions offered on the message
+form.
+
+### CSV Import
+
+Bulk import of messages from a spreadsheet, creating teachers and series it does
+not already have. See [[Guide-Import-and-Migrate]].
+
+### Server Migration
+
+Moves media records from one server to another — for example when your
+recordings move from your own site to YouTube.
+
+### Analytics
+
+Views, media plays, downloads and podcast downloads over time. GDPR-aware, so
+visitors who opt out are not counted. Reports can be printed.
+
+### YouTube Status
+
+Your YouTube API quota and recent sync activity. Check here when YouTube data
+stops updating — a hit quota stops sync silently.
 
 ## Screen Reference
 
 <details>
 <summary><b>Toolbar</b></summary>
 
-| Button | Action |
-|--------|--------|
-| **Options** | Opens Component Options for configuring global settings |
-| **Help** | Opens this help page |
+| Button | What it does |
+|---|---|
+| **Save** / **Save & Close** | Saves the settings on this screen |
+| **Options** | Opens Joomla's Component Options for Proclaim |
+| **Section Permissions** | Per-section permissions. See [[Help-cwmpermissions]] |
+| **Help** | Opens this page |
 
 </details>
 
 <details>
-<summary><b>Database tab</b></summary>
+<summary><b>Administrative Parameters tab</b></summary>
 
-Check and repair Proclaim database tables. Use this after upgrades or if you encounter data inconsistencies.
-
-- **Check Tables** — Verifies all Proclaim database tables have the correct structure
-- **Fix Tables** — Repairs any structural issues found during the check
-- **Reset Hits** — Resets the hit counter for all messages to zero. Displays a confirmation dialog before proceeding since this action cannot be undone.
+![The Administrative Parameters tab](images/help-admin-administrative-parameters.png)
 
 </details>
 
 <details>
-<summary><b>Backup tab</b></summary>
+<summary><b>System Defaults tab</b></summary>
 
-Export and import Proclaim data. See [[Help-cwmbackup]] for full details.
-
-- **Download Backup** — Generates an SQL file and downloads it
-- **Save to Server** — Saves the backup to `/media/com_proclaim/backup/`
-- **Import** — Restore from uploaded file, server backup, or tmp folder
+![The System Defaults tab](images/help-admin-system-defaults.png)
 
 </details>
 
 <details>
-<summary><b>Archive tab</b></summary>
+<summary><b>Custom CSS tab</b></summary>
 
-Bulk-archive older messages by timeframe. See [[Help-cwmarchive]] for full details.
-
-</details>
-
-<details>
-<summary><b>Assets tab</b></summary>
-
-Verify and fix Joomla asset permissions for all Proclaim items. Use this if you encounter permission errors on specific records.
-
-</details>
-
-<details>
-<summary><b>Analytics tab</b></summary>
-
-![The Analytics tab](images/help-admin-analytics.png)
-
-Dashboard showing message views, media plays, downloads, and engagement trends. Features include:
-- Chart.js visualizations with date range selection
-- Five drill-down levels (overview, category, item, detail, event)
-- Printable report (Print Report button opens clean HTML)
-- GDPR opt-out support
-- Archived item indicators with status filter
+![The Custom CSS tab](images/help-admin-custom-css.png)
 
 </details>
 
@@ -79,7 +150,12 @@ Dashboard showing message views, media plays, downloads, and engagement trends. 
 
 ![The CSV Import tab](images/help-admin-csv-import.png)
 
-Bulk import messages from CSV files. Supports 15 fields including title, date, teacher, series, topics, scripture, and more. Processes in batches of 25 records with automatic entity creation for teachers, series, and topics that don't already exist.
+</details>
+
+<details>
+<summary><b>Analytics tab</b></summary>
+
+![The Analytics tab](images/help-admin-analytics.png)
 
 </details>
 
@@ -88,54 +164,46 @@ Bulk import messages from CSV files. Supports 15 fields including title, date, t
 
 ![The YouTube Status tab](images/help-admin-youtube-status.png)
 
-YouTube API health card showing:
-- Current quota usage and remaining quota
-- API key status and connectivity
-- Self-correcting quota detection
-- Usage-based quota display
-- API call log viewer
-
-</details>
-
-The Options button opens the component configuration with these sections:
-
-<details>
-<summary><b>General Settings</b></summary>
-
-Upload settings (allowed extensions, MIME types, size limits), Help URL template, media defaults, thumbnail sizes, scripture providers, AI assistant configuration (provider, API key, model).
-
 </details>
 
 <details>
-<summary><b>Location Management</b></summary>
+<summary><b>Other tabs</b></summary>
 
-Enable location-based content filtering, location-to-access-level group mapping.
+![System Player Tools](images/help-admin-system-player-tools.png)
 
-</details>
+![Image Tools](images/help-admin-image-tools.png)
 
-<details>
-<summary><b>Integrations</b></summary>
+![Scripture](images/help-admin-scripture.png)
 
-Toggle VirtueMart and DOCman integration.
+![Server Migration](images/help-admin-server-migration.png)
 
-</details>
-
-<details>
-<summary><b>Access Control</b></summary>
-
-Standard Joomla ACL configuration for the component.
+![Proclaim Conversion](images/help-admin-proclaim-conversion.png)
 
 </details>
 
-<details>
-<summary><b>Text Filters</b></summary>
+## Quick Tips
 
-HTML filtering settings for editor content.
+- **DataBase Fix** and **Check Assets** never delete your content. When you are
+  not sure what is wrong, they are safe first moves.
+- Take a backup before updating Proclaim, before a large import, and before any
+  upgrade.
+- Proclaim has two settings screens: this one, and Joomla's **Options** via the
+  toolbar. Custom CSS and most maintenance live here.
 
-</details>
+## If Something Goes Wrong
+
+| What you see | What to check |
+|---|---|
+| A page errors after an update | Run **DataBase Fix**, then reload |
+| Permissions behave oddly | **Check Assets**, then run **Clean Up** if counts are above zero |
+| YouTube data stopped updating | **YouTube Status** — you have probably hit the daily quota |
+| Analytics are empty | Tracking may be off in Options, or visitors have opted out |
 
 ## Related Information
 
-- [[Help-cwmbackup]] — Backup & Restore details
-- [[Help-cwmarchive]] — Archive utility details
-- [[Help-proclaim]] — Component overview
+- [[Guide-Maintain-Your-Site]] — a maintenance routine that works
+- [[Help-cwmbackup]] — backup and restore
+- [[Help-cwmarchive]] — archiving
+- [[Help-cwmassets]] — permission records
+- [[Help-cwmpermissions]] — per-section permissions
+- [[Guide-Import-and-Migrate]] — CSV import, migration and upgrades
