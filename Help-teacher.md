@@ -72,19 +72,6 @@ A fuller record makes a better teacher page for visitors.
 </details>
 
 <details>
-<summary><b>Contact tab</b></summary>
-
-| Field | Description |
-|-------|-------------|
-| **Phone** | Phone number with intl-tel-input international formatter (auto-detects country, validates format). |
-| **Email** | Contact email address. |
-| **Address** | Physical mailing address. |
-| **Website** | Personal or ministry website URL. |
-| **Joomla Contact** | Link to a Joomla Contact component record (modal picker). |
-
-</details>
-
-<details>
 <summary><b>Biography tab</b></summary>
 
 ![The Biography tab](images/help-teacher-biography.png)
@@ -109,11 +96,21 @@ A fuller record makes a better teacher page for visitors.
 </details>
 
 <details>
-<summary><b>Image tab</b></summary>
+<summary><b>Messages tab</b></summary>
 
-| Field | Description |
-|-------|-------------|
-| **Teacher Image** | Profile photo via Joomla media picker. |
+![The Messages tab](images/help-teacher-messages.png)
+
+Everything attributed to this teacher. Read-only, and the quickest way to
+check a message went to the right person.
+
+</details>
+
+<details>
+<summary><b>Schema.org tab</b></summary>
+
+![The Schema.org tab](images/help-teacher-schema-org.png)
+
+Structured data describing this teacher as a `Person` for search engines.
 
 </details>
 
@@ -132,6 +129,28 @@ Created Date, Created By, Created By Alias, Modified Date, Modified By.
 ![The Access Control tab](images/help-teacher-access-control.png)
 
 Per-item access control for Delete, Edit, and Edit State.
+
+</details>
+
+<details>
+<summary><b>Contact fields, on the Details tab</b></summary>
+
+| Field | Description |
+|-------|-------------|
+| **Phone** | Phone number with intl-tel-input international formatter (auto-detects country, validates format). |
+| **Email** | Contact email address. |
+| **Address** | Physical mailing address. |
+| **Website** | Personal or ministry website URL. |
+| **Joomla Contact** | Link to a Joomla Contact component record (modal picker). |
+
+</details>
+
+<details>
+<summary><b>Image fields, on the Details tab</b></summary>
+
+| Field | Description |
+|-------|-------------|
+| **Teacher Image** | Profile photo via Joomla media picker. |
 
 </details>
 

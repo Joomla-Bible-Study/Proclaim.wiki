@@ -66,7 +66,7 @@ Full detail: [[Guide-Set-Up-Podcasting]]
 </details>
 
 <details>
-<summary><b>Details tab</b></summary>
+<summary><b>General tab</b></summary>
 
 | Field | Description |
 |-------|-------------|
@@ -88,7 +88,28 @@ Full detail: [[Guide-Set-Up-Podcasting]]
 </details>
 
 <details>
-<summary><b>iTunes/Apple Podcasts Settings tab</b></summary>
+<summary><b>Feed Owner tab</b></summary>
+
+![The Feed Owner tab](images/help-podcast-feed-owner.png)
+
+Editor name and email. Apple requires a working address here.
+
+</details>
+
+<details>
+<summary><b>Podcast Images tab</b></summary>
+
+| Field | Description |
+|-------|-------------|
+| **Podcast Image** | Main artwork. Apple requires 1400x1400 min, 3000x3000 max, JPEG or PNG. |
+| **Podcast Logo** | Logo image for feed metadata. |
+| **Subscribe Button Image** | Image for the subscribe button on the frontend. |
+| **Alternate Subscription Image** | Alternative subscription image. |
+
+</details>
+
+<details>
+<summary><b>RSS Settings tab</b></summary>
 
 | Field | Description |
 |-------|-------------|
@@ -102,19 +123,17 @@ Full detail: [[Guide-Set-Up-Podcasting]]
 </details>
 
 <details>
-<summary><b>Image tab</b></summary>
+<summary><b>Podcasting 2.0 tab</b></summary>
 
-| Field | Description |
-|-------|-------------|
-| **Podcast Image** | Main artwork. Apple requires 1400x1400 min, 3000x3000 max, JPEG or PNG. |
-| **Podcast Logo** | Logo image for feed metadata. |
-| **Subscribe Button Image** | Image for the subscribe button on the frontend. |
-| **Alternate Subscription Image** | Alternative subscription image. |
+![The Podcasting 2.0 tab](images/help-podcast-podcasting-2-0.png)
+
+Newer podcast namespace tags — funding, ownership and similar — used by apps
+that support them and ignored by those that do not.
 
 </details>
 
 <details>
-<summary><b>Feed Settings tab</b></summary>
+<summary><b>Episode Options tab</b></summary>
 
 | Field | Description |
 |-------|-------------|
@@ -127,7 +146,7 @@ Full detail: [[Guide-Set-Up-Podcasting]]
 </details>
 
 <details>
-<summary><b>Subscription Settings tab</b></summary>
+<summary><b>Subscription tab</b></summary>
 
 | Field | Description |
 |-------|-------------|

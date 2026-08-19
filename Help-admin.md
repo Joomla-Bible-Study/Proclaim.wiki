@@ -181,6 +181,16 @@ stops updating — a hit quota stops sync silently.
 
 </details>
 
+<details>
+<summary><b>Administrations Tools tab</b></summary>
+
+![The Administrations Tools tab](images/help-admin-administrations-tools.png)
+
+The maintenance buttons — DataBase Fix, Backup / Restore, Archive, Check
+Assets, Alias Entries, Location Wizard, Scheduled Tasks and Schema.org Sync.
+
+</details>
+
 ## Quick Tips
 
 - **DataBase Fix** and **Check Assets** never delete your content. When you are

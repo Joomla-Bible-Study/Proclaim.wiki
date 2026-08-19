@@ -91,6 +91,15 @@ Per-item access control for Delete, Edit, Edit State.
 
 </details>
 
+<details>
+<summary><b>Details tab</b></summary>
+
+![The Details tab](images/help-location-details.png)
+
+The location name and its access level.
+
+</details>
+
 ## Quick Tips
 
 - For multi-campus churches, create a location per campus and assign matching Joomla view access levels.

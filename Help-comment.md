@@ -60,6 +60,15 @@ The Comment form creates or edits a comment associated with a specific message. 
 
 </details>
 
+<details>
+<summary><b>Details tab</b></summary>
+
+![The Details tab](images/help-comment-details.png)
+
+The comment text and who wrote it.
+
+</details>
+
 ## Quick Tips
 
 - Use **Status** to moderate comments: Published = visible, Unpublished = hidden.

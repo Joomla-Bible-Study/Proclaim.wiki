@@ -107,7 +107,7 @@ Full detail: [[Help-mediafile]] · [[Guide-Add-Audio-and-Video]]
 </details>
 
 <details>
-<summary><b>Details tab</b></summary>
+<summary><b>Message Details tab</b></summary>
 
 The Details tab is the primary editing area, split into a left content column and a right sidebar column.
 
@@ -182,6 +182,17 @@ The Item Information tab contains classification, filtering, and metadata fields
 | **Suggest Topics** | Button that uses AI to analyze the message content and suggest relevant topics. Matched existing topics can be added directly; new keyword suggestions can be created as new topics. |
 | **Message Type** | Classification by format (e.g., Sunday Sermon, Wednesday Study, Devotional). |
 | **Thumbnail** | Legacy thumbnail field (hidden, maintained for backward compatibility). |
+
+</details>
+
+<details>
+<summary><b>Schema.org tab</b></summary>
+
+![The Schema.org tab](images/help-message-schema-org.png)
+
+Structured data for search engines. Proclaim publishes each message as a
+`SermonPage` so search results can show the speaker, date and series.
+Values left blank fall back to the message itself.
 
 </details>
 

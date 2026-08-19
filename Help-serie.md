@@ -53,18 +53,33 @@ blank and Proclaim assigns the next available one.
 
 </details>
 
-| Field | Description |
-|-------|-------------|
-| **Series Title** | Required. The name of the series. |
-| **Alias** | URL-friendly slug. Auto-generated if left blank. |
-| **Teacher** | Default teacher for this series (TeacherList dropdown). |
-| **Description** | Full description of the series (editor). |
-| **Location** | Location assignment for multi-campus filtering. |
-| **Landing Page** | Controls visibility on the Proclaim landing page. |
-| **Status** | Published, Unpublished, or Trashed. |
-| **Access** | Joomla view access level. |
-| **Language** | Language assignment. |
-| **Image** | Series image via Joomla media picker. Recommended: 800x450 pixels (16:9 ratio). |
+<details>
+<summary><b>Details tab</b></summary>
+
+![The Details tab](images/help-serie-details.png)
+
+The series title, description and image.
+
+</details>
+
+<details>
+<summary><b>Messages from this Series tab</b></summary>
+
+![The Messages from this Series tab](images/help-serie-messages-from-this-series.png)
+
+What is currently in the series, in order. Messages are assigned from the
+message form, not here.
+
+</details>
+
+<details>
+<summary><b>Schema.org tab</b></summary>
+
+![The Schema.org tab](images/help-serie-schema-org.png)
+
+Structured data describing the series for search engines.
+
+</details>
 
 <details>
 <summary><b>Publishing tab</b></summary>

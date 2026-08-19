@@ -56,7 +56,7 @@ Full detail: [[Guide-Set-Up-Podcasting]]
 </details>
 
 <details>
-<summary><b>General</b></summary>
+<summary><b>General Items tab</b></summary>
 
 | Field | Description |
 |-------|-------------|
@@ -101,7 +101,7 @@ Fields below the Server dropdown change based on the selected addon:
 </details>
 
 <details>
-<summary><b>Media Options</b></summary>
+<summary><b>Options tab</b></summary>
 
 Server-addon-specific display and player settings:
 
@@ -120,7 +120,7 @@ Server-addon-specific display and player settings:
 </details>
 
 <details>
-<summary><b>Chapters & Tracks Tab *(10.2.0+)*</b></summary>
+<summary><b>Chapters & Tracks tab</b></summary>
 
 | Field | Description |
 |-------|-------------|

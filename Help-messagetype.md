@@ -66,6 +66,15 @@ Per-item access control for Delete, Edit, Edit State.
 
 </details>
 
+<details>
+<summary><b>Details tab</b></summary>
+
+![The Details tab](images/help-messagetype-details.png)
+
+The message type name.
+
+</details>
+
 ## Quick Tips
 
 - Only published message types appear as options when editing messages.
