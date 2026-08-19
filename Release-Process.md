@@ -57,31 +57,41 @@ Then confirm the update is genuinely **offered**: on a role=test site at the pre
 - Write / update `What's-New-vX.Y.md` (manual — the tooling doesn't create it).
 - Check off completed items in `Tasks.md`.
 
-### Open the next cycle — do not skip this
+### Confirm the next cycle opened
 
-```bash
-composer version -- -v <next.patch>-dev     # e.g. 10.5.11-dev
-```
+As of **cwm/build-tools v1.32.0** this is automatic: `cwm-release` advances
+`active_development` to the next patch version when it writes `current` and
+`next.*`. Proclaim sets `versionTracking.activeDevelopment.devSuffix` to `-dev`
+in `cwm-build.config.json`, so a release of `10.5.11` reopens the cycle at
+`10.5.12-dev`.
 
-`cwm-release` writes `current` and `next.*` in `build/versions.json` and
-**deliberately leaves `active_development` alone** — it is the dev-side
-pointer, and advancing it is a separate decision. So immediately after a
-release `active_development` equals the version that just shipped, and every
-`@since __DEPLOY_VERSION__` written from that moment resolves to an
-already-released version.
-
-This is not hypothetical. `VersionTracker`'s own docblock records that Proclaim
-*"shipped three patch releases with `active_development` still pointing at the
-previous version, which fed incorrect `@since` PHPDoc tags into downstream
-PRs"*, and v10.5.10 made it four. Nothing fails loudly when it is missed — the
-tags are simply wrong, in merged code, until someone notices.
-
-Confirm afterwards:
+Check it landed:
 
 ```bash
 python3 -c "import json;d=json.load(open('build/versions.json'));print(d['active_development']['version'])"
-# must be the NEXT version with -dev, not the one just released
+# expect the NEXT version with -dev — never the one just released
 ```
+
+If it still names the released version, the release step did not run or the
+config was lost. Open the cycle by hand and find out why:
+
+```bash
+composer version -- -v <next.patch>-dev     # e.g. 10.5.12-dev
+```
+
+> ⚠️ `devSuffix` defaults to **empty** in build-tools, and the `component`
+> profile does not set it. If that override is ever dropped, cycles reopen
+> unsuffixed — and `build/test-upgrade.sh`, which refuses when the package
+> manifest and the version being released disagree, can no longer tell a
+> genuine mismatch from a cycle that was never opened.
+
+Why this matters: `active_development` is what `@since __DEPLOY_VERSION__`
+resolves to. Left on the released version, every tag written afterwards names
+something already published, and nothing fails — the build succeeds, the
+release publishes, and the tags are simply wrong in merged code until someone
+reads them. `VersionTracker`'s docblock records three such releases before
+v10.5.10 made it four, which is what prompted
+[cwm-build-tools#153](https://github.com/Joomla-Bible-Study/cwm-build-tools/issues/153).
 
 ### Close the milestone
 
