@@ -16,12 +16,25 @@ type picker.
 > platforms later, create a new server and move media across with
 > **Administration → Server Migration**.
 
-## Before You Start
+## What you get at each level
 
-Resi needs three values from your Resi account: an account ID, a client ID and a
-client secret.
+| Level | You supply | You get |
+|---|---|---|
+| **1** | Nothing | Paste a Resi video or stream URL; it embeds and plays |
+| **2** | Account ID, client ID and secret | Connection testing against your Resi account |
+
+Resi has no description sync, statistics or playlist support in Proclaim.
 
 ## Set Up the Server
+
+1. Choose **Resi** as the type, give the server a name, and **Save & Close**.
+
+That is enough. Resi videos and live streams embed and play from their URL with
+no credentials at all.
+
+### Optional — connect your Resi account
+
+Only needed if you want Proclaim to talk to the Resi API.
 
 1. In your Resi dashboard, find your **Account ID** — it also appears in your
    live stream URL.
@@ -40,15 +53,6 @@ client secret.
 > Resi is often paired with YouTube: Resi does the streaming, YouTube holds the
 > recording. If that is your setup, set the YouTube server's stream mode to
 > **External**.
-
-## What you get at each level
-
-| Level | You supply | You get |
-|---|---|---|
-| **1** | Nothing | Paste a Resi video or stream URL; it embeds and plays |
-| **2** | Account ID, client ID and secret | Connection testing against your Resi account |
-
-Resi has no description sync, statistics or playlist support in Proclaim.
 
 ## Screen Reference
 

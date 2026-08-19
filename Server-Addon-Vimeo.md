@@ -16,16 +16,28 @@ type picker.
 > platforms later, create a new server and move media across with
 > **Administration → Server Migration**.
 
-## Before You Start
+## What you get at each level
 
-Embedding works without any credentials. An **access token** is only needed to
-browse your own videos from inside Proclaim.
+| Level | You supply | You get |
+|---|---|---|
+| **1** | Nothing | Paste a Vimeo URL; it embeds and plays |
+| **2** | Access token and user ID | Browse your videos, pull metadata in, play statistics, description sync |
+
+There is no OAuth level for Vimeo. A paid Vimeo plan is required for the API,
+but level 1 works on any account.
+
+## Set Up the Server
+
+Choose **Vimeo**, give the server a name, and **Save & Close**. Vimeo videos
+embed and play from their URL with no credentials.
+
+### Optional — add an access token
+
+Only needed to browse your own videos from inside Proclaim and to sync metadata.
 
 > [!NOTE]
 > The Vimeo API requires a paid Vimeo plan. Free accounts can still be embedded
 > by URL.
-
-## Set Up the Server
 
 1. Create an app on the [Vimeo Developer portal](https://developer.vimeo.com/apps)
    and generate a personal access token with **Authenticated** access.
@@ -44,16 +56,6 @@ Step-by-step with screenshots: [[Vimeo-API-Setup]]
 > [!TIP]
 > **Do Not Track (GDPR)** stops Vimeo setting tracking cookies. Worth turning on
 > if your site makes privacy commitments.
-
-## What you get at each level
-
-| Level | You supply | You get |
-|---|---|---|
-| **1** | Nothing | Paste a Vimeo URL; it embeds and plays |
-| **2** | Access token and user ID | Browse your videos, pull metadata in, play statistics, description sync |
-
-There is no OAuth level for Vimeo. A paid Vimeo plan is required for the API,
-but level 1 works on any account.
 
 ## Screen Reference
 

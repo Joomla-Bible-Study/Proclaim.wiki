@@ -16,12 +16,23 @@ type picker.
 > platforms later, create a new server and move media across with
 > **Administration → Server Migration**.
 
-## Before You Start
+## What you get at each level
 
-Embedding works without credentials. An **API token** is only needed to browse
-your Wistia library from inside Proclaim.
+| Level | You supply | You get |
+|---|---|---|
+| **1** | Nothing | Paste a Wistia URL; it embeds and plays |
+| **2** | API token and project ID | Browse your library, pull metadata in, play statistics, description sync |
+
+There is no OAuth level for Wistia.
 
 ## Set Up the Server
+
+Choose **Wistia**, give the server a name, and **Save & Close**. Wistia videos
+embed and play from their URL with no credentials.
+
+### Optional — add an API token
+
+Only needed to browse your library from inside Proclaim and to sync metadata.
 
 1. In Wistia, go to **Account Settings** and generate an API token.
 2. Paste it into **Wistia API Token**.
@@ -37,15 +48,6 @@ your Wistia library from inside Proclaim.
 > [!TIP]
 > **Resumable** lets a viewer pick up where they left off, which suits long
 > sermons.
-
-## What you get at each level
-
-| Level | You supply | You get |
-|---|---|---|
-| **1** | Nothing | Paste a Wistia URL; it embeds and plays |
-| **2** | API token and project ID | Browse your library, pull metadata in, play statistics, description sync |
-
-There is no OAuth level for Wistia.
 
 ## Screen Reference
 

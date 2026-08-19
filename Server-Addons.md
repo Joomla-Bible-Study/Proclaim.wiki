@@ -19,24 +19,31 @@ This page compares them. Each has its own page for the detail.
 
 ## Which one do I need?
 
-| If your media is… | Use | Setup needed |
-|---|---|---|
-| On YouTube | [[Server-Addon-YouTube]] | API key; OAuth for write access |
-| On Vimeo | [[Server-Addon-Vimeo]] | Access token to browse; embedding works without |
-| On Wistia | [[Server-Addon-Wistia]] | API token to browse; embedding works without |
-| Streamed through Resi | [[Server-Addon-Resi]] | Account ID, client ID and secret |
-| Uploaded to your own site | [[Server-Addon-Local]] | Upload path |
-| At a direct URL elsewhere | [[Server-Addon-Direct-Link]] | Server path and protocol |
-| On a platform with an embed snippet | [[Server-Addon-Embed-Code]] | None |
-| On a Facebook page | [[Server-Addon-Facebook]] | None |
-| On Dailymotion | [[Server-Addon-Dailymotion]] | None |
-| On Rumble | [[Server-Addon-Rumble]] | None |
-| On SoundCloud | [[Server-Addon-SoundCloud]] | None |
-| In Google Drive | [[Server-Addon-Google-Drive]] | None, but files must be shared publicly |
-| A Joomla article on this site | [[Server-Addon-Article]] | None |
-| A VirtueMart product | [[Server-Addon-VirtueMart]] | None |
-| A DOCman document | [[Server-Addon-DOCman]] | None |
-| From a pre-Proclaim install | [[Server-Addon-Legacy]] | Do not use for new media |
+Nothing in the **To get started** column is an API key. Every addon plays media
+without credentials; the last column is what you *may* add later.
+
+| If your media is… | Use | To get started | Optional — adds |
+|---|---|---|---|
+| On YouTube | [[Server-Addon-YouTube]] | Nothing | API key → browse your channel, metadata, statistics. OAuth → write back, captions, live broadcasts |
+| On Vimeo | [[Server-Addon-Vimeo]] | Nothing | Access token → browse your videos, metadata, statistics |
+| On Wistia | [[Server-Addon-Wistia]] | Nothing | API token → browse your library, metadata, statistics |
+| Streamed through Resi | [[Server-Addon-Resi]] | Nothing | Account and client credentials → connection testing |
+| Uploaded to your own site | [[Server-Addon-Local]] | An upload path | — |
+| At a direct URL elsewhere | [[Server-Addon-Direct-Link]] | A server path and protocol | — |
+| On a platform with an embed snippet | [[Server-Addon-Embed-Code]] | Nothing | A default embed template, to save repetition |
+| On a Facebook page | [[Server-Addon-Facebook]] | Nothing | — |
+| On Dailymotion | [[Server-Addon-Dailymotion]] | Nothing | — |
+| On Rumble | [[Server-Addon-Rumble]] | Nothing | — |
+| On SoundCloud | [[Server-Addon-SoundCloud]] | Nothing | A profile URL |
+| In Google Drive | [[Server-Addon-Google-Drive]] | Nothing — but share the files publicly in Drive | — |
+| A Joomla article on this site | [[Server-Addon-Article]] | Nothing | — |
+| A VirtueMart product | [[Server-Addon-VirtueMart]] | Nothing | A store URL |
+| A DOCman document | [[Server-Addon-DOCman]] | Nothing | A base URL |
+| From a pre-Proclaim install | [[Server-Addon-Legacy]] | Inherited from the upgrade | ⚠️ Do not choose for new media |
+
+> [!NOTE]
+> **Local** and **Direct Link** are the only two that need anything before they
+> work, and what they need is a path — where your files are — not a credential.
 
 ## Levels of configuration
 

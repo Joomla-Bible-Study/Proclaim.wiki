@@ -16,17 +16,32 @@ type picker.
 > platforms later, create a new server and move media across with
 > **Administration → Server Migration**.
 
-## Before You Start
+## What you get at each level
 
-YouTube needs credentials from Google, and there are two levels:
+Credentials are optional. YouTube works with none at all — they expand what
+Proclaim can do.
 
-| What you want to do | What you need |
-|---|---|
-| Embed videos and play them | Nothing. Paste a URL and it works |
-| Browse your channel from Proclaim, sync titles and descriptions | An **API key** |
-| Write back to YouTube, download captions | **OAuth** client ID and secret |
+| Level | You supply | You get |
+|---|---|---|
+| **1** | Nothing | Paste a video URL; it embeds and plays |
+| **2** | API key | Browse your channel, pull titles and descriptions in, play statistics |
+| **3** | OAuth client ID and secret | Push descriptions and titles back, download captions, playlist write-back, create live broadcasts |
+
+> [!IMPORTANT]
+> Level 3 is the only level that changes anything on your YouTube account.
+> Levels 1 and 2 are read-only.
 
 ## Set Up the Server
+
+1. Choose **YouTube** as the type, give the server a name, and **Save & Close**.
+
+That is a working YouTube server. Paste a video URL onto a media file and it
+plays. Everything below is optional.
+
+### Optional — add an API key
+
+Worth doing if you want to browse your channel from inside Proclaim rather than
+copying URLs, and to see play statistics.
 
 1. In the [Google Cloud Console](https://console.cloud.google.com/), create a project
    and enable **YouTube Data API v3**.
@@ -42,7 +57,7 @@ YouTube needs credentials from Google, and there are two levels:
 > data stops updating partway through a day, this is almost always why — check
 > **Administration → YouTube Status**.
 
-### If you want write access as well
+### Optional — add OAuth for write access
 
 1. In the same Credentials screen, create an **OAuth client ID** of type
    *Web application*.
@@ -51,7 +66,7 @@ YouTube needs credentials from Google, and there are two levels:
 3. Paste the **Client ID** and **Client Secret**, save, then complete the
    connection. **Connection Status** shows where you stand.
 
-### If you stream live
+### Optional — live streaming
 
 **How do you stream to YouTube?** decides how much Proclaim does:
 
@@ -73,21 +88,6 @@ starts** to match how your service runs.
 
 To keep a whole playlist in step with a series automatically, see
 [[Help-playlists]].
-
-## What you get at each level
-
-Credentials are optional. YouTube works with none at all — they expand what
-Proclaim can do.
-
-| Level | You supply | You get |
-|---|---|---|
-| **1** | Nothing | Paste a video URL; it embeds and plays |
-| **2** | API key | Browse your channel, pull titles and descriptions in, play statistics |
-| **3** | OAuth client ID and secret | Push descriptions and titles back, download captions, playlist write-back, create live broadcasts |
-
-> [!IMPORTANT]
-> Level 3 is the only level that changes anything on your YouTube account.
-> Levels 1 and 2 are read-only.
 
 ## Screen Reference
 
