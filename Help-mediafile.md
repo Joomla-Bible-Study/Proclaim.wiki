@@ -58,6 +58,8 @@ Full detail: [[Guide-Set-Up-Podcasting]]
 <details>
 <summary><b>General Items tab</b></summary>
 
+![The General Items tab tab](images/help-mediafile-general-items.png)
+
 | Field | Description |
 |-------|-------------|
 | **Study** | Required. The message this media file belongs to (modal picker). |
@@ -103,6 +105,8 @@ Fields below the Server dropdown change based on the selected addon:
 <details>
 <summary><b>Options tab</b></summary>
 
+![The Options tab tab](images/help-mediafile-options.png)
+
 Server-addon-specific display and player settings:
 
 | Field | Description |
@@ -121,6 +125,8 @@ Server-addon-specific display and player settings:
 
 <details>
 <summary><b>Chapters & Tracks tab</b></summary>
+
+![The Chapters & Tracks tab tab](images/help-mediafile-chapters-tracks.png)
 
 | Field | Description |
 |-------|-------------|

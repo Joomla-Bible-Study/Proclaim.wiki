@@ -68,6 +68,8 @@ Full detail: [[Guide-Set-Up-Podcasting]]
 <details>
 <summary><b>General tab</b></summary>
 
+![The General tab tab](images/help-podcast-general.png)
+
 | Field | Description |
 |-------|-------------|
 | **Podcast Title** | Required. The name of the podcast feed. |
@@ -99,6 +101,8 @@ Editor name and email. Apple requires a working address here.
 <details>
 <summary><b>Podcast Images tab</b></summary>
 
+![The Podcast Images tab tab](images/help-podcast-podcast-images.png)
+
 | Field | Description |
 |-------|-------------|
 | **Podcast Image** | Main artwork. Apple requires 1400x1400 min, 3000x3000 max, JPEG or PNG. |
@@ -110,6 +114,8 @@ Editor name and email. Apple requires a working address here.
 
 <details>
 <summary><b>RSS Settings tab</b></summary>
+
+![The RSS Settings tab tab](images/help-podcast-rss-settings.png)
 
 | Field | Description |
 |-------|-------------|
@@ -135,6 +141,8 @@ that support them and ignored by those that do not.
 <details>
 <summary><b>Episode Options tab</b></summary>
 
+![The Episode Options tab tab](images/help-podcast-episode-options.png)
+
 | Field | Description |
 |-------|-------------|
 | **XML Filename** | Output filename for the RSS feed file. |
@@ -147,6 +155,8 @@ that support them and ignored by those that do not.
 
 <details>
 <summary><b>Subscription tab</b></summary>
+
+![The Subscription tab tab](images/help-podcast-subscription.png)
 
 | Field | Description |
 |-------|-------------|

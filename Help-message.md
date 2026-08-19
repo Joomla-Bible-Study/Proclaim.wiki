@@ -109,6 +109,8 @@ Full detail: [[Help-mediafile]] · [[Guide-Add-Audio-and-Video]]
 <details>
 <summary><b>Message Details tab</b></summary>
 
+![The Message Details tab tab](images/help-message-message-details.png)
+
 The Details tab is the primary editing area, split into a left content column and a right sidebar column.
 
 #### Left Column (Content)
