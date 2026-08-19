@@ -12,6 +12,37 @@ The Media Files list view displays all media file records in Proclaim. Media fil
 
 ![The mediafiles screen](images/help-mediafiles.png)
 
+## What You Can Do Here
+
+| I want to… | Go to |
+|---|---|
+| Add a recording to a message | [Add a media file](#add-a-media-file) |
+| See which recordings are being played | [Check the statistics](#check-the-statistics) |
+| Look up a column or filter | [Screen Reference](#screen-reference) |
+
+## Add a media file
+
+Most of the time you add media from the message itself, using the **Media
+Files** card. Coming here directly works too:
+
+1. Select **New**.
+2. Choose the **Study** the recording belongs to.
+3. Choose the **Server** that hosts it — the form reloads with that server's
+   fields.
+4. Fill those in and **Save & Close**.
+
+Full detail: [[Help-mediafile]]
+
+## Check the statistics
+
+The **Stats** column shows plays and downloads per file, so you can see which
+recordings people actually use. Fuller reporting is on
+**Administration → Analytics**.
+
+> [!TIP]
+> Filter by **Server** to check one platform at a time — useful when a host has
+> changed something and you need to find everything affected.
+
 ## Screen Reference
 
 <details>

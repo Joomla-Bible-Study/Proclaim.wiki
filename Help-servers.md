@@ -12,6 +12,36 @@ The Servers list view displays all configured media hosting platforms in Proclai
 
 ![The servers screen](images/help-servers.png)
 
+## What You Can Do Here
+
+| I want to… | Go to |
+|---|---|
+| Tell Proclaim where my media lives | [Add a server](#add-a-server) |
+| Move media to a different host | [Move media between servers](#move-media-between-servers) |
+| Look up a column or filter | [Screen Reference](#screen-reference) |
+
+## Add a server
+
+You need one server per place your recordings live — one for your YouTube
+channel, one for files on your own site, and so on.
+
+1. Select **New** and choose a **Server Type** from the picker.
+2. Give it a **Server Name** you will recognise in a dropdown.
+3. Fill in what that type asks for, and **Save & Close**.
+
+> [!WARNING]
+> **Server Type** cannot be changed after the server is created. To switch
+> platforms, create a new server and migrate the media across.
+
+Full detail: [[Help-server]] · [[Guide-Add-Audio-and-Video]]
+
+## Move media between servers
+
+Use **Administration → Server Migration** rather than editing files one by one.
+It repoints media records from one server to another in bulk.
+
+Full detail: [[Guide-Import-and-Migrate]]
+
 ## Screen Reference
 
 <details>

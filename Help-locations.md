@@ -12,6 +12,33 @@ The Locations list view displays all campus/venue locations in Proclaim. Locatio
 
 ![The locations screen](images/help-locations.png)
 
+## What You Can Do Here
+
+| I want to… | Go to |
+|---|---|
+| Add a campus or venue | [Add a location](#add-a-location) |
+| Understand what locations do | [What locations control](#what-locations-control) |
+| Look up a column or filter | [Screen Reference](#screen-reference) |
+
+## Add a location
+
+1. Select **New**.
+2. Enter the location name — usually a campus or venue.
+3. Set the **Access** level that decides who may work with its content.
+4. **Save & Close**.
+
+Full detail: [[Help-location]] · [[Multi-Campus-Admin-Guide]]
+
+## What locations control
+
+A location scopes **records** — which messages, series, servers and podcasts a
+user sees and can edit. Non-admin users only see content for the locations they
+are authorised for.
+
+> [!IMPORTANT]
+> A location does not protect the media files themselves. It controls who sees
+> the record in Proclaim, not who can reach a file by its direct URL.
+
 ## Screen Reference
 
 <details>

@@ -12,6 +12,33 @@ The Teachers list view displays all teacher/speaker profiles in Proclaim. From t
 
 ![The teachers screen](images/help-teachers.png)
 
+## What You Can Do Here
+
+| I want to… | Go to |
+|---|---|
+| Add a speaker | [Add a teacher](#add-a-teacher) |
+| See what someone has preached | [See a teacher's messages](#see-a-teachers-messages) |
+| Look up a column or filter | [Screen Reference](#screen-reference) |
+
+## Add a teacher
+
+1. Select **New**.
+2. Enter the **Teacher Name** — the only required field.
+3. Add a photo and biography if you want a fuller teacher page on the site.
+4. **Save & Close**.
+
+Full detail: [[Help-teacher]]
+
+## See a teacher's messages
+
+Open the teacher and look at the **Messages** tab. It lists everything
+attributed to them, which is the quickest way to check a message went to the
+right person.
+
+> [!TIP]
+> Guest speakers are worth adding properly rather than reusing a generic
+> "Guest" record — visitors often search by name.
+
 ## Screen Reference
 
 <details>

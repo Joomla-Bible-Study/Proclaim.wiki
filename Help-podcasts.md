@@ -12,6 +12,38 @@ The Podcasts list view displays all podcast feed configurations in Proclaim. Eac
 
 ![The podcasts screen](images/help-podcasts.png)
 
+## What You Can Do Here
+
+| I want to… | Go to |
+|---|---|
+| Start a podcast feed | [Create a podcast](#create-a-podcast) |
+| Add episodes to it | [Add episodes](#add-episodes) |
+| Look up a column or filter | [Screen Reference](#screen-reference) |
+
+## Create a podcast
+
+1. Select **New**.
+2. Fill in the title, description and subtitle — directories show all three.
+3. Add square artwork of at least 1400×1400 pixels.
+4. **Save & Close**.
+
+Full detail: [[Help-podcast]] · [[Guide-Set-Up-Podcasting]]
+
+## Add episodes
+
+Episodes are media files assigned to the podcast, not separate records.
+
+1. Open a media file.
+2. Set **Podcast(s)** to include this podcast.
+3. **Save & Close**.
+
+A file can belong to several podcasts, so an "all sermons" feed and a
+per-series feed can share the same recordings.
+
+> [!IMPORTANT]
+> Open the feed URL in a browser and check it before submitting it to Apple or
+> Spotify. A rejected feed can take days to re-review.
+
 ## Screen Reference
 
 <details>

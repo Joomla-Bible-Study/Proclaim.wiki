@@ -12,6 +12,35 @@ The Series list view displays all sermon series in Proclaim. Series group relate
 
 ![The series screen](images/help-series.png)
 
+## What You Can Do Here
+
+| I want to… | Go to |
+|---|---|
+| Group messages into a series | [Add a series](#add-a-series) |
+| Fix the order within a series | [Get the order right](#get-the-order-right) |
+| Look up a column or filter | [Screen Reference](#screen-reference) |
+
+## Add a series
+
+1. Select **New**.
+2. Enter the series title and a description.
+3. Add an image if you want one on series listings.
+4. **Save & Close**.
+5. Open each message that belongs to it and set its **Series**.
+
+Full detail: [[Help-serie]]
+
+## Get the order right
+
+Series order comes from each message's **Message Number**, not from this list.
+
+- Leave **Message Number** blank and Proclaim assigns the next one.
+- Set it explicitly when a series was preached out of order.
+
+> [!TIP]
+> A series does not need a teacher of its own. Leave it blank when several
+> people preached in the same series.
+
 ## Screen Reference
 
 <details>

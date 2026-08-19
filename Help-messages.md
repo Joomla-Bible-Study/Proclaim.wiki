@@ -12,6 +12,50 @@ The Messages list view displays all sermons, Bible studies, and teaching message
 
 ![The messages screen](images/help-messages.png)
 
+## What You Can Do Here
+
+| I want to… | Go to |
+|---|---|
+| Add a sermon | [Add a message](#add-a-message) |
+| Find one message among hundreds | [Find a message](#find-a-message) |
+| Change many messages at once | [Change several at once](#change-several-at-once) |
+| Look up a column or filter | [Screen Reference](#screen-reference) |
+
+## Add a message
+
+1. Select **New**.
+2. Fill in the **Title** and **Message Date**, and add at least one **Teacher**.
+3. **Save**, then use the **Media Files** card to attach audio or video.
+4. **Save & Close**.
+
+**Quick Create** is the faster route when you only need a title, date and
+teacher — useful when catching up on a backlog.
+
+Full detail: [[Help-message]]
+
+## Find a message
+
+- Type in the **Search** box to match titles. To jump to a known record, search
+  `id:42`.
+- Select **Filter Options** for teacher, series, topic, message type, location,
+  year and status.
+- Select a column heading to sort by it. Select again to reverse.
+
+> [!TIP]
+> Set **Status** to *All* if a message seems to have vanished — it is usually
+> unpublished, archived or trashed rather than gone.
+
+## Change several at once
+
+1. Tick the messages you want.
+2. Use **Actions** to publish, unpublish, archive, check in or trash them.
+3. Use **Batch** to set a teacher, series, topic, message type or location
+   across all of them at once.
+
+> [!IMPORTANT]
+> Batch changes apply immediately to every ticked row and cannot be undone in
+> one step. Check the selection before confirming.
+
 ## Screen Reference
 
 <details>

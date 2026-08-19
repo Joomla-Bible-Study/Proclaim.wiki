@@ -47,6 +47,49 @@ When a media file linked to this message uses a YouTube server, the **YouTube Sy
 
 When Simple Mode is enabled in Component Options, the message form is streamlined: the Item Information tab is hidden, AI Assist controls are hidden, and only essential fields are shown.
 
+## What You Can Do Here
+
+| I want to… | Go to |
+|---|---|
+| Create a sermon record | [Fill in the essentials](#fill-in-the-essentials) |
+| Add scripture references | [Add scripture](#add-scripture) |
+| Attach audio or video | [Attach media](#attach-media) |
+| Look up one field | [Screen Reference](#screen-reference) |
+
+## Fill in the essentials
+
+Only three things are actually required:
+
+1. **Title** — what the sermon is called.
+2. **Message Date** — when it was given. This drives ordering on the site.
+3. **Teachers** — select **+** and choose at least one.
+
+Everything else is optional and can be added later.
+
+## Add scripture
+
+The **Scriptures** field is a repeatable list, one row per reference, up to
+twenty.
+
+1. Select **+** to add a row.
+2. Start typing a book name and choose from the suggestions.
+3. Enter the reference, for example `John 3:16-18`.
+4. Pick a **Bible Version** if you want the passage text shown.
+
+> [!NOTE]
+> Only Bible versions with an active provider appear in the list. A short list
+> means few providers are configured.
+
+## Attach media
+
+The **Media Files** card sits at the top of the form.
+
+1. **Save** the message first — the card cannot add files to an unsaved record.
+2. Select **Add Media File**, choose a **Server**, and fill in what it asks for.
+3. **Save & Close** to come back here.
+
+Full detail: [[Help-mediafile]] · [[Guide-Add-Audio-and-Video]]
+
 ## Screen Reference
 
 <details>
