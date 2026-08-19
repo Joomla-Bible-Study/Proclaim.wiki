@@ -130,6 +130,33 @@ The right sidebar contains clickable insertion buttons organized by category. Cl
 
 </details>
 
+<details>
+<summary><b>General Items tab</b></summary>
+
+![The General Items tab](images/help-templatecode-general-items.png)
+
+The filename, the type it applies to, and the code editor itself.
+
+</details>
+
+<details>
+<summary><b>Publishing tab</b></summary>
+
+![The Publishing tab](images/help-templatecode-publishing.png)
+
+Created and modified details for this template code file.
+
+</details>
+
+<details>
+<summary><b>Access Control tab</b></summary>
+
+![The Access Control tab](images/help-templatecode-access-control.png)
+
+Who may view and edit this template code file.
+
+</details>
+
 ## Quick Tips
 
 - **Always back up** your template code before making changes.

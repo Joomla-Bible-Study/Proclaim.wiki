@@ -73,6 +73,15 @@ Per-item access control for Delete, Edit, Edit State.
 
 </details>
 
+<details>
+<summary><b>Details tab</b></summary>
+
+![The Details tab](images/help-topic-details.png)
+
+The topic name.
+
+</details>
+
 ## Quick Tips
 
 - Create a consistent, focused set of topics. Avoid too many similar topics — use broad categories that help visitors find related content.

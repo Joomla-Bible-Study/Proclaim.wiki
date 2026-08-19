@@ -175,6 +175,15 @@ Per-item access control.
 
 </details>
 
+<details>
+<summary><b>Publishing tab</b></summary>
+
+![The Publishing tab](images/help-podcast-publishing.png)
+
+Created and modified details for this podcast.
+
+</details>
+
 ## Quick Tips
 
 - Assign media files to podcasts from the Media Files edit screen — select this podcast in the Podcast(s) field.

@@ -69,6 +69,15 @@ The comment text and who wrote it.
 
 </details>
 
+<details>
+<summary><b>Access Control tab</b></summary>
+
+![The Access Control tab](images/help-comment-access-control.png)
+
+Who may view and edit this comment.
+
+</details>
+
 ## Quick Tips
 
 - Use **Status** to moderate comments: Published = visible, Unpublished = hidden.

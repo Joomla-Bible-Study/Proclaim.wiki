@@ -113,6 +113,24 @@ Per-item access control for Delete, Edit, and Edit State.
 
 </details>
 
+<details>
+<summary><b>General Items tab</b></summary>
+
+![The General Items tab](images/help-server-general-items.png)
+
+The server name, type and status. Everything below the type changes with it.
+
+</details>
+
+<details>
+<summary><b>Media Settings tab</b></summary>
+
+![The Media Settings tab](images/help-server-media-settings.png)
+
+Playback settings for media hosted on this server.
+
+</details>
+
 ## Quick Tips
 
 - Create one server per hosting platform you use. Multiple media files can share the same server.
