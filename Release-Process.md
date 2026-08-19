@@ -102,10 +102,8 @@ made it four, which prompted
 ### Close the milestone
 
 > [!NOTE]
-> Milestones are named for the plain version — `v10.5.11`, never
-> `v10.5.11-dev`. The `-dev` suffix above belongs to `active_development` in
-> `versions.json`, which is a pointer for `@since` tags, not a release name.
-> The two steps sit next to each other but do not share a naming rule.
+> Milestones carry the `v` prefix — `v10.5.11` — while `versions.json` and the
+> manifests do not. Same number, two conventions, and neither takes a suffix.
 
 Close the milestone for the released version. If the [milestone
 convention](Contributing-Workflow) is being followed it holds no open issues,
