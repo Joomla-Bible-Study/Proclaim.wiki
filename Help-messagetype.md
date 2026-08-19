@@ -12,6 +12,19 @@ The Message Type form creates or edits a message classification. Message types c
 
 ![The messagetype screen](images/help-messagetype.png)
 
+## What You Can Do Here
+
+| I want to… | Go to |
+|---|---|
+| Create a kind of service | [Create the message type](#create-the-message-type) |
+| Look up one field | [Screen Reference](#screen-reference) |
+
+## Create the message type
+
+1. Enter the name — describe the occasion, such as *Sunday Morning*.
+2. **Save & Close**.
+3. Set it on messages from the message form, or in bulk with **Batch**.
+
 ## Screen Reference
 
 <details>

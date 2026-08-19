@@ -51,6 +51,41 @@ Images, audio files, video files, thumbnails, and all files in `/media/com_procl
 
 Backups from version 9.x and later are supported. The database schema is automatically upgraded during import if the backup is from an older version.
 
+## What You Can Do Here
+
+| I want to… | Go to |
+|---|---|
+| Take a backup before an update | [Back up](#back-up) |
+| Put a backup back | [Restore](#restore) |
+| Move a site to a new server | [Move between sites](#move-between-sites) |
+
+## Back up
+
+1. Run the export.
+2. Download the file and keep it somewhere that is not the same server.
+
+> [!IMPORTANT]
+> This covers Proclaim's records — messages, teachers, series, media *records*,
+> templates and Custom CSS. It does not copy the audio and video files
+> themselves. Back those up separately.
+
+Take one before every Proclaim update, every large import, and every upgrade.
+
+## Restore
+
+1. Upload the backup file.
+2. Run the import and let it finish without navigating away.
+3. Run **DataBase Fix** afterwards, then spot-check a few messages on the site.
+
+## Move between sites
+
+Export from the old site, import on the new one, then check media paths — media
+that lived on the old server will need its server settings updating.
+
+> [!TIP]
+> A backup you have never restored is only a guess. Try restoring one to a test
+> site once, before you need it.
+
 ## Quick Tips
 
 - Schedule regular backups — at minimum, before upgrades and after bulk content changes.

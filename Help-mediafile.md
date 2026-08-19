@@ -12,6 +12,34 @@ The Media File edit screen creates or edits a media file record. Media files are
 
 ![The mediafile screen](images/help-mediafile.png)
 
+## What You Can Do Here
+
+| I want to… | Go to |
+|---|---|
+| Attach a recording to a message | [Create the media file](#create-the-media-file) |
+| Put it in a podcast | [Add it to a podcast](#add-it-to-a-podcast) |
+| Look up one field | [Screen Reference](#screen-reference) |
+
+## Create the media file
+
+1. Choose the **Study** this recording belongs to.
+2. Choose the **Server** that hosts it. The form reloads with that server's own
+   fields.
+3. Fill those in — a file for Local, a video ID or URL for YouTube.
+4. Fill in **Duration** and file size if you know them; visitors see both.
+5. **Save & Close**.
+
+## Add it to a podcast
+
+Set **Podcast(s)** to one or more podcasts and this recording becomes an episode
+in each of their feeds.
+
+Full detail: [[Guide-Set-Up-Podcasting]]
+
+> [!NOTE]
+> **Access** controls who sees the play button. It does not lock the underlying
+> file, which stays reachable by its direct URL.
+
 ## Screen Reference
 
 <details>

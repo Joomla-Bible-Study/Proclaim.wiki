@@ -64,6 +64,30 @@ The right sidebar contains clickable insertion buttons organized by category. Cl
 | Description | `$series->description` |
 | Image | `$series->image` |
 
+## What You Can Do Here
+
+| I want to… | Go to |
+|---|---|
+| Write a custom template file | [Write the file](#write-the-file) |
+| Find the variables I can use | [Screen Reference](#screen-reference) |
+
+## Write the file
+
+1. Enter a **Filename** without `.php`, and pick the **Type** for the view it
+   applies to.
+2. Write your PHP and HTML in the editor. Use the snippet panel for the
+   placeholders available to that type.
+3. **Save & Close**.
+4. Select it in a template's **Template Overrides**.
+
+> [!IMPORTANT]
+> Start every template code file with `<?php defined('_JEXEC') or die;`.
+> Proclaim adds it if you forget, but it is better to write it yourself.
+
+> [!TIP]
+> Styling belongs in **Custom CSS**, not in here. CSS in Proclaim's settings
+> survives updates and is included in backups.
+
 ## Screen Reference
 
 <details>

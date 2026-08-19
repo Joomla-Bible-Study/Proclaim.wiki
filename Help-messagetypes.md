@@ -12,6 +12,25 @@ The Message Types list view displays all message classifications in Proclaim. Me
 
 ![The messagetypes screen](images/help-messagetypes.png)
 
+## What You Can Do Here
+
+| I want to… | Go to |
+|---|---|
+| Add a kind of service or event | [Add a message type](#add-a-message-type) |
+| Look up a column or filter | [Screen Reference](#screen-reference) |
+
+## Add a message type
+
+1. Select **New**.
+2. Name it after the kind of event — *Sunday Morning*, *Midweek*, *Wedding*.
+3. **Save & Close**.
+
+Most sites need three or four and then never change them again.
+
+> [!TIP]
+> Message types describe the *occasion*. Use series for a run of related
+> messages, and topics for subjects. See [[Guide-Organise-Your-Messages]].
+
 ## Screen Reference
 
 <details>

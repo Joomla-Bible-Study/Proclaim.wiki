@@ -12,6 +12,33 @@ The Templates list screen displays all display templates in Proclaim. Templates 
 
 ![The templates screen](images/help-templates.png)
 
+## What You Can Do Here
+
+| I want to… | Go to |
+|---|---|
+| Change how Proclaim looks | [Edit a template](#edit-a-template) |
+| Try something without breaking what works | [Copy before experimenting](#copy-before-experimenting) |
+| Look up a column or filter | [Screen Reference](#screen-reference) |
+
+## Edit a template
+
+1. Select a template title.
+2. Use the **Layout Editor** tab to arrange what appears and where.
+3. Use the other tabs for media, dates, filters and display defaults.
+4. **Save & Close**.
+
+Full detail: [[Help-template]] · [[Guide-Control-How-Proclaim-Looks]]
+
+## Copy before experimenting
+
+Duplicate a template that works before making big changes, so there is always a
+way back. A menu item points at a specific template, so you can also point one
+menu link at the copy and leave the live one alone until you are happy.
+
+> [!TIP]
+> Different campuses, or different sections of a site, can each use their own
+> template. See [[Multi-Campus-Admin-Guide]].
+
 ## Screen Reference
 
 <details>

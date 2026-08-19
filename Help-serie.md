@@ -12,6 +12,32 @@ The Series edit screen creates or edits a sermon series. Series group related me
 
 ![The serie screen](images/help-serie.png)
 
+## What You Can Do Here
+
+| I want to… | Go to |
+|---|---|
+| Create a series | [Create the series](#create-the-series) |
+| Put messages into it | [Add messages to it](#add-messages-to-it) |
+| Look up one field | [Screen Reference](#screen-reference) |
+
+## Create the series
+
+1. Enter the series title and a description visitors will read.
+2. Add an image if series listings should show one.
+3. **Save & Close**.
+
+## Add messages to it
+
+Messages are not added from here. Open each message and set its **Series**, or
+use **Batch** on the messages list to set several at once.
+
+Order within the series comes from each message's **Message Number**. Leave it
+blank and Proclaim assigns the next available one.
+
+> [!TIP]
+> The **Messages from this Series** tab shows what is currently in the series —
+> the quickest way to spot one you missed.
+
 ## Screen Reference
 
 <details>

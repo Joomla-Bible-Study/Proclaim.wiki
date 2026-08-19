@@ -12,6 +12,25 @@ The Comment form creates or edits a comment associated with a specific message. 
 
 ![The comment screen](images/help-comment.png)
 
+## What You Can Do Here
+
+| I want to… | Go to |
+|---|---|
+| Read and edit what a visitor wrote | [Review the comment](#review-the-comment) |
+| Look up one field | [Screen Reference](#screen-reference) |
+
+## Review the comment
+
+1. Read the comment text in full.
+2. Correct it if you need to — you are allowed to, but light-touch editing keeps
+   trust.
+3. Set **Status** to *Published* to show it, or trash it.
+4. **Save & Close**.
+
+> [!NOTE]
+> Editing someone's words and then publishing them under their name is worth
+> doing sparingly. Trashing is usually the fairer option.
+
 ## Screen Reference
 
 <details>

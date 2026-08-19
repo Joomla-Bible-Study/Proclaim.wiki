@@ -26,6 +26,30 @@ The Location system enables content isolation across multiple campuses:
 
 Locations can be assigned to Messages, Series, Podcasts, and Servers.
 
+## What You Can Do Here
+
+| I want to… | Go to |
+|---|---|
+| Add a campus or venue | [Create the location](#create-the-location) |
+| Control who works with its content | [Set who can see it](#set-who-can-see-it) |
+| Look up one field | [Screen Reference](#screen-reference) |
+
+## Create the location
+
+1. Enter the location name — usually a campus, venue or congregation.
+2. **Save & Close**.
+3. Assign messages, series, servers and podcasts to it from their own forms.
+
+## Set who can see it
+
+The **Access** level decides which users may work with content assigned to this
+location. Non-admin users only see content for locations they are authorised
+for.
+
+> [!IMPORTANT]
+> This scopes records inside Proclaim. It does not stop someone reaching a media
+> file directly by its URL — see [[Guide-Add-Audio-and-Video]].
+
 ## Screen Reference
 
 <details>

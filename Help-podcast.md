@@ -12,6 +12,44 @@ The Podcast edit screen configures an RSS podcast feed. Podcasts aggregate publi
 
 ![The podcast screen](images/help-podcast.png)
 
+## What You Can Do Here
+
+| I want to… | Go to |
+|---|---|
+| Set up a feed | [Fill in the essentials](#fill-in-the-essentials) |
+| Get past Apple's checks | [Get the artwork right](#get-the-artwork-right) |
+| Count downloads | [Download tracking](#download-tracking) |
+| Look up one field | [Screen Reference](#screen-reference) |
+
+## Fill in the essentials
+
+1. **Podcast Title**, **Description** and **Subtitle** — directories show all
+   three, so write them for a listener.
+2. **Author**, **Editor Name** and **Editor Email**. Apple needs a working
+   email address.
+3. Set the category and explicit flag on the RSS settings.
+4. **Save**.
+
+## Get the artwork right
+
+Artwork is the most common reason a feed is rejected.
+
+- It must be **square**.
+- At least 1400×1400 pixels, at most 3000×3000.
+
+## Download tracking
+
+**Track Downloads** is on by default. Episode files are served through a
+Proclaim redirect that counts each download — de-duplicated per listener per 24
+hours, bots excluded — then hands the app the file.
+
+Turn it off if you already use a prefix service such as Podtrac or Blubrry.
+Episode IDs do not change either way, so subscribers are unaffected.
+
+Counts appear as **Podcast Downloads** on the Analytics dashboard.
+
+Full detail: [[Guide-Set-Up-Podcasting]]
+
 ## Screen Reference
 
 <details>

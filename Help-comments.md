@@ -12,6 +12,32 @@ The Comments list view serves as the moderation interface for all comments on me
 
 ![The comments screen](images/help-comments.png)
 
+## What You Can Do Here
+
+| I want to… | Go to |
+|---|---|
+| Approve or reject what visitors wrote | [Moderate comments](#moderate-comments) |
+| Deal with spam | [Handle spam](#handle-spam) |
+| Look up a column or filter | [Screen Reference](#screen-reference) |
+
+## Moderate comments
+
+1. Set the **Status** filter to *Unpublished* to see what is waiting.
+2. Read the comment — select its title to see it in full.
+3. Tick it and use **Actions** to publish or trash it.
+
+Comments can be switched on or off per message, so you can allow them on
+sermons and not on, say, funerals.
+
+## Handle spam
+
+Trash rather than delete while you are unsure — trashed comments can be brought
+back, deleted ones cannot.
+
+> [!TIP]
+> A sudden flood of comments almost always means an open comment form. Consider
+> turning comments off on older messages, which is where most spam lands.
+
 ## Screen Reference
 
 <details>

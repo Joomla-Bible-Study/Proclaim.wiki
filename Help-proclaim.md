@@ -57,6 +57,18 @@ This opens the Control Panel, which provides quick links to all Proclaim section
 6. Create a **Template** or use Simple Mode to control frontend display.
 7. Create a Joomla menu item pointing to a Proclaim view.
 
+## What You Can Do Here
+
+| I want to… | Go to |
+|---|---|
+| Set Proclaim up from scratch | [[Guide-Publish-Your-First-Message]] |
+| Get it onto my website | [[Guide-Show-Proclaim-on-Your-Site]] |
+| Add audio and video | [[Guide-Add-Audio-and-Video]] |
+| Start a podcast | [[Guide-Set-Up-Podcasting]] |
+| Change how it looks | [[Guide-Control-How-Proclaim-Looks]] |
+| Import old content | [[Guide-Import-and-Migrate]] |
+| Keep it healthy | [[Guide-Maintain-Your-Site]] |
+
 ## Screen Reference
 
 <details>

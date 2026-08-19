@@ -48,6 +48,31 @@ Only currently published messages with a study date older than the specified tim
 
 Component Options includes an `archive_auto` setting for scheduled automatic archiving.
 
+## What You Can Do Here
+
+| I want to… | Go to |
+|---|---|
+| Take old messages out of everyday lists | [Archive messages](#archive-messages) |
+| Bring something back | [Restore from the archive](#restore-from-the-archive) |
+
+## Archive messages
+
+Archiving is not deleting. Archived messages stay in the database and can be
+brought back at any time — they simply stop appearing in normal lists.
+
+1. Choose what to archive, usually by date.
+2. Review the selection.
+3. Run the archive.
+
+> [!TIP]
+> Worth doing once a year on a site with a long back catalogue. Lists get faster
+> and editors stop scrolling past a decade of sermons.
+
+## Restore from the archive
+
+Set the **Status** filter to *Archived* on the messages list, tick what you
+want, and use **Actions** to publish it again.
+
 ## Quick Tips
 
 - **Create a backup first** before archiving large numbers of messages. See [[Help-cwmbackup]].

@@ -12,6 +12,34 @@ The Server edit screen configures a media hosting platform. Servers define where
 
 ![The server screen](images/help-server.png)
 
+## What You Can Do Here
+
+| I want to… | Go to |
+|---|---|
+| Set up a place for media to live | [Create the server](#create-the-server) |
+| Understand the type-specific fields | [Fields change by type](#fields-change-by-type) |
+| Look up one field | [Screen Reference](#screen-reference) |
+
+## Create the server
+
+1. Choose the **Server Type** from the picker.
+2. Give it a **Server Name** you will recognise in a dropdown later.
+3. Fill in the fields that appear for that type.
+4. **Save & Close**.
+
+> [!WARNING]
+> **Server Type** cannot be changed once the server exists. If you picked the
+> wrong one, create a new server and migrate media across with
+> **Administration → Server Migration**.
+
+## Fields change by type
+
+The form reloads when you pick a type, because each platform needs different
+things — an API key for YouTube, a file path for Local, an embed snippet for
+Embed Code. Fill in whatever the chosen type shows.
+
+Full detail: [[Guide-Add-Audio-and-Video]]
+
 ## Screen Reference
 
 <details>

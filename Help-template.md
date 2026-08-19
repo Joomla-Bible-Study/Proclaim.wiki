@@ -12,6 +12,43 @@ The Template edit screen uses a visual Layout Editor to configure how Proclaim c
 
 ![The template screen](images/help-template.png)
 
+## What You Can Do Here
+
+| I want to… | Go to |
+|---|---|
+| Arrange what appears on the page | [Use the Layout Editor](#use-the-layout-editor) |
+| Restyle it with my own CSS | [Add custom CSS](#add-custom-css) |
+| Show only some messages | [Filter what this template shows](#filter-what-this-template-shows) |
+| Look up one field | [Screen Reference](#screen-reference) |
+
+## Use the Layout Editor
+
+1. Open the **Layout Editor** tab.
+2. Pick the context you want — message list, message details, teacher pages,
+   series pages, or the landing page.
+3. Drag elements into rows and columns.
+4. Use the gear on an element for its own settings — heading level, CSS class,
+   whether it links.
+5. **Save & Close**.
+
+## Add custom CSS
+
+The **Custom CSS** field under Template Overrides styles only the pages using
+this template. It is stored with the template, so an update leaves it alone.
+
+For styling every Proclaim page, use **Administration → Custom CSS** instead.
+
+Full detail: [[Guide-Control-How-Proclaim-Looks]]
+
+## Filter what this template shows
+
+The **Filters** section limits which messages appear — by teacher, series, book,
+topic, message type, location or year.
+
+> [!WARNING]
+> Filters are the usual reason a page shows nothing. If a template renders an
+> empty list, check here first.
+
 ## Screen Reference
 
 <details>

@@ -16,6 +16,24 @@ The Topic edit screen creates or edits a topic tag. Topics are a tag-based class
 
 When an AI provider is configured in Component Options (Claude, ChatGPT, or Gemini), topic suggestions can be generated automatically based on message content during message editing. The AI analyzes the sermon text and recommends relevant topics from existing ones or suggests new ones.
 
+## What You Can Do Here
+
+| I want to… | Go to |
+|---|---|
+| Create a subject tag | [Create the topic](#create-the-topic) |
+| Look up one field | [Screen Reference](#screen-reference) |
+
+## Create the topic
+
+1. Enter the topic name. Short and general works best — *Prayer*, not
+   *Praying when you do not feel like it*.
+2. **Save & Close**.
+3. Add it to messages from the message form.
+
+> [!TIP]
+> Check the existing list first. Topics only help visitors when the same ones
+> get reused across many messages.
+
 ## Screen Reference
 
 <details>
