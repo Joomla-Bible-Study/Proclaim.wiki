@@ -6,6 +6,16 @@
 - [[What's-New-v10.1]]
 - [[Developer Changelog|What's-New-v10.1-Developer-Changelog]]
 
+### Start Here
+- [[Publish Your First Message|Guide-Publish-Your-First-Message]]
+- [[Show Proclaim on Your Site|Guide-Show-Proclaim-on-Your-Site]]
+- [[Add Audio and Video|Guide-Add-Audio-and-Video]]
+- [[Organise Your Messages|Guide-Organise-Your-Messages]]
+- [[Set Up Podcasting|Guide-Set-Up-Podcasting]]
+- [[Control How Proclaim Looks|Guide-Control-How-Proclaim-Looks]]
+- [[Import and Migrate|Guide-Import-and-Migrate]]
+- [[Maintain Your Site|Guide-Maintain-Your-Site]]
+
 ### Guides
 - [[Multi-Campus-Admin-Guide]]
 - [[Multi-Campus-User-Guide]]
@@ -60,6 +70,9 @@
 - **Message Types**
   - [[Message Types List|Help-messagetypes]]
   - [[Message Type Edit|Help-messagetype]]
+- **Playlists**
+  - [[Playlists List|Help-playlists]]
+  - [[Playlist Edit|Help-playlist]]
 - **Templates**
   - [[Templates List|Help-templates]]
   - [[Template Edit|Help-template]]
@@ -68,3 +81,5 @@
 - **Utilities**
   - [[Archive Messages|Help-cwmarchive]]
   - [[Backup & Restore|Help-cwmbackup]]
+  - [[Assets|Help-cwmassets]]
+  - [[Section Permissions|Help-cwmpermissions]]
