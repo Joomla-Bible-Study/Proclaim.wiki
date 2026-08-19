@@ -40,6 +40,14 @@ Embed Code. Fill in whatever the chosen type shows.
 
 Full detail: [[Guide-Add-Audio-and-Video]]
 
+## API keys are optional
+
+A server works without any credentials: paste a URL and the media plays. An API
+key or OAuth connection **expands** what the addon can do — browsing your
+library, pulling metadata in, and for YouTube, writing back to the platform.
+
+See [[Server-Addons]] for the three levels and what each unlocks.
+
 ## Screen Reference
 
 <details>

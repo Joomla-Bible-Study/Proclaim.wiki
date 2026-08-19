@@ -31,6 +31,10 @@ No API key is required.
 1. Paste the Drive share link. Drive files, Docs, Sheets and Slides all work.
 2. **Save & Close**.
 
+## No credentials needed
+
+This addon has no API key or OAuth level. Paste a URL and it works.
+
 ## Screen Reference
 
 <details>

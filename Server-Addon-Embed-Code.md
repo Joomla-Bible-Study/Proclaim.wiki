@@ -32,6 +32,10 @@ type picker.
 > YouTube, Vimeo, Wistia — prefer it, because the dedicated addons can read
 > titles, durations and thumbnails that a raw iframe cannot.
 
+## No credentials needed
+
+This addon has no API key or OAuth level. Paste a URL and it works.
+
 ## Screen Reference
 
 <details>

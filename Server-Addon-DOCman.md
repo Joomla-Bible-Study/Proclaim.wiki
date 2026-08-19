@@ -28,6 +28,10 @@ type picker.
 2. Choose whether to **Show Download Icon**, and set the **Mime Type**.
 3. **Save & Close**.
 
+## No credentials needed
+
+This addon has no API key or OAuth level. Paste a URL and it works.
+
 ## Screen Reference
 
 <details>

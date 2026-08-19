@@ -50,6 +50,16 @@ YouTube channel need one server.
 
 Full detail: [[Help-server]]
 
+### API keys are optional
+
+Every server type works with no credentials at all — paste a URL and the media
+plays. An API key or OAuth connection expands what the addon can do: browsing
+your library from inside Proclaim, pulling in titles and durations, and for
+YouTube, pushing changes back.
+
+Start without credentials. Add them when you want the convenience.
+See [[Server-Addons]] for the three levels.
+
 ## Step 3 — Attach media to a message
 
 1. Open the message, or create and **Save** it first.

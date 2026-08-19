@@ -32,6 +32,10 @@ them unless the files have moved.
 Existing records carry their filename, size and duration from the old install.
 New media should go on a modern server type instead.
 
+## No credentials needed
+
+This addon has no API key or OAuth level. Paste a URL and it works.
+
 ## Screen Reference
 
 <details>

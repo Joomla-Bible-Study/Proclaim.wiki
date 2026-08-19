@@ -26,6 +26,10 @@ type picker.
 1. Point the media file at the VirtueMart product.
 2. **Save & Close**.
 
+## No credentials needed
+
+This addon has no API key or OAuth level. Paste a URL and it works.
+
 ## Screen Reference
 
 <details>

@@ -45,6 +45,16 @@ Step-by-step with screenshots: [[Vimeo-API-Setup]]
 > **Do Not Track (GDPR)** stops Vimeo setting tracking cookies. Worth turning on
 > if your site makes privacy commitments.
 
+## What you get at each level
+
+| Level | You supply | You get |
+|---|---|---|
+| **1** | Nothing | Paste a Vimeo URL; it embeds and plays |
+| **2** | Access token and user ID | Browse your videos, pull metadata in, play statistics, description sync |
+
+There is no OAuth level for Vimeo. A paid Vimeo plan is required for the API,
+but level 1 works on any account.
+
 ## Screen Reference
 
 <details>

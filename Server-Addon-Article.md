@@ -30,6 +30,10 @@ No configuration is needed beyond a name.
 > Good for attaching a transcript or study notes that already exist as a Joomla
 > article, so they appear alongside the audio rather than somewhere separate.
 
+## No credentials needed
+
+This addon has no API key or OAuth level. Paste a URL and it works.
+
 ## Screen Reference
 
 <details>

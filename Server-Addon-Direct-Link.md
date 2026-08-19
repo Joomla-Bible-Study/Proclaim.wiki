@@ -29,6 +29,10 @@ type picker.
 3. Set **Target** if the link should open somewhere specific.
 4. **Save & Close**.
 
+## No credentials needed
+
+This addon has no API key or OAuth level. Paste a URL and it works.
+
 ## Screen Reference
 
 <details>

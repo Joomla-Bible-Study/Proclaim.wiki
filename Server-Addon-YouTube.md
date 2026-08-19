@@ -74,6 +74,21 @@ starts** to match how your service runs.
 To keep a whole playlist in step with a series automatically, see
 [[Help-playlists]].
 
+## What you get at each level
+
+Credentials are optional. YouTube works with none at all — they expand what
+Proclaim can do.
+
+| Level | You supply | You get |
+|---|---|---|
+| **1** | Nothing | Paste a video URL; it embeds and plays |
+| **2** | API key | Browse your channel, pull titles and descriptions in, play statistics |
+| **3** | OAuth client ID and secret | Push descriptions and titles back, download captions, playlist write-back, create live broadcasts |
+
+> [!IMPORTANT]
+> Level 3 is the only level that changes anything on your YouTube account.
+> Levels 1 and 2 are read-only.
+
 ## Screen Reference
 
 <details>

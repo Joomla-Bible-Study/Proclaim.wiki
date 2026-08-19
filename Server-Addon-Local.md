@@ -37,6 +37,10 @@ type picker.
 > Files here use your own disk and bandwidth, and a Proclaim backup does **not**
 > include them. Back the folder up separately.
 
+## No credentials needed
+
+This addon has no API key or OAuth level. Paste a URL and it works.
+
 ## Screen Reference
 
 <details>

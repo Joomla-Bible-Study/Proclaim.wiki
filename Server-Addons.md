@@ -38,22 +38,73 @@ This page compares them. Each has its own page for the detail.
 | A DOCman document | [[Server-Addon-DOCman]] | None |
 | From a pre-Proclaim install | [[Server-Addon-Legacy]] | Do not use for new media |
 
-## How much setup each one needs
+## Levels of configuration
+
+Every addon works at the first level. API keys and OAuth are **optional** — they
+do not make a server work, they expand what it can do.
 
 ```mermaid
-flowchart TD
-  Q{Where is your media?} --> A[YouTube / Vimeo / Wistia / Resi]
-  Q --> B[Your own site or a direct URL]
-  Q --> C[Everywhere else]
-  A --> A1[Credentials from the platform]
-  B --> B1[A path, and nothing else]
-  C --> C1[Just a name — paste a URL per file]
+flowchart LR
+  L0[Level 1 — no credentials<br/>Embed and play] --> L1[Level 2 — API key or token<br/>Browse, sync in, stats]
+  L1 --> L2[Level 3 — OAuth<br/>Write back to the platform]
 ```
 
+### Level 1 — no credentials
+
+Paste a URL, or an embed snippet, and the media plays on your site. **Every one
+of the sixteen addons works this way**, including YouTube, Vimeo and Wistia.
+
+For many sites this is all that is ever needed.
+
+### Level 2 — an API key or access token
+
+Adds convenience and data that the platform will only hand over to an
+identified caller:
+
+- **Browse your library** from inside Proclaim, instead of copying URLs
+- **Pull metadata in** — titles, descriptions, durations
+- **Play and view statistics** on the Analytics dashboard
+
+Applies to YouTube (API key), Vimeo (access token), Wistia (API token) and Resi
+(account and client credentials).
+
+### Level 3 — OAuth
+
+Adds the ability to **change things on the platform**, not just read from it.
+YouTube only:
+
+- push descriptions and titles back up
+- download captions
+- create and manage live broadcasts
+- playlist write-back, so a series drives the playlist
+
+> [!IMPORTANT]
+> Level 3 is the only level that writes to your platform account. Everything
+> below it is read-only, so a mistake cannot change anything on YouTube.
+
+## What each level unlocks, per addon
+
+Read from the addons' own capability declarations.
+
+| Addon | Description sync | Chapters | Captions | Stats | Playlists | Playlist write-back | Live events |
+|---|---|---|---|---|---|---|---|
+| **YouTube** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| **Vimeo** | ✅ | — | — | ✅ | ✅ | — | — |
+| **Wistia** | ✅ | — | — | ✅ | — | — | — |
+| **Dailymotion** | ⚠️ | — | — | — | — | — | — |
+| **Facebook** | ⚠️ | — | — | — | — | — | — |
+| **Rumble** | ⚠️ | — | — | — | — | — | — |
+| **SoundCloud** | ⚠️ | — | — | — | — | — | — |
+| All others | — | — | — | — | — | — | — |
+
 > [!NOTE]
-> For YouTube, Vimeo and Wistia, credentials are only needed to **browse** your
-> library from inside Proclaim and to sync titles and descriptions. Plain
-> embedding works without any.
+> ⚠️ These four advertise description sync but have no implementation behind it,
+> so it does not work. Tracked as
+> [#1920](https://github.com/Joomla-Bible-Study/Proclaim/issues/1920).
+>
+> The same issue covers YouTube description sync, which is implemented but not
+> currently offered in the Sync Description modal — YouTube descriptions can
+> still be pushed through playlist write-back.
 
 ## What every addon shares
 

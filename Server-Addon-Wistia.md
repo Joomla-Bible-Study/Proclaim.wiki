@@ -38,6 +38,15 @@ your Wistia library from inside Proclaim.
 > **Resumable** lets a viewer pick up where they left off, which suits long
 > sermons.
 
+## What you get at each level
+
+| Level | You supply | You get |
+|---|---|---|
+| **1** | Nothing | Paste a Wistia URL; it embeds and plays |
+| **2** | API token and project ID | Browse your library, pull metadata in, play statistics, description sync |
+
+There is no OAuth level for Wistia.
+
 ## Screen Reference
 
 <details>

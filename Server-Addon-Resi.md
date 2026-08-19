@@ -41,6 +41,15 @@ client secret.
 > recording. If that is your setup, set the YouTube server's stream mode to
 > **External**.
 
+## What you get at each level
+
+| Level | You supply | You get |
+|---|---|---|
+| **1** | Nothing | Paste a Resi video or stream URL; it embeds and plays |
+| **2** | Account ID, client ID and secret | Connection testing against your Resi account |
+
+Resi has no description sync, statistics or playlist support in Proclaim.
+
 ## Screen Reference
 
 <details>
