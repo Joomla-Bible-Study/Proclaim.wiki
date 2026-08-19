@@ -57,6 +57,44 @@ Then confirm the update is genuinely **offered**: on a role=test site at the pre
 - Write / update `What's-New-vX.Y.md` (manual — the tooling doesn't create it).
 - Check off completed items in `Tasks.md`.
 
+### Open the next cycle — do not skip this
+
+```bash
+composer version -- -v <next.patch>-dev     # e.g. 10.5.11-dev
+```
+
+`cwm-release` writes `current` and `next.*` in `build/versions.json` and
+**deliberately leaves `active_development` alone** — it is the dev-side
+pointer, and advancing it is a separate decision. So immediately after a
+release `active_development` equals the version that just shipped, and every
+`@since __DEPLOY_VERSION__` written from that moment resolves to an
+already-released version.
+
+This is not hypothetical. `VersionTracker`'s own docblock records that Proclaim
+*"shipped three patch releases with `active_development` still pointing at the
+previous version, which fed incorrect `@since` PHPDoc tags into downstream
+PRs"*, and v10.5.10 made it four. Nothing fails loudly when it is missed — the
+tags are simply wrong, in merged code, until someone notices.
+
+Confirm afterwards:
+
+```bash
+python3 -c "import json;d=json.load(open('build/versions.json'));print(d['active_development']['version'])"
+# must be the NEXT version with -dev, not the one just released
+```
+
+### Close the milestone
+
+Close the milestone for the released version. If the [milestone
+convention](Contributing-Workflow) is being followed it holds no open issues,
+because a milestone is applied when work is **committed to a release**, not
+when an issue is filed — so there is nothing to roll forward.
+
+If it does hold open issues, move them to the next milestone rather than
+closing over them. An issue filed shortly before a cut is stale on arrival, and
+that is a signal the milestone was applied too early rather than something the
+release should absorb.
+
 ## Delivering updates to component-only sites
 
 Sites that installed the old standalone `com_proclaim` **component** (rather than the `pkg_proclaim` **package**) don't match the package update and are stranded. The [[ARS Migration Plugin|ARS-Migration-Plugin]] runs on the download server and injects a component update entry into the stream‑1 feed so those sites are offered the package and auto-migrate. Keep it enabled until the fleet has migrated.

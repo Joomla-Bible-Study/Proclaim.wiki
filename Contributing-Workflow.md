@@ -103,15 +103,33 @@ Labels provide additional classification. Apply one from each relevant group:
 
 ### Milestones
 
-Every issue should be assigned to a milestone when the target release is known:
+**A milestone is a commitment to ship, not a label applied when an issue is
+filed.** Add one when the work is actually committed to a release — usually
+when someone starts it or opens a PR — not at triage.
 
-| Milestone | What goes in it |
-|-----------|----------------|
-| **v10.3.0** | Issues planned for the next minor release |
-| **v11.0.0** | Breaking changes saved for the next major release |
-| **Backlog** | Accepted work with no target release yet |
+| State | Where it lives |
+|---|---|
+| Reported, not yet triaged | Labels + project board **Status: Triage** |
+| Accepted, no release chosen | Project board **Status: Backlog** — no milestone |
+| Committed to a release | Milestone for that version, e.g. **v10.5.11** |
+| Breaking, deferred | Milestone **v11.0.0** |
 
-Milestones show a progress bar of open vs closed issues, which helps track release readiness.
+> ⚠️ There is no **Backlog milestone**. Backlog is a project board *Status*.
+> A milestone always names the version the work ships in.
+
+Milestoning at filing time looks harmless and is not. Proclaim ships patch
+releases days apart, so an issue filed against the current
+`active_development` can be obsolete within hours — three were filed against
+v10.5.10 shortly before and after it shipped, and had to be moved. Nothing in
+the release process can prevent that, because the milestone was wrong the
+moment it was applied.
+
+Applied on commitment instead, the milestone for a release holds no open issues
+by the time it ships, so closing it at release is bookkeeping rather than a
+reconciliation.
+
+Milestones show a progress bar of open vs closed issues, which is only a useful
+signal of release readiness if everything in them is genuinely committed.
 
 ## Project Board
 
