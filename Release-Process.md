@@ -95,6 +95,12 @@ v10.5.10 made it four, which is what prompted
 
 ### Close the milestone
 
+> [!NOTE]
+> Milestones are named for the plain version — `v10.5.11`, never
+> `v10.5.11-dev`. The `-dev` suffix above belongs to `active_development` in
+> `versions.json`, which is a pointer for `@since` tags, not a release name.
+> The two steps sit next to each other but do not share a naming rule.
+
 Close the milestone for the released version. If the [milestone
 convention](Contributing-Workflow) is being followed it holds no open issues,
 because a milestone is applied when work is **committed to a release**, not
