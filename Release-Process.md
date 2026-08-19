@@ -61,36 +61,42 @@ Then confirm the update is genuinely **offered**: on a role=test site at the pre
 
 As of **cwm/build-tools v1.32.0** this is automatic: `cwm-release` advances
 `active_development` to the next patch version when it writes `current` and
-`next.*`. Proclaim sets `versionTracking.activeDevelopment.devSuffix` to `-dev`
-in `cwm-build.config.json`, so a release of `10.5.11` reopens the cycle at
-`10.5.12-dev`.
-
-Check it landed:
+`next.*`. Check it landed:
 
 ```bash
 python3 -c "import json;d=json.load(open('build/versions.json'));print(d['active_development']['version'])"
-# expect the NEXT version with -dev — never the one just released
+# expect the NEXT version — never the one just released
 ```
 
-If it still names the released version, the release step did not run or the
-config was lost. Open the cycle by hand and find out why:
+If it still names the released version, open the cycle by hand and find out why
+the release step did not:
 
 ```bash
-composer version -- -v <next.patch>-dev     # e.g. 10.5.12-dev
+composer version -- -v <next.patch>      # e.g. 10.5.12
 ```
 
-> ⚠️ `devSuffix` defaults to **empty** in build-tools, and the `component`
-> profile does not set it. If that override is ever dropped, cycles reopen
-> unsuffixed — and `build/test-upgrade.sh`, which refuses when the package
-> manifest and the version being released disagree, can no longer tell a
-> genuine mismatch from a cycle that was never opened.
+**Cycles run on the plain version — no `-dev` suffix.** `@since 10.5.12` is
+already correct while 10.5.12 is in development, and `build/test-upgrade.sh`
+gates on the manifest matching `active_development` and differing from
+`current`, which the plain version satisfies. The suffix only ever added a
+rename step before each release.
 
-Why this matters: `active_development` is what `@since __DEPLOY_VERSION__`
+> [!WARNING]
+> Do not reintroduce `-dev` for an edge build.
+> `cwm_maturity_for_version()` recognises only `-alpha`, `-beta` and `-rc`, and
+> classifies everything else as **stable** — so a published `-dev` build is
+> offered to every site as a normal update
+> ([cwm-build-tools#155](https://github.com/Joomla-Bible-Study/cwm-build-tools/issues/155)).
+> Use **`-alpha1`** for an edge release: it takes the same GitHub pre-release
+> path and gets `alpha` maturity in ARS, which Joomla hides from sites that have
+> not opted into pre-release updates.
+
+Why the pointer matters: `active_development` is what `@since __DEPLOY_VERSION__`
 resolves to. Left on the released version, every tag written afterwards names
-something already published, and nothing fails — the build succeeds, the
-release publishes, and the tags are simply wrong in merged code until someone
-reads them. `VersionTracker`'s docblock records three such releases before
-v10.5.10 made it four, which is what prompted
+something already published, and nothing fails — the build succeeds, the release
+publishes, and the tags are simply wrong in merged code until someone reads
+them. `VersionTracker`'s docblock records three such releases before v10.5.10
+made it four, which prompted
 [cwm-build-tools#153](https://github.com/Joomla-Bible-Study/cwm-build-tools/issues/153).
 
 ### Close the milestone
