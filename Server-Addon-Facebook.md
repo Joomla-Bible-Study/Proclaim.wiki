@@ -36,11 +36,6 @@ No credentials are needed. Save the server with a name and you are done.
 
 This addon has no API key or OAuth level. Paste a URL and it works.
 
-> [!WARNING]
-> This addon advertises description sync, but has no implementation behind it,
-> so the feature does not work. Tracked as
-> [#1920](https://github.com/Joomla-Bible-Study/Proclaim/issues/1920).
-
 ## Screen Reference
 
 <details>

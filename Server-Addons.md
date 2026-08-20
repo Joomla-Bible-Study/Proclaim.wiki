@@ -98,20 +98,13 @@ Read from the addons' own capability declarations.
 | **YouTube** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | **Vimeo** | ✅ | — | — | ✅ | ✅ | — | — |
 | **Wistia** | ✅ | — | — | ✅ | — | — | — |
-| **Dailymotion** | ⚠️ | — | — | — | — | — | — |
-| **Facebook** | ⚠️ | — | — | — | — | — | — |
-| **Rumble** | ⚠️ | — | — | — | — | — | — |
-| **SoundCloud** | ⚠️ | — | — | — | — | — | — |
 | All others | — | — | — | — | — | — | — |
 
 > [!NOTE]
-> ⚠️ These four advertise description sync but have no implementation behind it,
-> so it does not work. Tracked as
-> [#1920](https://github.com/Joomla-Bible-Study/Proclaim/issues/1920).
->
-> The same issue covers YouTube description sync, which is implemented but not
-> currently offered in the Sync Description modal — YouTube descriptions can
-> still be pushed through playlist write-back.
+> Description sync is offered only where three things hold: the platform
+> supports it, the server is enabled, and that server's credentials are
+> configured. A capable platform with no credentials is not offered the action,
+> because the push would fail.
 
 ## What every addon shares
 

@@ -27,6 +27,10 @@ Proclaim can do.
 | **2** | API key | Browse your channel, pull titles and descriptions in, play statistics |
 | **3** | OAuth client ID and secret | Push descriptions and titles back, download captions, playlist write-back, create live broadcasts |
 
+Description push is offered on the analytics drill-down once OAuth is connected
+and daily quota remains — both are checked before the option appears, so an
+unconfigured server simply does not show it.
+
 > [!IMPORTANT]
 > Level 3 is the only level that changes anything on your YouTube account.
 > Levels 1 and 2 are read-only.
