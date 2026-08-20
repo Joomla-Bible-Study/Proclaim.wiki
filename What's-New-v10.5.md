@@ -1,8 +1,35 @@
 # What's New in Proclaim 10.5
 
-## 10.5.10
+## 10.5.11
 
 *In development — not yet released*
+
+### Exporting a template failed outright
+
+Templates → Export produced nothing at all. The export asked the database for a
+column that Proclaim itself removed from every site several releases ago — one
+that templates carried but never displayed — and the request stopped there rather
+than returning a file.
+
+Two more faults sat on the same path and are fixed with it. The export also
+reached for a stylesheet table that current installs do not have, which would
+have ended the request one step later even once the column was dealt with. And
+choosing **Export** without picking a template first went ahead anyway, looking
+up a template that could not exist and failing on the empty result instead of
+telling you to choose one.
+
+**What you will see:** Templates → Export now produces the file. Selecting
+nothing returns you to the list with a notice rather than an error page. If a
+template refers to a stylesheet your site no longer stores, the export skips that
+part and gives you the rest instead of stopping.
+
+One thing this does not change: importing a template file is still unreliable for
+reasons of its own, and that side is being rebuilt rather than patched. Export is
+the half that works again.
+
+## 10.5.10
+
+*Released 2026-08-19*
 
 Everything in this release is about the update itself — how it is delivered, what
 it tells you, and what happens when part of it goes wrong.
