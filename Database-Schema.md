@@ -544,9 +544,6 @@ Display template configurations. Controls how messages, teachers, and series are
 | `id` | INT(10) UNSIGNED | AUTO_INCREMENT | Primary key |
 | `title` | TEXT | NULL | Template display name |
 | `type` | VARCHAR(255) | NOT NULL | Template type identifier (e.g., `tmplList`) |
-| `tmpl` | LONGTEXT | NOT NULL | Template content/code |
-| `text` | TEXT | NULL | Text file icon image path |
-| `pdf` | TEXT | NULL | PDF file icon image path |
 | `params` | LONGTEXT | NULL | JSON: comprehensive display settings for all views (list, detail, teachers, series, landing page, player, social sharing, comments, etc.) |
 | `published` | TINYINT(3) | `1` | Publish state |
 | `asset_id` | INT(10) UNSIGNED | `0` | FK to `#__assets` |
@@ -556,6 +553,10 @@ Display template configurations. Controls how messages, teachers, and series are
 | `created_by_alias` | VARCHAR(255) | `''` | Creator alias |
 | `modified` | DATETIME | `0000-00-00` | Modification date |
 | `modified_by` | INT(10) UNSIGNED | `0` | Modifying user |
+
+> **Retired columns:** `text` and `pdf` (file icon paths) were dropped in **10.1.0**, and `tmpl` in **10.6.0**. None was ever rendered on the front end. `tmpl` additionally broke template export/import: it was `NOT NULL` with no default and the exporter never emitted it, so the generated `INSERT` failed under `STRICT_TRANS_TABLES`. All three are removed by an idempotent PHP drop in `proclaim.script.php`, not by a migration file — `ALTER TABLE … DROP COLUMN` errors in MySQL if the column is already gone.
+>
+> `tmpl` was also exposed as an attribute on the Templates JSON:API item response until 10.6.0. It only ever carried an empty string, but a consumer reading it by name now finds it absent.
 
 **Indexes:** `PRIMARY(id)`, `idx_state(published)`, `idx_access(access)`
 
