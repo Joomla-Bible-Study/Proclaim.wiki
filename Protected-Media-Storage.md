@@ -24,7 +24,7 @@ That folder ships with an `.htaccess` and a `web.config` that deny direct reques
 >
 > Treat the health check meanwhile as a report on whether the deny rules work, which is worth knowing before you rely on them.
 
-The rest of this page describes what the checks mean today, and how the per-server setting will work once moving files is available.
+The rest of this page describes what the checks mean today, and how the per-server setting will work once delivery ships.
 
 ## What Proclaim checks
 
@@ -48,7 +48,7 @@ Lists media files that are restricted in Proclaim but sit at an address this sit
 
 The finding's button opens the media list filtered to **restricted** files, so you are not left searching thousands of rows. That filter answers *which files are restricted*; whether each one is genuinely reachable depends on where its address resolves to, so treat the list as the set worth checking rather than a precise answer.
 
-## Configuring a server (once moving files is available)
+## Configuring a server (once delivery ships)
 
 Protected storage is **opt-in per server**, and off by default. Nothing about an existing server changes unless you turn it on.
 
@@ -56,11 +56,11 @@ Protected storage is **opt-in per server**, and off by default. Nothing about an
 2. On the **Server Settings** tab, set **Offer protected storage** to **Yes**.
 3. Save.
 
-That setting governs whether media on that server may be **moved** into the protected folder. It does not move anything on its own, and it does not change how existing files are delivered.
+That setting governs whether media on that server may be **kept** in the protected folder — that is, whether Proclaim will serve its files from there. It does not move anything on its own, and it does not change how existing files are delivered.
 
 ### Why per server
 
-A server describes where media lives. Only media Proclaim can reach on this machine's filesystem can be moved into a folder on this machine — a file on YouTube or Vimeo is served by someone else and the setting has no meaning for it. Making it a per-server choice keeps the option where the answer differs, instead of asking the question once for a site whose media is spread across several places.
+A server describes where media lives. Only media Proclaim can reach on this machine's filesystem can be kept in a folder on this machine — a file on YouTube or Vimeo is served by someone else and the setting has no meaning for it. Making it a per-server choice keeps the option where the answer differs, instead of asking the question once for a site whose media is spread across several places.
 
 ### What it does not change
 
