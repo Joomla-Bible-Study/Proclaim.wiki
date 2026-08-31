@@ -16,11 +16,13 @@ That folder ships with an `.htaccess` and a `web.config` that deny direct reques
 
 ## ⚠️ Current state
 
-> **The folder is created and tested, but Proclaim cannot yet move files into it.**
+> **You can put files in the folder. Proclaim cannot yet serve them back.**
 >
-> There is no "move to protected storage" action. Playback for files placed there by hand is **not yet released**. Until that ships, treat the health check as a report on whether the deny rules work, and not as an instruction you can act on.
+> Placing a file there is straightforward — FTP, your host's file manager, or any tool that reaches the site's filesystem. That half has always worked. What is missing is the other half: Proclaim does not yet deliver a file from that folder to an authorised visitor, and it is **not yet released**.
 >
-> Do **not** move media files into that folder by hand on a live site. Downloads would continue to work, but inline playback would break, because the player asks the browser to fetch the file directly and the web server will refuse it.
+> So until delivery ships, do **not** keep media there on a live site. Downloads would continue to work, but inline playback would break — the player asks the browser to fetch the file directly, and the web server will refuse it, which is exactly what the folder is for.
+>
+> Treat the health check meanwhile as a report on whether the deny rules work, which is worth knowing before you rely on them.
 
 The rest of this page describes what the checks mean today, and how the per-server setting will work once moving files is available.
 
