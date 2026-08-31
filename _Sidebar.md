@@ -22,6 +22,7 @@
 - [[Template-Customization-Guide]]
 - [[Vimeo-API-Setup]]
 - [[Print-Friendly-View]]
+- [[Protected-Media-Storage]]
 - [[Content-Security-Policy]]
 - [[Troubleshooting-FAQ]]
 
