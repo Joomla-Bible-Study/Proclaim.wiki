@@ -1,11 +1,11 @@
 ## Welcome to the Proclaim Wiki!
 
-**CWM Proclaim** is a Joomla 5.1+ component for managing and displaying Bible studies and sermons. Built by a team of web servants to further the teaching of God's Word.
+**CWM Proclaim** is a Joomla 5.4+ component for managing and displaying Bible studies and sermons. Built by a team of web servants to further the teaching of God's Word.
 
 | Branch | Version | Release Date | Joomla | PHP |
 |--------|---------|--------------|--------|-----|
-| Main | 10.6.1 | Aug 28, 2026 | 5.1+ / 6.0 | 8.3.0+ |
-| Development | 10.6.2 | - | 5.1+ / 6.0 | 8.3.0+ |
+| Main | 10.6.3 | Sep 1, 2026 | 5.4+ | 8.3.0+ |
+| Development | 10.6.4 | - | 5.4+ | 8.3.0+ |
 
 ### Features
 
