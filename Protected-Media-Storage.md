@@ -18,15 +18,30 @@ That folder ships with an `.htaccess` and a `web.config` that deny direct reques
 
 ## How files get there
 
-Placement is manual. Put a file in `images/biblestudy/protected/` by FTP, your host's file manager, or any other tool that reaches the site's filesystem, and point the media record's path at it.
+Proclaim moves them for you. From **Components → Proclaim → Media Files**, select the files, open the status dropdown, and choose **Move to protected storage**. The file moves on disk and the record's address is rewritten in the same step, so neither is ever pointing at the other's past. A single file can also be moved from its edit screen, where the button shows the direction that applies — into protected storage, or back out.
 
-There is no button in Proclaim that moves a file there yet. That half is tracked as [issue #2041](https://github.com/Joomla-Bible-Study/Proclaim/issues/2041), and when it arrives it will be opt-in per server — nothing will move on its own.
+**Move out** reverses it: the file returns to the folder it came from (Proclaim remembers), and never overwrites anything that has taken its old address in the meantime.
+
+### Turning it on
+
+The move is **opt-in per server**, and off by default:
+
+1. **Components → Proclaim → Servers**, open the **Local Server** the media lives on.
+2. On its settings tab, set **Offer protected storage** to **Yes**, and save.
+
+The switch governs only whether the move is *offered*. A file already in the protected folder — moved by Proclaim or placed by hand — is always served through Proclaim regardless, because the web server refuses it for everyone either way.
+
+### What is never offered the move
+
+- ⚠️ **Media a podcast references.** A feed's `<enclosure>` is a direct URL to the file, so a protected file cannot reach a subscriber at all. Proclaim refuses the move outright — not a warning to click past — and tells you to remove the file from the podcast first.
+- **Media on other kinds of server.** A file on YouTube or Vimeo is served by someone else; only files on this site's own filesystem can be moved into a folder on it.
+
+Placing files by hand (FTP, your host's file manager) still works exactly as before — the move action is a convenience, not a requirement, and a hand-placed file is served the same way.
 
 ### What does not change
 
-- **Existing files stay where they are.** Nothing is moved by updating.
+- **Existing files stay where they are.** Nothing is moved by updating, and nothing moves on its own.
 - **Existing links keep working.** Delivery is decided by where a file actually is, so every file outside the protected folder keeps the address it has always had.
-- ⚠️ **Podcast feeds link directly.** A feed's `<enclosure>` is a direct URL to the file, so an episode whose media you move into protected storage will stop downloading for subscribers. Do not move anything a public feed points at.
 
 ## How delivery works
 
@@ -71,5 +86,6 @@ The finding's button opens the media list filtered to **restricted** files, so y
 
 ## Related
 
-- [[Help-mediafiles]] — the media list, and the restricted filter
+- [[Help-mediafiles]] — the media list, the restricted filter, and the move actions
+- [[Help-server]] — server settings, including the protected storage switch
 - [[Content-Security-Policy]] — the other half of restricting what a page may load
