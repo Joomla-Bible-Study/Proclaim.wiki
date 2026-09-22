@@ -58,6 +58,27 @@ a setting when that section should behave differently from the rest of Proclaim.
 Changing Proclaim's own permissions, through **Component Permissions**, moves
 every section that is still set to *Inherited* along with it.
 
+## Template Codes is not an ordinary section
+
+Template code is PHP. When you save a template code, Proclaim writes it into
+the site as a `.php` file and the front end runs it.
+
+That makes **Create**, **Edit** and **Edit Own** on the Template Codes section
+as powerful as Super User. Somebody with them can run any code on the server,
+whatever their other permissions say — read the configuration file, reach the
+database, change other users. The permission is named "Edit" like every other
+one on this screen, which is why it is worth saying plainly here.
+
+Give those three to people you would be willing to make Super Users, and nobody
+else. **Delete** and **Change Status** do not carry this: removing a layout is
+destructive but runs nothing, and publishing only affects a layout that already
+exists.
+
+Proclaim's System Health screen reports every group that is not Super User and
+can create or edit template code, including groups that reach it by inheritance
+rather than by a grant made on this screen. If the list is not what you expect,
+this is the screen to correct it on.
+
 ## Screen Reference
 
 <details>
