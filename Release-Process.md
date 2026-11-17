@@ -7,7 +7,7 @@ How a Proclaim version is cut. **The validation gate in Step 1 is required** —
 Build the package, install it into a real test site, upgrade from the previous release, and confirm the schema migrations actually landed. Do **not** run `composer release` until this is green.
 
 ```bash
-composer test:release        # clean-install + upgrade + migration assertions
+composer test:release        # clean install + upgrade + migration assertions, then licence + E2E
 ```
 
 or the pieces:
@@ -16,6 +16,8 @@ or the pieces:
 |---|---|
 | `composer test:install` | Reset test site → build pkg → install fresh → assert migrations |
 | `composer test:upgrade` | Reset → install last-release baseline → install new build → assert migrations |
+| `composer test:accept-license` | Accept Proclaim's licence on the `role = test` install, and fail unless it reads back. A clean install leaves it unaccepted, and the admin sends every Proclaim view to the licence screen until it is. It is kept out of `test:install` on purpose, because that check must still see the gate. |
+| `composer test:e2e` | Playwright suites, including the API project against the `role = test` install |
 | `composer test:migrations` | Assert-only, against an already-installed test site |
 | `composer test:reset-testsite` | Clean slate on the `role = test` install |
 
