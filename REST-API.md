@@ -23,31 +23,33 @@ The API is controlled by the **Web Services - Proclaim** plugin, in
 |------------|---------|
 | Turn the API **on** | Enable the plugin |
 | Turn the API **off** | Disable the plugin. Every endpoint returns 404. |
-| Allow reads **without a token** | Enable the plugin's *Allow public reads* option |
 
-Out of the box the plugin is enabled with **public reads off**, so the API works
-immediately but every request needs a token.
+Out of the box the plugin is enabled, so the API works immediately, and **every
+request needs a token**, reads included. There is no public mode. To publish
+messages for anyone to read, use Proclaim's RSS and podcast feeds, which do not
+use the API.
 
-> **Writes always require a token** — POST, PATCH and DELETE — no matter how
-> *Allow public reads* is set.
+> **Changed in 10.7.9:** earlier releases had an *Allow public reads* option that
+> let `GET` requests skip the token. It has been removed, so a site that had it
+> on now needs a token for every request.
 
-> **Public never means unfiltered.** Every response is limited to what the
-> caller is entitled to see. A request without a token gets exactly what a guest
-> would see on the site: restricted items are never returned. Server credentials
-> and commenter email addresses are withheld from every response regardless.
+> **Every response is limited to what the caller is entitled to see.** Server
+> credentials and commenter email addresses are withheld from every response
+> regardless.
 
 What you should see:
 
-| Plugin | Allow public reads | `GET` without a token | `GET` with a token |
-|--------|--------------------|-----------------------|--------------------|
-| Enabled | No *(default)* | `401` | `200` |
-| Enabled | Yes | `200` | `200` |
-| Disabled | — | `404` | `404` |
+| Plugin | Caller | `GET` |
+|--------|--------|-------|
+| Enabled | No token | `401` |
+| Enabled | A token, but no Access Web Services, on Joomla 5.4.11, 6.2.1 or later | `403` |
+| Enabled | A token, with every permission below | `200` |
+| Disabled | Anyone | `404` |
 
 ### Generating an API Token
 
-Three steps, and **all three are required** — missing any one gives a `401` with no
-explanation of which:
+Four steps, and **all of them are required**. Missing step 1 or 2 gives a `401`,
+and missing step 3 a `403`, with no explanation of which:
 
 **1. Allow the user's group to hold a token**
 
@@ -61,7 +63,17 @@ Go to **System > Global Configuration > Permissions**, select the group, and set
 Users** only, and it is a **separate setting from step 1** — adding the group to
 the plugin is not enough on its own.
 
-**3. Generate the token**
+**3. Grant that group Access Web Services on Proclaim**
+
+From Joomla 5.4.11 and 6.2.1, go to **Components > Proclaim > Options >
+Permissions**, select the group, and set **Access Web Services** (`core.api`) to
+*Allowed*. Joomla checks this before Proclaim sees the request. A fresh install
+grants it to **Super Users** only; a site upgraded to those versions gave it to
+every group that could already manage Proclaim. Granting it in Global
+Configuration instead opens the API of every component. Earlier Joomla
+releases do not have this permission, so skip the step there.
+
+**4. Generate the token**
 
 Go to **Users > Manage > [your user] > API Token** tab and click **Generate**.
 
@@ -72,6 +84,7 @@ curl -H "Authorization: Bearer YOUR_TOKEN" \
 
 > **If a valid token still returns 401**, it is almost always step 2. Nothing in
 > the interface indicates that API Access is the setting refusing the request.
+> **If it returns 403**, it is step 3.
 
 > **Some servers strip the `Authorization` header** before PHP sees it (common
 > with Apache/CGI, including MAMP). Joomla also accepts `X-Joomla-Token`:
@@ -79,11 +92,11 @@ curl -H "Authorization: Bearer YOUR_TOKEN" \
 
 ### Least-privilege integrations
 
-Because both gates default to Super Users, the simplest setup gives an
+Because these gates default to Super Users, the simplest setup gives an
 integration **full administrative access**. To scope one properly:
 
 1. Create a dedicated user in its own group
-2. Complete steps 1 and 2 above for that group
+2. Complete steps 1 to 3 above for that group
 3. In **Proclaim > Options > Permissions**, grant only what the integration needs
    — e.g. *Create* and *Edit* but not *Delete*
 
@@ -94,8 +107,8 @@ Without step 3 the token can do anything a Super User can.
 Two protections apply regardless of token or permissions:
 
 - **View levels are enforced on reads.** Every list is filtered to the access
-  levels the caller is entitled to, exactly as on the site. A public read never
-  returns content a visitor could not otherwise see.
+  levels the caller is entitled to, exactly as on the site. A read never returns
+  content the caller could not see on the site.
 - **Sensitive columns are withheld.** Server credentials (`params` — API keys,
   client secrets, access tokens) and commenter email addresses are never
   rendered, even to a Super User token.
@@ -304,9 +317,8 @@ Filters: `?filter[search]=`, `?filter[type]=`
 
 **Detail fields:** adds `type`, `tmpl`, `location_id`, `access`
 
-The detail response includes the template markup. Sites that would rather not
-publish their markup should leave the plugin's *Allow public reads* option off,
-so a token is required — which is the default.
+The detail response includes the template markup, so only a caller with a
+token, and Access Web Services on Proclaim, can read it.
 
 Filters: `?filter[search]=`, `?filter[type]=`
 
