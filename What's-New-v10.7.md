@@ -1,8 +1,5 @@
 # What's New in Proclaim 10.7
 
-Notes for 10.6.0 to 10.7.9 are on the
-[GitHub releases page](https://github.com/Joomla-Bible-Study/Proclaim/releases).
-
 ## 10.7.10
 
 *In development — not yet released*
@@ -113,3 +110,580 @@ you start.
 - The media files MIME type batch stores the type as text, and refuses a
   value not written as type/subtype. The batch form doesn't offer it; it
   serves code that sends one.
+
+## 10.7.9
+
+*Released 2026-11-25*
+
+Proclaim 10.7.9 makes the REST API work with the Access Web Services
+permission that Joomla 5.4.11 and 6.2.1 added, and closes the API's public
+mode. It also makes the comment captcha work again, and keeps podcast feeds
+building when one podcast can't be.
+
+### The REST API and Joomla's Access Web Services permission
+
+Joomla 5.4.11 and 6.2.1 added a permission, Access Web Services, that a user
+needs on a component before any API request to it is accepted. Proclaim now
+declares it:
+
+- You can grant it on Proclaim alone, in **Components > Proclaim > Options >
+  Permissions**. Before, the only place to grant it was Global Configuration,
+  where a grant opens the API of every component.
+- Saving Proclaim's Options no longer removes it. When you updated Joomla, it
+  gave Access Web Services to every group with the Manage permission, and the
+  next save of Proclaim's Options could take that away again.
+- Proclaim doesn't grant it to anyone when it installs, just as Joomla doesn't
+  for its own components, so giving an account API access stays a deliberate
+  step.
+
+If an API client gets "403 Forbidden" after you update Joomla, grant its user
+group Access Web Services on Proclaim. The
+[REST API page](https://github.com/Joomla-Bible-Study/Proclaim/wiki/REST-API)
+on the wiki has the steps.
+
+### The API has no public mode
+
+The **Allow public reads** option on the Web Services - Proclaim plugin is
+removed. Every API request now needs a token. To publish your messages for
+anyone to read, use Proclaim's RSS and podcast feeds, which don't use the API.
+
+If you had public reads turned on, a client that reads without a token now
+gets "401 Unauthorized". Give it a token for a user that has API access.
+
+### Other API changes
+
+- A delete that Joomla refuses, such as for an item that isn't trashed yet,
+  now answers "409 Conflict" on every supported Joomla version. On Joomla 5.4,
+  and on 6.0 to 6.2.0 when a plugin vetoed the delete, it answered "204 No
+  Content", and the action log recorded a deletion that didn't happen.
+- Proclaim's API log records requests refused for lacking a permission,
+  including the ones Joomla refuses before Proclaim sees them.
+- Action log entries for messages changed through the API name the message,
+  not just its number.
+
+### The comment captcha works again
+
+The comment form on a message shows a captcha again when Proclaim's
+**Options > Captcha**, or your site's default captcha, names an enabled
+captcha plugin. Before, a site with a default captcha refused every comment.
+To turn the captcha off for comments only, set Proclaim's Options > Captcha to
+None.
+
+When a comment fails the captcha check, the message now says so, instead of
+"Incorrect Key".
+
+### Podcasts
+
+- One podcast that can't be built no longer stops the others. The remaining
+  feeds are still written, and the one that failed is named and logged.
+- A podcast needs a title, a website and a file name to be saved, including
+  through a batch edit.
+- A new System Health check, **Podcast feed settings**, lists the published
+  podcasts that are missing settings their feed needs.
+- An episode whose media file has no date takes its message's date, and is
+  ordered by it. Before, it stopped the whole feed build, or was the first
+  episode the episode limit left out even when it was the newest.
+- The podcast the setup wizard creates now builds.
+
+### Control panel
+
+- **Start Tour** appears only while Joomla's System - Guided Tours plugin is
+  enabled.
+- The Getting Started post-install message's link starts the Getting Started
+  tour.
+
+## 10.7.8
+
+*Released 2026-11-18*
+
+Proclaim 10.7.8 brings the bundled CWM Scripture up to 1.2.21, with its security fix, and fixes PHP warnings on admin pages and on newer PHP versions.
+
+### Security fix in the bundled CWM Scripture
+
+Proclaim now bundles CWM Scripture 1.2.21, up from 1.2.18. It includes the security fix from CWM Scripture 1.2.20. The translation tools in the plugin's settings, and on the Scripture tab of Proclaim's Admin Center, could be used by anyone visiting your site, without logging in. A visitor could delete your downloaded Bible translations (all except KJV and WEB), or keep starting large downloads. These tools now work only in your site's administrator, for users who can manage and edit plugins. Details are in [GHSA-g2v4-h5q3-xcwh](https://github.com/Joomla-Bible-Study/CWMScriptureLinks/security/advisories/GHSA-g2v4-h5q3-xcwh).
+
+If you already updated CWM Scripture to 1.2.20 or later on its own, your site has this fix.
+
+### Fixes
+
+- The media files list, the message edit form and the message picker no longer print a PHP "Deprecated" warning for a media file or message without a date.
+- On PHP 8.4 and 8.5, downloading the CSV import template no longer raises a deprecation notice. On PHP 8.5, neither do streamed media downloads.
+- The Validate Podcasts report no longer says "Podcast image not found" for artwork chosen with the media field.
+- The setup wizard's sample message now shows its teacher.
+
+### PHP
+
+On a PHP version older than 8.3, Proclaim now switches itself off instead of breaking your site. That can happen when a host moves a site to an older PHP after Proclaim was installed. In the administrator, a notice explains why, and opening Proclaim returns to the dashboard. On the site, Proclaim's pages report "service unavailable" until PHP is upgraded.
+
+PHP 8.3 is supported until Proclaim 11 is released. Proclaim 11, and the other CWM extensions from then on, require PHP 8.4 or later.
+
+## 10.7.7
+
+*Released 2026-11-17*
+
+Proclaim 10.7.7 fixes links in the format of older Proclaim versions, so they
+open the right message, teacher or series at its current address.
+
+### Old links reach the right page
+
+Sites upgraded from Proclaim 9 or earlier still get visitors on links in the
+old format, from search engines, bookmarks and shared posts. Proclaim sends
+those visitors on to the current page, but some of the links failed:
+
+- An old link that did not start with a menu item's address, such as
+  `/sermon/671-title/1`, ended on "page not found".
+- An old link that carried only a message's number, such as
+  `/sermons/sermon/671`, was not recognized and also ended on "page not found".
+- Old download links went to a plain `index.php?...` address instead of the
+  site's search engine friendly one.
+
+Old links now go to the same address the site uses for that message, teacher
+or series everywhere else, built from the site's own URL settings: search
+engine friendly URLs, URL rewriting and the URL suffix. A link to a message
+that is unpublished or no longer exists still shows "page not found".
+
+If you added a rule to your server's configuration, such as `.htaccess`, to
+redirect old Proclaim links yourself, those links never reach Proclaim. Update
+to 10.7.7 first, then remove the rule.
+
+## 10.7.6
+
+*Released 2026-11-17*
+
+Proclaim 10.7.6 fixes the message list's filters and paging on sites that use
+Joomla's cache.
+
+### The message list filters and pages on cached sites
+
+On a site with Joomla's system cache turned on, the message list's filters,
+search and page links showed "Could not load results. Please try again." for
+nearly every visitor, from 10.5.6 on. The cached list carried a security token
+that belonged to whichever visit filled the cache, and Proclaim refused every
+other visitor's request.
+
+The list now filters, searches and pages for every visitor, whether the page
+comes from the cache or not. Nothing needs to change in your site's settings.
+
+If your site was also affected by the problem 10.7.5 fixed, where the list's
+menu item has an alias such as `sermons`, this is the second half of the same
+symptom: after 10.7.5 the list's requests reached Proclaim, and on a cached
+site they were then refused.
+
+## 10.7.5
+
+*Released 2026-11-17*
+
+Proclaim 10.7.5 is a maintenance release. It fixes filtering, searching and
+paging on the message list for sites whose list has an address ending in a
+name like `sermons`, and updates the libraries Proclaim bundles.
+
+### The message list filters and pages again
+
+Proclaim redirects links left over from the old Bible Study component to the
+pages that replaced them. Since 10.2.0, that redirect also caught some of
+Proclaim's own requests. If the menu item for your message list has the alias
+`sermons`, or another name the old component used for a page, such as
+`latest`:
+
+- choosing a filter, searching, or moving to another page showed "Could not
+  load results. Please try again.";
+- only the first page of the list could be reached.
+
+Proclaim now leaves its own requests alone, and the list filters, searches and
+pages as it should. Old Bible Study links, including old download links, still
+redirect.
+
+Two related fixes:
+
+- On a site installed in a subfolder, such as `example.org/church/`, old
+  message and landing-page links were sent to an address that named the folder
+  twice, and failed. They now stay within the folder.
+- An old landing-page link on a site whose message list is the home page now
+  goes to the home page.
+
+### Also in this release
+
+- The YouTube addon's Google API library is updated to 2.20.1, with its
+  authentication library at 1.55.3. These are maintenance updates, and nothing
+  changes in how the addon behaves.
+- The bundled CWM Scripture package is updated to 1.2.18, with library 1.1.25.
+  Both are maintenance releases, and nothing changes in how scripture behaves.
+
+## 10.7.4
+
+*Released 2026-11-13*
+
+Proclaim 10.7.4 is a maintenance release. It gives every message and series an
+address of its own, lets Save as Copy start the next episode in a series, sends
+the comment emails that were not going out, and makes the YouTube module's live
+status update by itself.
+
+### Every message and series gets its own address
+
+Proclaim's search-engine-friendly addresses leave out record IDs, so a message
+or series is found by its alias alone. Two messages, or two series, could end
+up with the same alias. They then shared one address, and only one of them
+could be reached.
+
+When you update:
+
+- Where records share an alias, the one the address already showed keeps it:
+  the published (or archived) record with the lowest ID. Links that worked
+  before keep working.
+- Each of the others gets a numbered alias, such as `christmas-program-2`, and
+  with it an address of its own.
+- A message or series with no alias gets one made from its title.
+- Proclaim lists every record it renamed, with a link to edit each one. The
+  same list is emailed to the Super Users who receive system emails, so you get
+  it even when the update ran from a site-management service, where nobody sees
+  the messages on screen.
+
+Go through that list and give each renamed record a clearer title and alias,
+for example `christmas-program-2023` rather than `christmas-program-2`.
+
+From now on:
+
+- A message can't be saved with an alias another message already has, and the
+  same goes for series. In the administrator, if you can see the record that
+  has it, the error names it and links to it.
+- An alias made from the title takes the next free number, with a warning, as
+  Joomla does for articles.
+- Save as Copy gives the copy a numbered title and a matching alias: "The Road
+  to Emmaus (2)", then "(3)" for the next copy.
+- The setup wizard, the CSV import, and the PreachIt and SermonSpeaker
+  converters give each message and series a free alias too.
+- Restoring an older backup repairs shared aliases the same way, and lists its
+  renames the same way.
+
+### Save as Copy starts the next episode
+
+Save as Copy on a message with an episode number in a series was refused with
+"Episode number 4 is already used by … in this series", because the copy kept
+the original's number. Copying last week's message is the usual way to start
+this week's, so the most common copy was the one that failed.
+
+The copy now becomes the next episode in the series. A number you type on the
+copy yourself is kept, and refused only if another message in the series
+already has it.
+
+### Comment emails are sent
+
+On Joomla 5 and 6, neither of Proclaim's comment emails had been sent since
+10.1.0:
+
+- The email to the template's **Moderation Notification Email** address when a
+  comment is held for approval. Visitors whose comment was held were told
+  "Comment saved, but notification email could not be sent."
+- The email for each new comment when the template's **Email when comments
+  entered** is on.
+
+Both are sent now.
+
+### The YouTube module's live status updates by itself
+
+Around a scheduled stream, the YouTube module is meant to check whether the
+stream has started and update itself without a reload. Those checks never
+reached the site: each page tried once, got an error, and stopped. In every
+release since 10.1.0, the live badge showed whatever was true when the page
+loaded, and visitors who clicked **Notify me when live** were never notified.
+
+Both work now. When the stream starts, the badge changes to LIVE NOW, visitors
+who asked are notified, and the page reloads once to show the live stream.
+
+- The checks run every **Status Poll Interval** (two minutes by default),
+  starting **Poll Window Before Event** hours before the scheduled start and
+  ending **Poll Window After Event** hours after it.
+- Every visitor's checks share one answer for two minutes, so a busy page costs
+  one unit of your YouTube quota every two minutes, not one per visitor.
+- A check only answers about the video the page is showing, so it can't be
+  used to spend your quota on other videos.
+
+### Also in this release
+
+Dependency updates.
+
+## 10.7.3
+
+*Released 2026-11-13*
+
+Proclaim 10.7.3 is a maintenance release. It closes a gap that could put
+restricted messages into your public podcast feed, ships a patched HTTP library
+for the YouTube integration, repairs message links that led to the wrong page,
+and fixes a set of faults that broke pages, discarded images, or sent migrated
+media links to the wrong address.
+
+### Rebuild your podcast feeds after updating
+
+A podcast feed is written to a file that podcast apps read without logging in.
+Since 10.5.8, the feed was filtered by the access of whoever *built* it, so a
+feed rebuilt while an administrator was logged in could list messages meant
+only for registered users or other restricted groups. The feed is now always
+built as a guest would see it.
+
+The scheduled podcast task also crashed whenever it ran from the command line
+(for example from cron), so feeds on those sites may not have been updating.
+Both are fixed. Rebuild each feed once after updating so the file on disk
+reflects the corrected access rules.
+
+### Security update for the YouTube integration
+
+The YouTube server addon bundles its own copy of the Guzzle HTTP library. That
+copy is updated to 7.15.2, which fixes GHSA-v5mv-p594-2x33 (a host check that
+could be bypassed) and GHSA-f7vp-7xgx-4w4r (cookie scope). The addon only talks
+to Google's own servers, so practical exposure was low, but the vulnerable
+version is no longer shipped.
+
+### Message links that led to the wrong page
+
+With **Remove IDs from URLs** turned on (the default), some message links did
+not open their message:
+
+- Under a menu item whose alias is a word like `sermons` or `teachers`, a
+  message whose alias starts with a number — "911 Rescue", or any title that
+  begins with a numbered book such as "1 John" — was redirected to a page that
+  did not exist.
+- When two messages shared an alias and one of them was trashed or unpublished,
+  the link could open the hidden one and show "Message Not Found".
+- Older links that include the message number, such as
+  `/sermons/588-911-rescue`, now forward to the message's current address with
+  the full menu path. Teacher and series links do the same.
+
+With caching turned on, a "Message Not Found" page now always tells search
+engines the page does not exist, rather than only the first time it is shown.
+
+Proclaim does not yet stop two messages from being saved with the same alias.
+If two published messages share one, only one of them can be reached at that
+address; give the other a different alias in its edit form.
+
+*10.7.4 stops this; see above.*
+
+### Images with spaces in their names
+
+A message or series image whose filename contains a space — common for photos
+uploaded straight from a phone or named like "Pastor John 2024.jpg" — failed
+validation on save, and the image was cleared. Such images also failed to show
+on the site, including the default images set in Administrative Settings. Both
+are fixed; teacher images, which already worked, are unchanged.
+
+### Media servers
+
+- **Migrating legacy servers** could drop a file's remote host, so a migrated
+  link to an MP3 on another site pointed at your own site instead and returned
+  "not found", while the migration reported success. The host is now kept, and
+  migrated servers get their permission records.
+- **Legacy-type servers** can no longer be chosen for new media. Media already
+  on one keeps working and can still be edited; the server picker simply stops
+  offering them for new assignments.
+
+### Pages that no longer break
+
+- The **single message page** returned an error for a message with no teacher.
+- The **custom series list layout** returned an error; the custom series
+  layouts are retired in favor of the standard ones, which every template
+  already supports.
+- The **Proclaim module**, in its simple layout, showed blank scripture and
+  media with warnings, and could return an error depending on how a setting
+  had been saved. Its teacher filter also returned messages by other teachers.
+- **Structured data (Schema.org)** for a message could be printed twice, or
+  disagree between the edit form and the front end, depending on how the row
+  was stored.
+- The **REST API** now answers "not found" rather than a server error for a
+  media file or server that does not exist.
+
+### Admin forms
+
+A round of fixes to individual form fields:
+
+- Multi-select filters use the searchable chip picker again instead of a plain
+  list box.
+- Numeric settings were silently accepting any text; they are numeric fields
+  again.
+- Closing the series picker popup without choosing no longer leaves the series
+  locked for editing.
+- The multi-campus location default, and older stored icon choices, now show as
+  selected.
+- Two fields that displayed a raw language key, and the YouTube module's Yes/No
+  switches, display correctly.
+
+### Also in this release
+
+Updated scripture library (lib_cwmscripture 1.1.24, ScriptureLinks 1.2.17),
+API-originated action-log entries are now filterable, a broad modernization of
+database query code, much fuller automated test data behind the release checks,
+and dependency updates across the board.
+
+## 10.7.2
+
+*Released 2026-09-24*
+
+### JPEG, WebP and AVIF images upload
+
+Proclaim checks an upload against its own lists of allowed file types. On a
+site whose lists came from an older version, a `.jpeg` image could be refused
+while `.jpg` was allowed, and WebP images were refused unless you had added
+them yourself.
+
+The update adds `jpeg` where `jpg` is allowed, and `webp` and `avif` wherever
+images are allowed, with their image types. It doesn't remove anything. New
+installs allow all of them from the start.
+
+Thumbnails of JPEG images are also saved under the name Proclaim looks for.
+Before, they were saved as `.jpeg` and looked for as `.jpg`.
+
+### Importing and exporting templates
+
+Importing a template now needs the **Create** permission in the **Template
+Codes** section of Proclaim's permissions, and exporting one needs **Edit**.
+
+### Moving off legacy servers
+
+The 9.x legacy server type is removed in Proclaim 11.0. To help you move off
+it first:
+
+- The Servers list has a **Server Type** column, and legacy servers carry a
+  warning badge.
+- When a published legacy server still holds media, the Servers list shows a
+  **Migrate Legacy Servers** button that opens the migration wizard.
+- Editing a legacy server shows a warning with a link to the same wizard.
+- The System Health check for servers migrated from 9.x gives the deadline:
+  migrate before you upgrade to 11.0.
+
+The Servers list also loses its second **Trash** button. Trash is in the
+**Actions** menu, as in Joomla's own lists.
+
+### Writing media files through the REST API
+
+- Changing a media file with `PATCH` no longer fails with a server error.
+  Trashing is a `PATCH` too, so a media file can now be trashed and then
+  deleted.
+- Reading a media file returns its `podcast_id`. Before, it could be written
+  but not read back.
+- A media file's `createdate` no longer moves by the time-zone offset each time
+  it is read and saved back.
+
+## 10.7.1
+
+*Released 2026-09-22*
+
+Proclaim 10.7.1 is a maintenance release. It closes two ways credentials could
+end up in server logs, hardens how template code is written to disk, fixes
+three faults that only ever appeared on a freshly installed site, and stops two
+places where the admin quietly discarded your work.
+
+### Please rotate these keys after updating
+
+Two settings screens used to send credentials as part of the web address rather
+than in the request body. Web servers, proxies and analytics routinely record
+full addresses, so those values may be sitting in log files.
+
+- Your **AI provider API key**, if you use the AI assistant.
+- **Server Test API credentials**, including the YouTube Data API key and the
+  Resi client secret, if you have used the Test API button.
+
+The release stops it happening. It cannot remove what was already written, so
+issue new keys and retire the old ones.
+
+### Template code is written more carefully
+
+A template code record becomes a real PHP file in your site. Three faults in
+how that file was named and placed are fixed: the filename is now validated on
+every path that writes one, a record can no longer overwrite a layout the
+package itself ships, and a template's title can no longer decide where an
+export is written or what a download is called.
+
+Permissions for template code are also clearer. Because those files are PHP
+that your site runs, being allowed to create or edit them is as powerful as
+being a Super User. The permissions screen now says so on the three settings
+that carry it, the edit form says it above the editor, and System Health reports
+any group that has it without being a Super User. Nothing is taken away — if
+delegating this is deliberate, the finding can be dismissed.
+
+### Fixed on newly installed sites
+
+- The **Layout Editor** tab showed a Joomla error page instead of the editor.
+  It affected every fresh install; a site that had been configured never saw it.
+- Two accessibility faults: the control panel and location wizard now meet the
+  WCAG AA contrast requirement, and article information lists are marked up so a
+  screen reader can read them.
+
+### The download button appears again
+
+On a site with Simple Mode switched off that had never chosen a download button
+style, the download control on a media file rendered as an empty link: nothing
+to click, and nothing a screen reader could announce. The style is not one the
+installer sets, so this was the state of any site that had not picked one
+deliberately. It now falls back to a labelled download icon.
+
+### The admin no longer discards your work
+
+- **Saving Administrative Settings** removed every System Health finding you had
+  dismissed, so they all came back. Settings that have no field on the form are
+  now kept.
+- **A save that fails validation** repopulated the form from the stored record
+  rather than from what you had typed, silently reverting your edits. Eleven
+  screens were affected, including messages, teachers, series, locations,
+  podcasts, comments and templates.
+
+### System Health
+
+- The summary chips are now filters. Click *Needs attention* to see only what
+  needs looking at; click again, or *Show all*, to go back. The panel still opens
+  showing everything.
+- A new check reports Schema.org records stored where the edit form cannot see
+  them, which can happen on sites upgraded from older versions.
+- A new check reports which user groups can write template code, as above.
+
+### Also in this release
+
+Better test coverage behind the scenes: the browser tests now run on every
+change against both Joomla 5 and Joomla 6, the nightly checks can report their
+own failures, and dependency updates across the board.
+
+## 10.7.0
+
+*Released 2026-09-15*
+
+### Protected media storage works
+
+10.6 advised moving restricted recordings into protected storage, but the
+feature was only partly built. This release completes it:
+
+- Proclaim serves files from protected storage instead of linking to them,
+  and maps their addresses to the right place on disk.
+- Proclaim can move a file into protected storage itself, instead of telling
+  you to do it by hand.
+- A podcast feed no longer lists a protected file as an episode's download,
+  and System Health says so.
+- System Health looks inside the protected folder, not just at its top level,
+  so its count is right.
+- The restricted-media list says why each file is on it and what state it's
+  in.
+
+### Fixes
+
+- The setup wizard now creates its podcast. It stopped with an error, and on
+  many upgraded sites it created no podcast without saying so.
+- A guest opening an unpublished message no longer gets a server error.
+- Titles containing characters such as À, Ô, œ, or Cyrillic Г and Д are no
+  longer damaged by the description clean-up.
+- Checking a media file's size and type for a podcast feed now verifies the
+  remote server's TLS certificate, following Joomla's settings. Before, it
+  didn't.
+- Plays and downloads are counted only after the access check. Before, a
+  visitor who was refused was counted too.
+- Choosing a server type no longer submits the form and reloads the page,
+  which lost what you had typed.
+
+### Scripture
+
+This release includes CWM Scripture library 1.1.21 and the Scripture Links
+plugin 1.2.14:
+
+- A passage that runs across chapters, such as Genesis 1:26–2:3, returns its
+  verses from translations stored on your site. Before, it failed.
+- **Remove all translations** and the provider clean-up work, and that screen
+  reports failures instead of hanging.
+
+### Translations
+
+Translations are synced for six languages.

@@ -3,6 +3,7 @@
 - [[Requirements]]
 - [[Upgrading-From-9x]]
 - [[What's-New-v10.7]]
+- [[What's-New-v10.6]]
 - [[What's-New-v10.5]]
 - [[What's-New-v10.4]]
 - [[What's-New-v10.3]]
