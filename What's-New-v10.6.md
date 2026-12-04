@@ -153,7 +153,7 @@ It will tell you if media records were restored without their files, which is th
 
 Custom template layouts were being written where the front end does not read them, so an edit could appear saved and change nothing. They are now written to the folder the site actually renders from, and exporting a template and importing it again produces the template you exported.
 
-*The import still put template code on the first template on the site, until [10.7.10](What's-New-v10.7) fixed it.*
+*The import still put template code on the first template on the site, which [10.7.10](What's-New-v10.7) fixes.*
 
 ### Fixes
 

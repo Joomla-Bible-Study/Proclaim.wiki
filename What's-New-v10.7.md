@@ -293,6 +293,8 @@ Proclaim now leaves its own requests alone, and the list filters, searches and
 pages as it should. Old Bible Study links, including old download links, still
 redirect.
 
+*On sites using Joomla's system cache it still failed until 10.7.6; see above.*
+
 Two related fixes:
 
 - On a site installed in a subfolder, such as `example.org/church/`, old
