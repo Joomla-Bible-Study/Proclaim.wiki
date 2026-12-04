@@ -2,7 +2,7 @@
 
 ## 10.5.11
 
-*Not released as 10.5.11: this fix shipped in 10.6.0, with a repaired template import.*
+*Not released as 10.5.11: this fix shipped in 10.6.0. Template import worked again from 10.6.0, but put template code on the wrong template until [10.7.10](What's-New-v10.7).*
 
 ### Exporting a template failed outright
 
