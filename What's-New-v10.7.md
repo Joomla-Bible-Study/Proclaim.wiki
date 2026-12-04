@@ -48,7 +48,7 @@ advisory.
 
 An eighth advisory published at the same time,
 [GHSA-mm9v-82cp-hmmc](https://github.com/Joomla-Bible-Study/Proclaim/security/advisories/GHSA-mm9v-82cp-hmmc), covers a problem fixed in
-10.7.2. Sites on 10.7.2 or later already have that fix.
+[10.7.2](#1072). Sites on 10.7.2 or later already have that fix.
 
 ### Importing a template changed your first template
 
@@ -578,6 +578,15 @@ and dependency updates across the board.
 ## 10.7.2
 
 *Released 2026-09-24*
+
+### Security fix
+
+- **Saving a message** in the administrator changes only that message.
+  Before, a user who could edit one message could use its save to change
+  another one, even a message they had been denied edit access to.
+  ([GHSA-mm9v-82cp-hmmc](https://github.com/Joomla-Bible-Study/Proclaim/security/advisories/GHSA-mm9v-82cp-hmmc))
+
+The advisory was published on 2026-12-04, with 10.7.10's.
 
 ### JPEG, WebP and AVIF images upload
 
