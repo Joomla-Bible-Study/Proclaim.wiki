@@ -2,7 +2,7 @@
 
 ## 10.5.11
 
-*In development — not yet released*
+*Not released as 10.5.11: this fix shipped in 10.6.0, with a repaired template import.*
 
 ### Exporting a template failed outright
 
