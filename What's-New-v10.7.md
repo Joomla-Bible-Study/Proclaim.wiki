@@ -2,12 +2,53 @@
 
 ## 10.7.10
 
-*In development — not yet released*
+*Released 2026-12-04*
 
-Four of these fixes stop Proclaim changing or removing data it shouldn't:
-importing a template, archiving, saving a media file without its playlists,
-and a failed migration step. Each of those sections says how to check whether
-your site was affected.
+This release fixes seven security problems, and several ways Proclaim could
+change or remove data it shouldn't: importing a template, archiving, saving a
+media file without its playlists, a failed migration step, and a finished
+restore. Each of those sections says how to check whether your site was
+affected.
+
+### Security fixes
+
+This release fixes seven security problems. Each item below links to its
+advisory.
+
+- **Backups** get a random part in their names, so a backup's address can't
+  be guessed. Backups already in the backup folder are renamed when you
+  update, with the old name kept in front.
+  ([GHSA-43p3-wvxf-24vq](https://github.com/Joomla-Bible-Study/Proclaim/security/advisories/GHSA-43p3-wvxf-24vq))
+- **Backup, restore and asset repair** need Proclaim's **Configure**
+  permission, as the Administration screen already does. A user who could
+  only open Proclaim's administration can no longer use them.
+  ([GHSA-p6c4-rx97-g964](https://github.com/Joomla-Bible-Study/Proclaim/security/advisories/GHSA-p6c4-rx97-g964))
+- **A restore upload** is taken only as a `.sql` or `.zip` file.
+  ([GHSA-p6c4-rx97-g964](https://github.com/Joomla-Bible-Study/Proclaim/security/advisories/GHSA-p6c4-rx97-g964))
+- **Titles, names and labels** are printed as text everywhere. Markup typed
+  into a message title or a topic name is removed when it's saved, and markup
+  in other names and labels shows as typed instead of being applied.
+  ([GHSA-vgpf-h4h8-gw8c](https://github.com/Joomla-Bible-Study/Proclaim/security/advisories/GHSA-vgpf-h4h8-gw8c))
+- **Media file settings**, such as link text and player sizes, are printed as
+  text, and an address that isn't a web or media address isn't used.
+  ([GHSA-vgpf-h4h8-gw8c](https://github.com/Joomla-Bible-Study/Proclaim/security/advisories/GHSA-vgpf-h4h8-gw8c))
+- **Podcast feed filenames** must end in `.xml` or `.rss` and stay in the site
+  root or a folder of the site's own, outside Joomla's folders. If **Validate
+  Podcasts** reports a podcast's filename, give it a new one.
+  ([GHSA-mgww-fwp9-8vrv](https://github.com/Joomla-Bible-Study/Proclaim/security/advisories/GHSA-mgww-fwp9-8vrv))
+- **Media files** are served, deleted or moved into protected storage only
+  from places media can be. A media file whose recorded filename points at the
+  site's own files or private folders is refused.
+  ([GHSA-4m9r-vfg9-hxwx](https://github.com/Joomla-Bible-Study/Proclaim/security/advisories/GHSA-4m9r-vfg9-hxwx))
+- **The YouTube API key** no longer appears in error messages when a request
+  to YouTube fails.
+  ([GHSA-j522-f7mc-2qhq](https://github.com/Joomla-Bible-Study/Proclaim/security/advisories/GHSA-j522-f7mc-2qhq))
+- **The media files list** checks its sort order where the query is built.
+  ([GHSA-cx3v-qf8m-g787](https://github.com/Joomla-Bible-Study/Proclaim/security/advisories/GHSA-cx3v-qf8m-g787))
+
+An eighth advisory published at the same time,
+[GHSA-mm9v-82cp-hmmc](https://github.com/Joomla-Bible-Study/Proclaim/security/advisories/GHSA-mm9v-82cp-hmmc), covers a problem fixed in
+10.7.2. Sites on 10.7.2 or later already have that fix.
 
 ### Importing a template changed your first template
 
@@ -72,8 +113,28 @@ The migration screen also said a backup is taken before migrating. None was.
 It now asks you to make one with **Administration > Backup / Restore** before
 you start.
 
+### Restoring from the backup folder
+
+A backup is zipped unless you turn compression off. Choosing a zipped backup
+from the backup folder, or from tmp, stopped the restore with "not a Proclaim
+database". It now restores: Proclaim reads the dump inside the zip and leaves
+the zip where it is.
+
+A finished restore also deleted the file it had read. For a backup chosen from
+the backup folder, that was the backup itself. A restore now deletes only the
+copies it made.
+
+**If you've restored a backup from the backup folder:** it may have been
+deleted afterward. Make a new backup with **Administration > Backup /
+Restore**.
+
 ### Other fixes
 
+- **Protecting and unprotecting media files** works on Windows servers. Before,
+  it was always refused there.
+- **Deleting a media file on a Local server** deletes its file when the stored
+  filename starts with a slash, such as `/images/biblestudy/media/talk.mp3`.
+  Before, the file stayed on disk.
 - **A playlist you create by hand** now saves. Before, saving one failed with
   "Field 'params' doesn't have a default value".
 - **Preview Push** in Playlists now only reads. Before, it pulled titles and

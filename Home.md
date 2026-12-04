@@ -4,8 +4,8 @@
 
 | Branch | Version | Release Date | Joomla | PHP |
 |--------|---------|--------------|--------|-----|
-| Main | 10.7.9 | Nov 25, 2026 | 5.4+ | 8.3.0+ |
-| Development | 10.7.10 | - | 5.4+ | 8.3.0+ |
+| Main | 10.7.10 | Dec 4, 2026 | 5.4+ | 8.3.0+ |
+| Development | 10.7.11 | - | 5.4+ | 8.3.0+ |
 
 ### Features
 
@@ -54,7 +54,7 @@ See [Development Setup](Setting-up-your-development-environment) for full detail
 
 | Document | Description |
 |----------|-------------|
-| [What's New v10.7](What's-New-v10.7) | Protected media storage, an address of its own for every message and series, the Access Web Services permission, podcast and old-link fixes; 10.7.10 in development |
+| [What's New v10.7](What's-New-v10.7) | Protected media storage, an address of its own for every message and series, the Access Web Services permission, podcast and old-link fixes; 10.7.10 fixes seven security problems |
 | [What's New v10.6](What's-New-v10.6) | System Health, a safer uninstall, restore reports, permissions and Servers screen fixes |
 | [What's New v10.5](What's-New-v10.5) | Per-area permissions, protected media files, custom CSS, podcast and update fixes |
 | [What's New v10.4](What's-New-v10.4) | YouTube live broadcasts, WCAG 2.2 AA accessibility, non-drag reordering, REST API acceptance gate |
