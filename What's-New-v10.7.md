@@ -13,6 +13,10 @@
 - Upgrading from before 10.1.0 no longer shows "Error Updating Update version"
   for 10.1.0-20260209 and 10.1.0-20260303. Nothing had failed: those two update
   files hold only comments.
+- The clean-up after a backup keeps as many backups as "Number of backup files
+  to keep" says. Before, the backup folder's `web.config` counted as a backup,
+  so one fewer was kept, and of two backups made on the same day, the newer one
+  could be deleted.
 
 ### Also in this release
 
