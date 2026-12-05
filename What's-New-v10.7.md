@@ -2,7 +2,7 @@
 
 ## 10.7.11
 
-*In development — not yet released*
+*Released 2026-12-04*
 
 ### Fixes
 
