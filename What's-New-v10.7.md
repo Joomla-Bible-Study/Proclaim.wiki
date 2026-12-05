@@ -24,6 +24,9 @@
 - Deleting a playlist also removes Proclaim's list of the videos on it. Before,
   that list stayed in the database after the playlist was gone. Media files,
   and the playlist on YouTube, are not touched.
+- Typing the name of a built-in topic, such as "Prayer", as a message's topic
+  uses that topic instead of creating a second "Prayer". A CSV import's topic
+  column now does the same.
 
 ### Also in this release
 
