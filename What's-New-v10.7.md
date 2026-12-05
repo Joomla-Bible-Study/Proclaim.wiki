@@ -17,6 +17,10 @@
   to keep" says. Before, the backup folder's `web.config` counted as a backup,
   so one fewer was kept, and of two backups made on the same day, the newer one
   could be deleted.
+- The CSV import matches the columns "Message Date", "Message Type", "Message
+  Series" and "Message Notes" to their own fields. Before, all of them matched
+  Title. Headers written with underscores or hyphens, such as `message_type`,
+  match too.
 
 ### Also in this release
 
