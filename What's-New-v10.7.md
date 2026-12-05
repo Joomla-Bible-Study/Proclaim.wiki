@@ -27,6 +27,8 @@
 - Typing the name of a built-in topic, such as "Prayer", as a message's topic
   uses that topic instead of creating a second "Prayer". A CSV import's topic
   column now does the same.
+- The message links in the Control Panel's statistics open the message editor.
+  Before, they led to an error page.
 
 ### Also in this release
 
