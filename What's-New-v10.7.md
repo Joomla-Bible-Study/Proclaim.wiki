@@ -21,6 +21,9 @@
   Series" and "Message Notes" to their own fields. Before, all of them matched
   Title. Headers written with underscores or hyphens, such as `message_type`,
   match too.
+- Deleting a playlist also removes Proclaim's list of the videos on it. Before,
+  that list stayed in the database after the playlist was gone. Media files,
+  and the playlist on YouTube, are not touched.
 
 ### Also in this release
 
