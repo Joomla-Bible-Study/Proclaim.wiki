@@ -4,6 +4,16 @@
 
 *In development — not yet released*
 
+### Fixes
+
+- Importing a template stops with its message when no file is chosen or the
+  upload fails. Before, it carried on and showed PHP warnings. A file with
+  nothing to import now says so, and the upload no longer stays behind in the
+  temp folder.
+- Upgrading from before 10.1.0 no longer shows "Error Updating Update version"
+  for 10.1.0-20260209 and 10.1.0-20260303. Nothing had failed: those two update
+  files hold only comments.
+
 ### Also in this release
 
 - The YouTube addon's Google API library is updated to 2.20.2. Its fixes are
