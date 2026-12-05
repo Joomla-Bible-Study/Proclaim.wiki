@@ -1,5 +1,19 @@
 # What's New in Proclaim 10.7
 
+## 10.7.11
+
+*In development — not yet released*
+
+### Also in this release
+
+- The YouTube addon's Google API library is updated to 2.20.2. Its fixes are
+  for service-account sign-in and custom API domains, which the addon doesn't
+  use, so nothing changes in how the addon behaves.
+- The phone number field on the teacher form uses intl-tel-input 29.5.13, with
+  updated phone-number data.
+- The Analytics charts use Chart.js 4.6.2, a bug-fix release for chart
+  resizing, legends and axis labels.
+
 ## 10.7.10
 
 *Released 2026-12-04*
