@@ -25,6 +25,12 @@ Proclaim now bundles CWM Scripture 1.2.23, with library 1.1.28.
   German editor, lost its book when an English editor saved the message. It
   then dropped out of the book filter, the books landing page and related
   messages.
+- Saving a message no longer deletes a scripture reference that was stored
+  without its text. An update that moved references out of the old message
+  columns, typically one coming from 9.x, left them without text until the
+  next update, and saving such a message in between removed them. Those
+  references now get their text when they're moved, and the edit form shows
+  any that still lack it.
 
 ## 10.7.11
 
