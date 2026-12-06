@@ -1,5 +1,23 @@
 # What's New in Proclaim 10.7
 
+## 10.7.12
+
+*In development — not yet released*
+
+### Bible book names
+
+Proclaim now bundles CWM Scripture 1.2.23, with library 1.1.28.
+
+- French, Italian, Brazilian Portuguese, Russian, Japanese, Korean and
+  Simplified Chinese sites show the Bible book names in their own language.
+  They showed the English names before.
+- The Czech, German, Spanish, Hungarian, Dutch and Norwegian translations
+  correct 40 book names that had been a translated English word, such as
+  "work" for Job.
+- The names used before still work in their own language. A reference saved
+  with one, such as "Akte 2:1" on a German site, keeps its book when you save
+  the message again.
+
 ## 10.7.11
 
 *Released 2026-12-04*
