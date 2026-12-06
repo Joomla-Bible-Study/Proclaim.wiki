@@ -18,6 +18,14 @@ Proclaim now bundles CWM Scripture 1.2.23, with library 1.1.28.
   with one, such as "Akte 2:1" on a German site, keeps its book when you save
   the message again.
 
+### Fixes
+
+- Saving a message again keeps the book of a scripture reference typed in
+  another language. Before, a reference such as "Johannes 3:16", typed by a
+  German editor, lost its book when an English editor saved the message. It
+  then dropped out of the book filter, the books landing page and related
+  messages.
+
 ## 10.7.11
 
 *Released 2026-12-04*
