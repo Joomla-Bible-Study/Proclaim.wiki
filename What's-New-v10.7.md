@@ -6,7 +6,7 @@
 
 ### Bible book names
 
-Proclaim now bundles CWM Scripture 1.2.24, with library 1.1.29.
+Proclaim now bundles CWM Scripture 1.2.25, with library 1.1.30.
 
 - French, Italian, Brazilian Portuguese, Russian, Japanese, Korean and
   Simplified Chinese sites show the Bible book names in their own language.
@@ -41,6 +41,11 @@ Proclaim now bundles CWM Scripture 1.2.24, with library 1.1.29.
 - The Schema.org, Web Services and ScriptureLinks plugins now install their
   Czech, German, Spanish, Hungarian, Dutch and Norwegian translations. Before,
   they showed English on every site.
+- A scripture reference written as a range of whole chapters, such as
+  "John 3-4", is recognized as chapters 3 to 4. Before, the message form saved
+  it without its book, and a ScriptureLinks tag written that way didn't link.
+  Bible Brain passages now include every chapter of a reference that spans
+  chapters, where they showed only the first.
 
 ## 10.7.11
 
