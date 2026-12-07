@@ -31,6 +31,11 @@ Proclaim now bundles CWM Scripture 1.2.23, with library 1.1.28.
   next update, and saving such a message in between removed them. Those
   references now get their text when they're moved, and the edit form shows
   any that still lack it.
+- Norwegian sites now see Proclaim in Norwegian. The translation shipped under
+  the language tag no-NO, but Joomla's Norwegian (Bokmål) language pack uses
+  nb-NO, so Joomla never loaded it. The update removes the old no-NO copies.
+- The Schema.org and Web Services plugins now install their translations.
+  Before, both showed English on every site.
 
 ## 10.7.11
 
