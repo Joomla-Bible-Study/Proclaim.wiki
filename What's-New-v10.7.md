@@ -49,6 +49,9 @@ Proclaim now bundles CWM Scripture 1.2.25, with library 1.1.30.
 - A scripture reference that is just a book's name, such as "Psalms", is saved
   as the whole book. Before, the message form saved it without its book, and
   the CSV import left it out.
+- Save as Copy keeps the book of a scripture reference typed in another
+  editor's language, such as "Johannes 3:16". Before, the copy saved it
+  without its book.
 
 ## 10.7.11
 
