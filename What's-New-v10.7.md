@@ -6,7 +6,7 @@
 
 ### Bible book names
 
-Proclaim now bundles CWM Scripture 1.2.23, with library 1.1.28.
+Proclaim now bundles CWM Scripture 1.2.24, with library 1.1.29.
 
 - French, Italian, Brazilian Portuguese, Russian, Japanese, Korean and
   Simplified Chinese sites show the Bible book names in their own language.
@@ -14,6 +14,10 @@ Proclaim now bundles CWM Scripture 1.2.23, with library 1.1.28.
 - The Czech, German, Spanish, Hungarian, Dutch and Norwegian translations
   correct 40 book names that had been a translated English word, such as
   "work" for Job.
+- Norwegian sites now show the Bible book names in Norwegian, and references
+  typed with Norwegian names are recognized. The library's Norwegian
+  translation shipped under a language tag Joomla doesn't use, so those sites
+  saw the English names until now.
 - The names used before still work in their own language. A reference saved
   with one, such as "Akte 2:1" on a German site, keeps its book when you save
   the message again.
@@ -34,8 +38,9 @@ Proclaim now bundles CWM Scripture 1.2.23, with library 1.1.28.
 - Norwegian sites now see Proclaim in Norwegian. The translation shipped under
   the language tag no-NO, but Joomla's Norwegian (Bokmål) language pack uses
   nb-NO, so Joomla never loaded it. The update removes the old no-NO copies.
-- The Schema.org and Web Services plugins now install their translations.
-  Before, both showed English on every site.
+- The Schema.org, Web Services and ScriptureLinks plugins now install their
+  Czech, German, Spanish, Hungarian, Dutch and Norwegian translations. Before,
+  they showed English on every site.
 
 ## 10.7.11
 
