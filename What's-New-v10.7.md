@@ -46,6 +46,9 @@ Proclaim now bundles CWM Scripture 1.2.25, with library 1.1.30.
   it without its book, and a ScriptureLinks tag written that way didn't link.
   Bible Brain passages now include every chapter of a reference that spans
   chapters, where they showed only the first.
+- A scripture reference that is just a book's name, such as "Psalms", is saved
+  as the whole book. Before, the message form saved it without its book, and
+  the CSV import left it out.
 
 ## 10.7.11
 
