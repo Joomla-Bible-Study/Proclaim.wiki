@@ -6,7 +6,10 @@
 
 ### Bible book names
 
-Proclaim now bundles CWM Scripture 1.2.25, with library 1.1.30.
+Proclaim now bundles CWM Scripture 1.2.26, with library 1.1.31. ScriptureLinks
+keeps its name in every language: its title had been machine-translated in
+Czech, German, Norwegian and Dutch, which made it hard to find in the plugin
+list.
 
 - French, Italian, Brazilian Portuguese, Russian, Japanese, Korean and
   Simplified Chinese sites show the Bible book names in their own language.
@@ -62,6 +65,13 @@ Proclaim now bundles CWM Scripture 1.2.25, with library 1.1.30.
   were never installed, so it showed English on every site.
 - The task plugin is now called "Task - Proclaim", as Joomla's own task
   plugins are named. It was "Tasks - Proclaims".
+- Translations keep the names of the services and extensions Proclaim works
+  with, such as Apple Podcasts, Podcast Index, TuneIn and Sermon Speaker.
+  Machine translation had turned Sermon Speaker into the Czech name of the
+  book of Ecclesiastes, and the Spanish podcast settings told admins to
+  register at "pódcastindex.org", a domain that doesn't exist.
+- The warning shown on sites that still have 9.x data links to the Admin
+  Center again. The link led nowhere in every language but German.
 
 ## 10.7.11
 
