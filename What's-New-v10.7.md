@@ -72,6 +72,12 @@ list.
   register at "pódcastindex.org", a domain that doesn't exist.
 - The warning shown on sites that still have 9.x data links to the Admin
   Center again. The link led nowhere in every language but German.
+- Translations say "series" where they showed the English word "Theme", such
+  as German "Link to Theme" for Link to Series. 54 of those strings had never
+  been translated, and now are.
+- Some translated labels no longer show stray quotes or a translated note, such
+  as Czech "Nastavit oprávnění" ; recenze, and the English Upload button no
+  longer shows an opening quote.
 
 ## 10.7.11
 
