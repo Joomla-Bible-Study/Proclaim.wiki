@@ -2,7 +2,7 @@
 
 ## 10.7.12
 
-*In development — not yet released*
+*Released 2026-12-07*
 
 ### Bible book names
 
