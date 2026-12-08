@@ -52,6 +52,16 @@ Proclaim now bundles CWM Scripture 1.2.25, with library 1.1.30.
 - Save as Copy keeps the book of a scripture reference typed in another
   editor's language, such as "Johannes 3:16". Before, the copy saved it
   without its book.
+- Translations call Proclaim by its name. Machine translation had renamed
+  it in over 300 places: the component appeared as "CWM-Proclamar" in Spanish
+  and "CWM-Proklamer" in Norwegian, and plugin titles read "Aufgaben -
+  Verkündet" or "Sistema - Proclamar". Later translation updates keep the
+  name as written.
+- Extensions: Manage shows the package's name and description in Czech,
+  German, Spanish, Hungarian, Dutch and Norwegian. The package's translations
+  were never installed, so it showed English on every site.
+- The task plugin is now called "Task - Proclaim", as Joomla's own task
+  plugins are named. It was "Tasks - Proclaims".
 
 ## 10.7.11
 
