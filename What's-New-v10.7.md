@@ -1,5 +1,21 @@
 # What's New in Proclaim 10.7
 
+## 10.7.13
+
+*In development — not yet released*
+
+### Fixes
+
+- The Proclaim task plugin's description in the Plugins manager reads
+  "Offers task routines for Proclaim" again. Since 10.1, in every language, it
+  ran on into the next line and showed that line's text as well.
+- The description of the Landing Page option that places an item above or
+  below the "more" button now shows the word "more" in quotes. In English and
+  five translations it showed `"_QQ_"` around the word, which Joomla 4 and
+  later display as typed.
+- The Czech, German and Hungarian descriptions of the scripture text source
+  close the quotes they open around Local, GetBible.net and BibleGateway.
+
 ## 10.7.12
 
 *Released 2026-12-07*
