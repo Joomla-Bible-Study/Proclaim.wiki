@@ -15,6 +15,11 @@
   later display as typed.
 - The Czech, German and Hungarian descriptions of the scripture text source
   close the quotes they open around Local, GetBible.net and BibleGateway.
+- Updating removes a sample backup that 10.7.x releases up to 10.7.12 shipped
+  by mistake. It appeared in the list of backups to restore, and restoring it
+  would have replaced the site's messages, series and teachers with sample
+  data. It also made the Recent Backup health check pass on a site that had
+  never been backed up.
 
 ## 10.7.12
 
