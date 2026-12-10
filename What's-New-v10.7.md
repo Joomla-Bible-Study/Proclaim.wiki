@@ -159,7 +159,7 @@ list.
 
 *Released 2026-12-04*
 
-This release fixes seven security problems, and several ways Proclaim could
+This release fixes eight security problems, and several ways Proclaim could
 change or remove data it shouldn't: importing a template, archiving, saving a
 media file without its playlists, a failed migration step, and a finished
 restore. Each of those sections says how to check whether your site was
@@ -167,7 +167,7 @@ affected.
 
 ### Security fixes
 
-This release fixes seven security problems. Each item below links to its
+This release fixes eight security problems. Each item below links to its
 advisory.
 
 - **Backups** get a random part in their names, so a backup's address can't
@@ -200,8 +200,12 @@ advisory.
   ([GHSA-j522-f7mc-2qhq](https://github.com/Joomla-Bible-Study/Proclaim/security/advisories/GHSA-j522-f7mc-2qhq))
 - **The media files list** checks its sort order where the query is built.
   ([GHSA-cx3v-qf8m-g787](https://github.com/Joomla-Bible-Study/Proclaim/security/advisories/GHSA-cx3v-qf8m-g787))
+- **Archive** takes only a day, month or year as its time frame's unit, so the
+  unit can't change the database query. Before 10.2.0, any user who could open
+  Proclaim's administration could send one.
+  ([GHSA-q42w-c8jc-f2hj](https://github.com/Joomla-Bible-Study/Proclaim/security/advisories/GHSA-q42w-c8jc-f2hj))
 
-An eighth advisory published at the same time,
+Another advisory published at the same time,
 [GHSA-mm9v-82cp-hmmc](https://github.com/Joomla-Bible-Study/Proclaim/security/advisories/GHSA-mm9v-82cp-hmmc), covers a problem fixed in
 [10.7.2](#1072). Sites on 10.7.2 or later already have that fix.
 
