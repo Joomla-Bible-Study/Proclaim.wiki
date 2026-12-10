@@ -8,9 +8,9 @@ repository.
 
 ```bash
 # in the Proclaim repo
-php build/seed-dev-data.php --site=j62-dev --demo
+php build/seed-dev-data.php --site=j70-dev --demo
 node build/capture-help-screenshots.js
-php build/seed-dev-data.php --site=j62-dev --remove
+php build/seed-dev-data.php --site=j70-dev --remove
 ```
 
 Then commit the changed PNGs in this wiki repository.
