@@ -4,6 +4,21 @@
 
 *In development — not yet released*
 
+### Bible translations
+
+Proclaim now bundles CWM Scripture 1.2.29, with library 1.1.33.
+
+- Turning off the ScriptureLinks content plugin, for example to stop
+  `{scripture}` tags in articles, no longer turns off translation management
+  in the Admin Center. Its requests now go to the CWM Scripture Protection
+  system plugin, which the installer enables, and System Health warns if it is
+  disabled. System Health still warns about the content plugin too, because
+  message pages use it for their `{scripture}` tags.
+- Messages from downloading, updating and removing translations show text
+  instead of language keys on the ScriptureLinks settings page.
+- The count under the translations list, such as "Showing 36 of 245
+  translations", and the usage badge show their numbers instead of "%d".
+
 ### Fixes
 
 - The Proclaim task plugin's description in the Plugins manager reads
