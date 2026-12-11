@@ -1,5 +1,24 @@
 # What's New in Proclaim 10.7
 
+## 10.7.14
+
+*Released 2026-12-11*
+
+### Security
+
+- The YouTube server add-on's own copy of the Guzzle HTTP library is updated
+  from 7.15.2 to 7.18.0, which fixes five advisories. The two rated medium
+  were a malformed proxy URL that could silently bypass the configured proxy,
+  and a malformed bracketed host that could get past host-based checks. The
+  [release notes](https://github.com/Joomla-Bible-Study/Proclaim/releases/tag/v10.7.14)
+  link all five.
+- Two of the libraries Guzzle relies on are updated with it: guzzlehttp/psr7
+  to 2.13.7, which also fixes a medium-rated advisory, and guzzlehttp/promises
+  to 2.6.2.
+- The add-on only sends requests to Google's servers, and Proclaim sets no
+  proxy for them, so the practical risk was low. There are no database
+  changes, and nothing to do after updating.
+
 ## 10.7.13
 
 *Released 2026-12-10*
