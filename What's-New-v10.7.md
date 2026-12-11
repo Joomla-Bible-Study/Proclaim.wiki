@@ -2,7 +2,7 @@
 
 ## 10.7.13
 
-*In development — not yet released*
+*Released 2026-12-10*
 
 ### Bible translations
 
@@ -18,6 +18,18 @@ Proclaim now bundles CWM Scripture 1.2.29, with library 1.1.33.
   instead of language keys on the ScriptureLinks settings page.
 - The count under the translations list, such as "Showing 36 of 245
   translations", and the usage badge show their numbers instead of "%d".
+
+### Scripture links
+
+- **Automatic linking works again.** With ScriptureLinks' Mode set to Auto,
+  pages with content failed with an error, because the pattern that finds
+  references didn't compile. Tag mode, the default, was never affected.
+- **Automatic linking finds book names in the site's language,** such as
+  "Johannes 3:16" on a German site, and names that begin with an accented
+  letter, such as "Ésaïe".
+- **A reference such as "Jude 5"**, in a book with only one chapter, means
+  verse 5, as those books are cited. Before, it asked for a chapter the book
+  doesn't have.
 
 ### Fixes
 
@@ -35,6 +47,11 @@ Proclaim now bundles CWM Scripture 1.2.29, with library 1.1.33.
   would have replaced the site's messages, series and teachers with sample
   data. It also made the Recent Backup health check pass on a site that had
   never been backed up.
+
+### Also
+
+- The analytics charts use Chart.js 4.6.3, a maintenance release of the chart
+  library.
 
 ## 10.7.12
 
