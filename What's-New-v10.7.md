@@ -1,5 +1,21 @@
 # What's New in Proclaim 10.7
 
+## 10.7.16
+
+*In development — not yet released*
+
+### Servers
+
+- **A Connection column on the Servers list.** It shows a badge for each
+  credential a server has filled in: "API key" and "OAuth connected" for
+  YouTube, "Access token" for Vimeo, "API token" for Wistia, and "Client
+  credentials" for Resi. Nothing is shown for a missing credential, and no
+  key, secret or token value appears in the list.
+- **The YouTube server form shows the right OAuth status.** After a
+  successful connection it always said "Not Connected" with a Connect button,
+  although the connection worked. It now shows **Connected** with
+  **Disconnect**.
+
 ## 10.7.15
 
 *Released 2026-12-12*
