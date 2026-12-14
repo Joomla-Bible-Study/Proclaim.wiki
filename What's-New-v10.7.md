@@ -33,6 +33,12 @@
   /api/index.php/v1/proclaim/series/{id}/renumber` takes the same options.
   `{"preview": true}` returns the plan and writes nothing. Send its
   `fingerprint` back to apply the plan only if the series hasn't changed.
+- **An overlapping episode number is refused.** Saving a message whose number
+  overlaps another one in its series, such as `5` beside `5+6`, or `4+5` beside
+  `4`, is now refused, as an exact duplicate already was. The message names the
+  number it overlaps and links to that message. The CSV import refuses an
+  overlapping number in the same way, for a new row or for an update. An update
+  that keeps the number and series it already had still imports.
 
 ### Media files
 
@@ -51,6 +57,27 @@
     request it already makes, at no extra quota.
 
   A duration you set by hand is never replaced.
+
+### Images
+
+- **A save no longer drops an image that fails its check.** Before, any save
+  of a message, series or teacher whose image failed validation lost the
+  image, even a save that only fixed a typo in the title. The image the record
+  already has is now kept, with a warning. A new image that fails is still
+  refused, and the record keeps the image it had. Most of these images were
+  JPEG files named `.png`: thumbnails that Proclaim made before 10.1.
+- **Fix Image File Names, in Image Tools.** A new panel in the Admin Center's
+  Image Tools finds images whose file name doesn't match their type, such as
+  a JPEG named `.png`. It renames each to its real type and updates the
+  messages, series, teachers, podcasts and locations that use it. It doesn't
+  rename a file outside Proclaim's image folders, or one whose new name
+  another file already has, and it says which those are.
+- **Save as Copy keeps the original's image.** Saving a copy of a message,
+  series or teacher that has an image used to delete the original's image
+  file. A save now copies the image and leaves the original in place. It moves
+  a file into the record's folder only when the file was just uploaded to
+  Proclaim's image folders. Choosing another record's image, or one from
+  elsewhere in the media library, no longer deletes it either.
 
 ### AI Assist
 
