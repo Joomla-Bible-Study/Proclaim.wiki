@@ -66,6 +66,43 @@
   Flash model, instead of `gemini-2.0-flash`, which Gemini no longer lists.
 - **A new voice takes effect at once.** Generating again within a few minutes
   of changing the AI Assist voice returned the text written in the old voice.
+- **Chapters fit the video.** Suggested chapters now use the video's length and
+  follow YouTube's rules: the first at 0:00, each at least 10 seconds long, the
+  last before the end. When the length isn't known, AI Assist skips chapters and
+  says so. Use **Sync from YouTube**, or set the media file's duration, then try
+  again. A message without a media file asks for none.
+- **Fixed: chapters on newer Gemini models.** With chapters ticked, AI Assist on
+  `gemini-flash-latest` often failed with "Response was cut off", or showed
+  chapter titles ending in "undefined". 10.7.15 has the same problem if that
+  model is chosen.
+- **Your church's faith.** Three new settings tell AI Assist about your church:
+  - **Faith tradition:** AI Assist writes within it.
+  - **Beliefs to keep to:** it keeps its own explanations consistent with them.
+  - **Other sources it may cite:** it may point readers to them by name, but
+    says what one teaches only when the message itself does.
+
+  Pick a tradition from the suggestions and its usual writings fill in. For
+  example, Lutheran fills the Book of Concord, and Seventh-day Adventist the 28
+  Fundamental Beliefs.
+- **Your own instructions.** **Additional instructions** are added after AI
+  Assist's built-in guidance, for your audience, tone or anything else. They
+  can't change the format AI Assist replies in. Clear the box to go back to the
+  built-in guidance alone.
+- **Study text length.** Choose **Standard** (800 to 1,500 words) or **Short**
+  (300 to 600 words). Short is quicker on slower models.
+- **The message's Bible translation.** When AI Assist quotes a short phrase of
+  scripture, it uses the message's own Bible version. A message with no
+  scripture gets the site's default translation.
+- **It works only from what it's given.**
+  - It no longer recaps points or stories it hasn't been told about.
+  - It prefers your site's existing topics.
+  - It writes in the message's language.
+  - It points to scripture rather than quoting long passages.
+  - A message with nothing to go on gets a request for a title, a scripture
+    reference or a video.
+- **Simpler setup.** The AI settings are now in two panels, **AI Provider** and
+  **How AI Assist writes**. Until an API key is entered, only the provider and
+  the key show.
 
 ## 10.7.15
 
