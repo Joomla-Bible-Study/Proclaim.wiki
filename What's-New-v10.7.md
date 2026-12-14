@@ -16,6 +16,57 @@
   although the connection worked. It now shows **Connected** with
   **Disconnect**.
 
+### Series
+
+- **Renumber a series' episodes in one step.** Select one or more series on
+  the Series list and choose **Actions → Renumber episodes**, or use the
+  **Renumber episodes** link beside a duplicate in the Episode Number Audit.
+  A preview lists every message's current and new number. You choose the
+  order (message date or the manual ordering), the first number and which
+  states to include. Trashed messages are never numbered.
+- Applying writes what the preview showed. It's refused if the series changed
+  since the preview, or if a message whose number would change is checked out
+  or is one you can't edit. A combined number such as `2+3` keeps one number
+  per part, and messages left out have their numbers cleared so the new
+  numbers can't collide with them.
+- **Renumber over the REST API.** `POST
+  /api/index.php/v1/proclaim/series/{id}/renumber` takes the same options.
+  `{"preview": true}` returns the plan and writes nothing. Send its
+  `fingerprint` back to apply the plan only if the series hasn't changed.
+
+### Media files
+
+- **YouTube media files get their duration.** A YouTube media file's duration
+  showed as "—", because it was only read when a media file was saved with a
+  new filename or server. Now:
+  - **Sync from YouTube** on the message edit screen reads the duration in the
+    same request, shows it, and saves it to the media file when it has none.
+  - A new **Fill missing durations** button on the Media Files list fills
+    every YouTube media file you can see and edit that has no duration. It
+    asks YouTube about 50 videos per request and handles up to 500 files per
+    run. It says what it couldn't fill and why: a video YouTube gave no
+    duration for (removed, private or still live), a file that doesn't name a
+    video, a server without an API key, a failed request, or a used-up quota.
+  - The **Proclaim Platform Stats Sync** task fills missing durations from the
+    request it already makes, at no extra quota.
+
+  A duration you set by hand is never replaced.
+
+### AI Assist
+
+- **Fetch models works again.** On the AI settings, **Fetch models** had
+  failed for every provider since 10.7.1 with "The most recent request was
+  denied because it had an invalid security token". If the settings page was
+  open before the update, reload it with a hard refresh.
+- **The model list comes back when the settings load** whenever an API key is
+  set. With "Provider Default" chosen it used to come back empty, as if its
+  cache had been cleared.
+- **Gemini lists all its models**, not only the first 50. With no model
+  chosen it now uses `gemini-flash-latest`, Google's name for its newest
+  Flash model, instead of `gemini-2.0-flash`, which Gemini no longer lists.
+- **A new voice takes effect at once.** Generating again within a few minutes
+  of changing the AI Assist voice returned the text written in the old voice.
+
 ## 10.7.15
 
 *Released 2026-12-12*
