@@ -79,6 +79,21 @@
   Proclaim's image folders. Choosing another record's image, or one from
   elsewhere in the media library, no longer deletes it either.
 
+### Setup
+
+- **A new site gets the setup wizard again.** Every new site starts with the
+  install's sample message, and the control panel took that to mean the site
+  wasn't new, so it never offered the setup wizard. It does now.
+- **AI Assist in the setup wizard.** The wizard's AI step asks for the
+  provider, the API key, the writing voice, your church's faith tradition and
+  the other sources it may cite. Picking a tradition fills in its usual
+  writings. The key is never shown back, only whether one is saved.
+- **A one-time prompt after updating.** On a site that updates, Proclaim's
+  control panel shows a **Set up AI Assist** notice while AI Assist has no API
+  key or no faith tradition, unless the site is in Simple Mode, which hides AI
+  Assist. It opens the same step on a page of its own, and goes away once you
+  save it or choose **Not now**.
+
 ### AI Assist
 
 - **Fetch models works again.** On the AI settings, **Fetch models** had
