@@ -54,6 +54,7 @@ See [Development Setup](Setting-up-your-development-environment) for full detail
 
 | Document | Description |
 |----------|-------------|
+| [What's New v11.0](What's-New-v11.0) | In development: PHP 8.4, updates from 10.5.8 or later, opt-in demo content, a credit line under the player, the 9.x upgrade path removed |
 | [What's New v10.7](What's-New-v10.7) | Protected media storage, an address of its own for every message and series, the Access Web Services permission, podcast and old-link fixes; 10.7.10 fixes seven security problems; 10.7.11 in development |
 | [What's New v10.6](What's-New-v10.6) | System Health, a safer uninstall, restore reports, permissions and Servers screen fixes |
 | [What's New v10.5](What's-New-v10.5) | Per-area permissions, protected media files, custom CSS, podcast and update fixes |

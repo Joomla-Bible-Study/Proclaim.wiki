@@ -2,6 +2,7 @@
 - [[Home]]
 - [[Requirements]]
 - [[Upgrading-From-9x]]
+- [[What's-New-v11.0]]
 - [[What's-New-v10.7]]
 - [[What's-New-v10.6]]
 - [[What's-New-v10.5]]
