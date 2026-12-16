@@ -65,8 +65,15 @@ look around in, which you can leave out.
   run the setup wizard again."
 - **Tracked.** Everything the demo adds is recorded as one set, so the setup
   checklist doesn't count demo messages as your own.
+- **Removable.** While the demo content is installed, the Control Panel shows
+  a **Demo content is installed** card. **Remove demo content…** lists what
+  will be deleted and what will stay; **Remove demo content now** removes it.
+  It needs the same permission as the setup wizard. Anything from the demo
+  that you've edited, or that your own content uses, stays and becomes your
+  own: an edited teacher keeps its picture, for example.
 
-([#2145](https://github.com/Joomla-Bible-Study/Proclaim/issues/2145))
+([#2145](https://github.com/Joomla-Bible-Study/Proclaim/issues/2145),
+[#2620](https://github.com/Joomla-Bible-Study/Proclaim/issues/2620))
 
 ### A credit line under the player
 
@@ -179,6 +186,12 @@ These were found while testing upgrades to 11.0. All four are also in
 
   The [demo content repository](https://github.com/Joomla-Bible-Study/proclaim-demo-content)
   is a complete example.
+- **Removing an import.** `php cli/joomla.php proclaim:import:remove [tag]
+  [--dry-run] [--user <id or username>]` removes a tagged import the way the
+  Control Panel removes the demo content. With no tag it lists the import sets;
+  `--dry-run` shows what would be deleted and kept. Records kept because they
+  were edited or are used elsewhere are released to the site; a record a
+  model refuses to delete stays part of the import for a later run.
 - **Installer:** `preflight` runs against the installed release's classes, so
   it uses Joomla's database driver rather than Proclaim helpers. Obsolete files
   and folders are deleted only when their name matches exactly, case included.
