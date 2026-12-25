@@ -1,10 +1,30 @@
 # What's New in Proclaim 11.0
 
-*In development. 11.0.0-beta1 is being prepared.*
+*In beta. [11.0.0-beta1](https://github.com/Joomla-Bible-Study/Proclaim/releases/tag/v11.0.0-beta1)
+was released 2026-12-24. Proclaim 10.7 remains the stable release.*
 
 Proclaim 11 is a major release. It needs PHP 8.4, it updates sites from
 10.5.8 or later, and it drops the 9.x upgrade path. Read
 [Before you upgrade](#before-you-upgrade) first.
+
+---
+
+## Trying the beta
+
+11.0.0-beta1 is for testing. Try it on a copy of your site, not the live one,
+and take a backup first.
+
+- **From Joomla's updater:** open System > Extensions: Update, choose
+  **Options** and set **Minimum Extension Stability** to **Beta**. Joomla then
+  offers 11.0.0-beta1 to sites that meet the requirements below. Set it back
+  to **Stable** to stop being offered betas.
+- **By hand:** download `pkg_proclaim-11.0.0-beta1.zip` from the
+  [release page](https://github.com/Joomla-Bible-Study/Proclaim/releases/tag/v11.0.0-beta1)
+  and install it in System > Install > Extensions.
+
+The beta includes everything fixed in 10.7.17, with CWM Scripture library
+1.1.34 and ScriptureLinks 1.2.30. Please report problems in the
+[issue tracker](https://github.com/Joomla-Bible-Study/Proclaim/issues).
 
 ---
 
@@ -120,7 +140,7 @@ Nothing here loses data that was still in use.
 - **The 9.x Upgrade Wizard** and the Admin Center's 9.x Upgrade tab. See
   [Before you upgrade](#before-you-upgrade).
 - **JW Player settings.** JW Player hasn't been bundled for a long time.
-  Where a site had customised one of the four JW Player display settings the
+  Where a site had customized one of the four JW Player display settings the
   front end still read (image, mute, logo and logo link), the value is copied
   to the matching player setting on update before the old one is removed.
 - **The alternate podcast subscribe link** (alternate link, image and words).
